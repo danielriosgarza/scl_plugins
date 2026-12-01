@@ -1,0 +1,51 @@
+{
+ "opus": {
+  "calls": 97,
+  "input_tokens": 13939102,
+  "cached_tokens": 8688644,
+  "output_tokens": 761313,
+  "dollars": 37.965820799999996
+ },
+ "sonnet": {
+  "calls": 14,
+  "input_tokens": 1550343,
+  "cached_tokens": 1342305,
+  "output_tokens": 18541,
+  "dollars": 0.7357165
+ },
+ "gemini-3.8-flash": {
+  "calls": 63,
+  "input_tokens": 343229162,
+  "cached_tokens": 328727627,
+  "output_tokens": 3138395,
+  "dollars": 47.299704525
+ },
+ "gemini-4-hydrogen": {
+  "calls": 72,
+  "input_tokens": 675041289,
+  "cached_tokens": 646542849,
+  "output_tokens": 6519513,
+  "dollars": 140.13472117499998
+ },
+ "gemini-4-argon": {
+  "calls": 6,
+  "input_tokens": 47224012,
+  "cached_tokens": 45446983,
+  "output_tokens": 537592,
+  "dollars": 26.949352599999994
+ },
+ "gemini-4-neon": {
+  "calls": 58,
+  "input_tokens": 397169998,
+  "cached_tokens": 378922536,
+  "output_tokens": 5415890,
+  "dollars": 192.81911639999996
+ },
+ "haiku": {
+  "calls": 34,
+  "input_tokens": 19493348,
+  "cached_tokens": 17273506,
+  "output_tokens": 398724,
+  "dollars": 0.59408126
+ }
+}

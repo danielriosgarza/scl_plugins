@@ -1,0 +1,78 @@
+diff --git a/soft_control_loop/agents.py b/soft_control_loop/agents.py
+index 473d992..05ae8d8 100644
+--- a/soft_control_loop/agents.py
++++ b/soft_control_loop/agents.py
+@@ -424,18 +424,42 @@ class Command:
+     or None for the tool's default. timeout: the seconds one answer may take.
+     """
+ 
++    #: True for a tool that keeps one sign-in when it runs confined and another one when it
++    #: does not, and whose two sign-ins do not live side by side. Such a tool also answers a
++    #: prompt confined, with the paths in confine, when its agent has a desk (see Agy).
++    SIGNED_IN_APART = False
++
+     def __init__(self, model, effort=None, timeout=600.0):
+         self.model, self.effort, self.timeout = model, effort, timeout
++        #: {"read", "write"} and optionally "only" and "env" of the desk of the agent that
++        #: has this backend, or None for an agent without a confined desk (config._agent).
++        self.confine = None
+ 
+     def __call__(self, prompt):
+         """Run the tool in an empty folder with prompt on standard input and return its Reply.
+ 
++        A backend with SIGNED_IN_APART whose agent has a confined desk runs the tool inside
++        confined(), with the paths of that desk, so that it answers with the sign-in that it
++        works with.
++
+         The output is read line by line. Once done() says that a line completes the answer, the
+         tool is killed instead of awaited. Raise AgentFailed if the tool cannot be started, does not
+         answer within timeout, or exits with an error.
+         """
++        confine = self.confine if self.SIGNED_IN_APART else None
+         with tempfile.TemporaryDirectory() as empty:
+-            return self._run(self.command(), prompt, empty, self.timeout)
++            if confine is None:
++                return self._run(self.command(), prompt, empty, self.timeout)
++            command = self.command()
++            cover = tempfile.mkdtemp(prefix="scl-cover-") if confine.get("only") else None
++            try:
++                line = confined(command, empty, confine.get("read", ()),
++                                confine.get("write", ()), confine.get("only"), cover,
++                                confine.get("env", ()))
++                return self._run(line, prompt, empty, self.timeout, name=command[0])
++            finally:
++                if cover:
++                    shutil.rmtree(cover, ignore_errors=True)
+ 
+     def work(self, prompt, folder, seconds, confine=None):
+         """Run the tool as an agent in folder, with prompt on standard input, and return its
+@@ -675,6 +699,14 @@ class Agy(Command):
+     minus input_tokens, which holds for both (_agy_tokens).
+     """
+ 
++    #: agy keeps its sign-in in the keyring of the desktop, and in a file when it runs confined,
++    #: where it reaches no keyring. An agy outside the confinement that renews its token removes
++    #: that file: the sessions at desks then fail with "authentication failed" (a1_adm1 on
++    #: 2026-11-26 and a2_mfc on 2026-11-30, after the answers of the reviews at the end of a
++    #: round, which ran unconfined after a search of hours). So an agy whose agent has a
++    #: confined desk answers confined too, and uses the file alone.
++    SIGNED_IN_APART = True
++
+     def command(self):
+         """Return the agy command line: JSON lines in and out, the model, the effort if any.
+ 
+diff --git a/soft_control_loop/config.py b/soft_control_loop/config.py
+index a2ccb6b..cacde9f 100644
+--- a/soft_control_loop/config.py
++++ b/soft_control_loop/config.py
+@@ -608,6 +608,10 @@ def _agent(role, entry, usage):
+     agent = Agent(role, backend, entry.get("model", "scripted"), usage)
+     agent.desk = entry.get("work")
+     agent.seat = entry.get("pair")
++    work = agent.desk
++    if isinstance(work, dict) and work.get("confine", True) and hasattr(backend, "confine"):
++        backend.confine = {"read": work.get("read", []), "write": work.get("write", []),
++                           **({name: work[name] for name in ("only", "env") if work.get(name)})}
+     return agent
+ 
+ 

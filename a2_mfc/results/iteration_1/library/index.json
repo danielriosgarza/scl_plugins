@@ -1,0 +1,74 @@
+{
+ "saturation_downshift": {
+  "description": "Once cathode air is saturated (air near 1.0, more than about 2500 C of charge passed), the cathode caps the current. Feed beyond what that current consumes is wasted, and so is heater power. This skill lowers the feed toward margin*I/(0.0245*(S-0.115)) and cools the heater along the fermenter washout-safe curve F_wash(T)=32+5.75*(T-18), keeping feed at or below 88.5% of washout. A voltage-guarded buffer and a slowly decaying saturated-current reference stop feed and current from spiralling down. It helps in the long run-out of episodes where air stays at 1.0, which are most strong and medium feeds. It needs an estimate S of feed strength, the planned feed and temperature, voltage and current EMAs, a running peak voltage v_hi, the nominal and previous air command, the integrated charge, a flag that the cell is in its MPPT run, and a persistent memory dict. It returns (feed, temperature); the caller stores them as memory['f_cmd_prev'] and memory['t_cmd_prev'].",
+  "attempt": 10,
+  "subgoal": "start_pays_off",
+  "effect": {
+   "episodes": 80,
+   "score": 0.758,
+   "score_without": 0.743,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "cathode_capacity_probe": {
+  "description": "Estimates the cathode wear constant Q_salt online, in salt = 1/(1+Q/Q_salt) and I_lim = 12.5*salt*air. Every 500 C of charge, and every 2200 C once Q_salt is bracketed, it holds R constant for one step and dips air to 0.86*air_nom. A voltage drop above 8 mV shrinks the estimate x0.87; a drop under 4.5 mV raises it x1.2, or x1.1 once bracketed; the estimate is clipped to 2200..7500 C and starts at a safe 2900 C. Use it when air follows current over cathode capacity and you want less air and fewer aerobes on clean cathodes without starving worn ones. A fixed open-loop Q_salt starved low-Q_salt cells. It needs cumulative charge q_est, voltage, the current and its EMA, and the nominal air. Call it twice per step. First call it as cathode_capacity_probe(memory, v, q_est) before using memory['q_salt_est']; it returns True on the step after a probe, and then you should skip and reset the R-gradient history. Later call it with air_nom=..., i_est, i_ema and may_probe (mature and not cooling-latched); a non-None result is the probe air, and R must then be held at its current value.",
+  "attempt": 1,
+  "subgoal": "ignite_fast",
+  "effect": {
+   "episodes": 80,
+   "score": 0.757,
+   "score_without": 0.753,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "two_stage_ignition": {
+  "description": "Start-up schedule for a cold cell. It holds a very low resistance (r_start, about 50 ohm), almost no cathode air (air_start, about 0.05), a low feed and full heat until the first real current appears (V >= 0.010 V and I >= 0.18 mA). It then switches to a ramp (220 ohm, feed 85 mL/d, air 0.20, same heat) until the cell voltage reaches v_start, and only then reports the cell as started. In this program it removed the 1.25-1.75 days without current that a constant moderate start setting (about 330 ohm, feed 65, air 0.20) had cost, and so it cut start-phase heating. It needs only the observed voltage, the current in mA and a persistent memory dict; it keeps its stage in memory['ignition_stage']. It returns (done, action): action is (resistance, feed, air, heater) while starting, and None once done, when the caller takes over with its post-start control.",
+  "attempt": 7,
+  "subgoal": "start_pays_off",
+  "effect": {
+   "episodes": 80,
+   "score": 0.499,
+   "score_without": 0.488,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "estimate_feed_strength": {
+  "description": "Estimates the hidden feed strength S (kgCOD/m3) online from the lab COD reading and from current-per-feed stoichiometry, and stores it in memory['s_est']. The first COD reading sets S = COD/0.97. On each fresh lab result (lab_age 4) it blends towards COD/0.80 during start-up, or after start-up (when v_ema >= 0.35) towards COD/0.597. While the cathode is unsaturated (air < 0.95, V >= 0.44) it mixes that 35/65 with S_out + I/(0.0245*F). Readings above 1.3x the estimate get alpha 0.02 instead of 0.16, which rejects the 1.7x feed surges. Use it to supply the S that feed plans, resistance plans and saturation_downshift need. It needs the raw COD and lab_age, a running flag, v_ema, voltage, previous air and feed, the last commanded temperature and the current EMA in mA. It returns None until the first COD arrives.",
+  "attempt": 12,
+  "subgoal": "no_late_collapse",
+  "effect": {
+   "episodes": 80,
+   "score": 0.761,
+   "score_without": 0.684,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "cap_wear_by_current": {
+  "description": "Bounds an online estimate of the cathode wear rate 1/Q_salt using the current the cell actually delivers. In the model I_lim = 12.5*salt*air with salt = 1/(1+q/Q_salt), the observed current I sets a floor salt >= I/(12.55*air). That floor gives a ceiling (1/salt - 1)/q on 1/Q_salt, so a Q_salt estimate can never claim more wear than the delivered current allows. Calibrations that only push 1/Q_salt upward (air checks, full-air cathode-wall probes) overestimated wear by 11-19%; applied every step, this bound stopped air-saturated cells from over-cooling and under-feeding in the end phase. It needs the current 1/Q_salt estimate, the integrated charge q_est (C), the measured current (mA) and the previous air command. It acts only once q_est > 400 C and I > 0.5 mA, and returns the bounded 1/Q_salt clipped to 1/7000..1/2100.",
+  "attempt": 29,
+  "subgoal": "weak_feed_end_power",
+  "effect": {
+   "episodes": 80,
+   "score": 0.759,
+   "score_without": 0.754,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "min_heat_for_feed": {
+  "description": "Returns the lowest heater temperature (18-35 C) at which a feed of feed_ml_d mL/d stays within wash_frac of the fermenter washout flow. It uses a fitted concave washout curve, F_wash(T) = 50*(0.873*mu(T) - 0.02) with mu(T) = 3.0/d at 35 C on a Gaussian (T_opt 39.1 C, sigma 18.1 C); that is about 44 mL/d at 20 C, 106 at 30 C and 130 at 35 C. The linear curve 32+5.75*(T-18) underestimates washout by 3-5 mL/d between 24 and 33 C and so heats 0.6-1 K more than needed. Use it whenever the feed is held below its 35 C maximum, mostly in air-saturated, cathode-limited end phases, to stop paying for heat the fermenters do not need. It needs only the commanded feed and the fraction of washout you allow (0.55-0.91; this program's washout fraction comes from outlet substrate with Ks = 0.020 kgCOD/m3).",
+  "attempt": 38,
+  "subgoal": "fast_wear_end_power",
+  "effect": {
+   "episodes": 80,
+   "score": 0.751,
+   "score_without": 0.732,
+   "failed": 0,
+   "failed_without": 0
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "event": "end",
+ "time": "2026-12-01T04:16:08",
+ "reason": "the attempts budget is spent",
+ "attempts": 40,
+ "dollars": 446.4985,
+ "top": {
+  "attempt": 39,
+  "mean": 0.7716896082806968,
+  "failed": 0
+ },
+ "selected": {
+  "attempt": 39,
+  "mean": 0.7702696404851662,
+  "evaluation_mean": 0.7716896082806968,
+  "endings": {
+   "truncated": 100
+  },
+  "failed": 0
+ },
+ "finalists": 16,
+ "barred": {
+  "18": [
+   "no_clock"
+  ]
+ },
+ "played": {
+  "baseline": {
+   "episodes": 60,
+   "seconds": 138.5
+  },
+  "experiment": {
+   "episodes": 6848,
+   "seconds": 156835.5
+  },
+  "debug": {
+   "episodes": 252,
+   "seconds": 5819.8
+  },
+  "evaluation": {
+   "episodes": 10880,
+   "seconds": 93761.0
+  },
+  "tuning": {
+   "episodes": 18112,
+   "seconds": 41931.3
+  },
+  "trial": {
+   "episodes": 1760,
+   "seconds": 3870.8
+  },
+  "selection": {
+   "episodes": 1600,
+   "seconds": 3050.8
+  }
+ },
+ "met": [
+  "start_phase",
+  "hold",
+  "reach_520",
+  "reach_540",
+  "reach_560",
+  "reach_580",
+  "through_middle",
+  "reach_600",
+  "reach_620",
+  "reach_640",
+  "reach_660",
+  "reach_680",
+  "reach_700",
+  "reach_720",
+  "reach_740",
+  "reach_760"
+ ],
+ "skills": {
+  "cap_wear_by_current": 318536,
+  "cathode_capacity_probe": 994004,
+  "estimate_feed_strength": 852480,
+  "min_heat_for_feed": 0,
+  "saturation_downshift": 1123925,
+  "two_stage_ignition": 0
+ },
+ "imported_by": {},
+ "package": {
+  "commit": "bdc6520",
+  "dirty": true
+ }
+}

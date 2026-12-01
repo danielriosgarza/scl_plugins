@@ -1,0 +1,18 @@
+{
+ "claude": {"read": ["~/.local/bin/claude", "~/.local/share/claude/versions"],
+            "write": ["~/.claude"],
+            "only": {"~/.claude": [".credentials.json"]}},
+ "codex": {"read": ["~/.npm-global/bin", "~/.npm-global/lib/node_modules/@openai/codex"],
+           "write": ["~/.codex"],
+           "only": {"~/.codex": ["auth.json", "auth.json.lock", "auth.lock", "installation_id",
+                                 "version.json"]}},
+ "agy": {"read": ["~/.local/bin/agy"],
+         "write": ["~/.gemini", "~/.gemini/antigravity-cli", "~/.config/antigravity"],
+         "only": {"~/.gemini": ["oauth_creds.json", "google_accounts.json", "installation_id",
+                                "settings.json", "state.json", "trustedFolders.json",
+                                "projects.json", "antigravity-cli"],
+                  "~/.gemini/antigravity-cli": ["installation_id", "settings.json",
+                                                "jetski_state.pbtxt", "last_check.timestamp",
+                                                "updater", "antigravity-oauth-token"],
+                  "~/.config/antigravity": ["credential-user-scope"]}}
+}
