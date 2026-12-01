@@ -1,0 +1,51 @@
+{
+ "fable": {
+  "calls": 8,
+  "input_tokens": 1081847,
+  "cached_tokens": 71736,
+  "output_tokens": 152523,
+  "dollars": 14.196155199999998
+ },
+ "haiku": {
+  "calls": 35,
+  "input_tokens": 21667879,
+  "cached_tokens": 19619776,
+  "output_tokens": 530773,
+  "dollars": 0.6663945600000001
+ },
+ "gpt-6.2-astra": {
+  "calls": 9,
+  "input_tokens": 15692970,
+  "cached_tokens": 15366144,
+  "output_tokens": 72011,
+  "dollars": 11.6415056
+ },
+ "gemini-4-hydrogen": {
+  "calls": 23,
+  "input_tokens": 149692541,
+  "cached_tokens": 142434541,
+  "output_tokens": 1694231,
+  "dollars": 34.27632307499999
+ },
+ "gemini-4-carbon": {
+  "calls": 24,
+  "input_tokens": 92484496,
+  "cached_tokens": 85662764,
+  "output_tokens": 1939497,
+  "dollars": 204.36396200000001
+ },
+ "gemini-4-neon": {
+  "calls": 27,
+  "input_tokens": 130965278,
+  "cached_tokens": 123362931,
+  "output_tokens": 2051000,
+  "dollars": 72.07648065
+ },
+ "opus": {
+  "calls": 25,
+  "input_tokens": 972469,
+  "cached_tokens": 0,
+  "output_tokens": 168662,
+  "dollars": 7.263115999999999
+ }
+}

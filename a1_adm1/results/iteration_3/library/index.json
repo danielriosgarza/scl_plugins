@@ -1,0 +1,86 @@
+{
+ "startup_vfa_wave_done": {
+  "description": "Tells whether the digester's startup VFA wave has passed, so that triggers based on lab VFA readings do not fire on the transient acid peak of the first days. It keeps the peak of fresh lab total VFA (in memory) and reports done for good once that peak exceeded min_peak and a fresh reading fell below drop times it. Call it every step with the lab total VFA (or None) and a flag that the lab reading is fresh (lab_age at its smallest value), and gate VFA latch or pause rules on its result.",
+  "attempt": 5,
+  "subgoal": "hold_the_load",
+  "effect": {
+   "episodes": 80,
+   "score": 13643.974,
+   "score_without": 9368.612,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "capped_share_trend": {
+  "description": "Tracks the methane share of the biogas, ch4/(ch4+co2), with a fast and a slow moving average. It returns the fast share and a trend-penalised share for an early warning of acidification. The slow reference is capped at share_low + ref_cap, so the normal fall in share during the startup feed transition (about 0.64 to 0.52) does not trip the brake. Without the cap, every episode had 5 to 8 false trips in steps 11 to 20 that stalled the load ramp, while real collapses are still caught well ahead (28/28 in replay). Call it every step with ch4_flow, co2_flow and your share_low, and brake when share_eff < share_low; it keeps 'share_ema' and 'share_slow' in memory.",
+  "attempt": 7,
+  "subgoal": "ride_the_start",
+  "effect": {
+   "episodes": 80,
+   "score": 11979.826,
+   "score_without": 11954.381,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "lab_acid_nowcast": {
+  "description": "Estimates the digester's total acids now, not as they were when the lab sampled them. It integrates an acid mass balance (concentrate and sludge feed in, methane out, dilution) forward from the latest lab total VFA over the steps since that sample. Each time a fresh sample arrives it corrects the episode's sludge acid yield, so acid triggers react to the current state instead of a value lab_age steps old. Call it every step with the feed rates, the pressure-corrected methane flow, the lab total VFA (kgCOD/m3, or None) and lab_age; it returns (vfa_est, a_sludge) and keeps 'acid_hist', 'a_sludge' and 'prev_lab_vfa' in memory.",
+  "attempt": 11,
+  "subgoal": "margin_at_high_load",
+  "effect": {
+   "episodes": 80,
+   "score": 14894.236,
+   "score_without": 14403.315,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "carbonate_ph_fusion": {
+  "description": "Estimates pH from carbonate equilibrium, independently of the noisy pH probe. It uses lab inorganic carbon, the CO2 partial pressure of the gas (KH 27.1 mM/bar, pKa1 6.28) and a proton shift for acids that changed since the lab sample. It returns a fused pH (half probe EMA, half chemical; RMSE about 0.03 instead of 0.045) for regulation, and a safety pH (the lower of the two) so that streaks of high probe noise cannot hide a falling pH. Call it with the smoothed probe pH, inorganic carbon (mM), smoothed pCO2 (bar) and the acid change since the lab sample (kgCOD/m3), and use ph_safety in safety cuts.",
+  "attempt": 11,
+  "subgoal": "margin_at_high_load",
+  "effect": {
+   "episodes": 80,
+   "score": 14894.236,
+   "score_without": 14845.818,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "gas_paced_carb_ramp": {
+  "description": "Sets the carbohydrate feed during startup from the methane the digester already makes. The target is the net methane left after the share expected from sludge (8 per m3/d of sludge plus 84 m3/d of unobserved inflow), divided by 65 per m3/d of carbohydrate, plus half a step, capped at the startup carbohydrate. Fixed startup loads collapsed in 6 of 6 and later in 9 of 16 episodes; this schedule raises the feed over about 30 steps as the methanogens grow. Call it each startup step with a pressure-corrected net methane estimate (m3/d at 1 atm, minus the acid-outflow penalty), the sludge rate, the cap and the step, and stop the ramp once it returns the cap.",
+  "attempt": 20,
+  "subgoal": "load_each_digester",
+  "effect": {
+   "episodes": 80,
+   "score": 14037.953,
+   "score_without": 6468.485,
+   "failed": 0,
+   "failed_without": 34
+  }
+ },
+ "ic_settling_forecast": {
+  "description": "Forecasts the level at which the digester's inorganic-carbon (alkalinity) reserve will settle under the present feed, instead of using the lagging lab reading. It works from the daily fresh lab IC samples in three steps. First it corrects each sample for bicarbonate displaced by acids (+13 mM per kgCOD/m3 of lab VFA above 0.45). Then it compares three spaced 6-sample windows and extrapolates an exponential approach, with the ratio bounded by the hydraulic residence time. Last it adds a stoichiometric lead for feed changes the lab has not yet seen (-0.34/-0.26 mM per m3/d carbohydrate up/down, +0.06/+0.09 mM per m3/d sludge). Use it at high load to step the carbohydrate down, hold or step up against an IC floor before the present IC or pH shows trouble; in the experiments it prevented a pH-4.5 run-out collapse caused by noisy lab IC and pH readings, and allowed higher holds. Call it every step with the lab IC (mM, or None), the latest lab total VFA (kgCOD/m3), a flag for a fresh sample, the current feed rates and their day-smoothed values (EMA weight 0.25). It keeps 'ic_buf', 'cb_buf' and 'sl_buf' in memory.",
+  "attempt": 13,
+  "subgoal": "keep_the_high_load",
+  "effect": {
+   "episodes": 80,
+   "score": 13770.103,
+   "score_without": 13464.506,
+   "failed": 0,
+   "failed_without": 3
+  }
+ },
+ "sludge_buffer_estimate": {
+  "description": "Estimates how well buffered the incoming sludge is, its undiluted alkalinity minus a nominal level in mM (about -34 to +36; positive means protein-rich, well-buffered sludge), from the daily lab inorganic carbon. It adds back bicarbonate displaced by lab acids (13.5 mM per kgCOD/m3), undoes dilution by the unbuffered carbohydrate feed using residence-lagged tank flows, and adds the ammonia-bicarbonate taken up by biomass grown on carbohydrate (115 mM per unit carbohydrate share). This removes the startup washdown bias and the sag at high carbohydrate load, and it tracked true sludge protein at r = 0.95 over 80 episodes. Use it to set sludge- and carbohydrate-specific load targets or pH references per digester. Call it every step with lab IC (mM, or None), lab total VFA (kgCOD/m3, or None), a fresh-lab flag and the applied feed rates. It keeps 'qs_tank', 'qc_tank', 'alk_ema' and 'buf_est' in memory.",
+  "attempt": 17,
+  "subgoal": "load_each_digester",
+  "effect": {
+   "episodes": 80,
+   "score": 13757.244,
+   "score_without": 13078.087,
+   "failed": 0,
+   "failed_without": 2
+  }
+ }
+}

@@ -1,0 +1,2982 @@
+[
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.15,
+   "vfa_limit_ss": 0.8,
+   "cut_gain": 115.0,
+   "vfa_lookahead": 0.28,
+   "ph_target": 6.7,
+   "ph_gain": 30.0,
+   "carb_max": 280.0,
+   "sludge_max": 450.0,
+   "sludge_per_carb": 2.12,
+   "max_q_tot": 700.0
+  },
+  "key": [
+   0,
+   -15730.662634447533
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.82804,
+   "vfa_limit_ss": 0.606281,
+   "cut_gain": 137.786,
+   "vfa_lookahead": 0.0360763,
+   "ph_target": 6.69394,
+   "ph_gain": 34.8383,
+   "carb_max": 242.601,
+   "sludge_max": 340.041,
+   "sludge_per_carb": 2.23633,
+   "max_q_tot": 777.473
+  },
+  "key": [
+   0,
+   -14973.627115026204
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 1.68417,
+   "vfa_limit_ss": 0.704905,
+   "cut_gain": 216.209,
+   "vfa_lookahead": 0.145866,
+   "ph_target": 6.65681,
+   "ph_gain": 94.9112,
+   "carb_max": 211.101,
+   "sludge_max": 516.903,
+   "sludge_per_carb": 1.76182,
+   "max_q_tot": 817.287
+  },
+  "key": [
+   0,
+   -15100.509845756285
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 3.02943,
+   "vfa_limit_ss": 0.543181,
+   "cut_gain": 87.0975,
+   "vfa_lookahead": 0.299256,
+   "ph_target": 6.59432,
+   "ph_gain": 44.9099,
+   "carb_max": 219.014,
+   "sludge_max": 283.551,
+   "sludge_per_carb": 2.29295,
+   "max_q_tot": 690.708
+  },
+  "key": [
+   3,
+   -10128.55617991847
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.03454,
+   "vfa_limit_ss": 0.785562,
+   "cut_gain": 103.261,
+   "vfa_lookahead": 0.0422545,
+   "ph_target": 6.75653,
+   "ph_gain": 61.4952,
+   "carb_max": 280.377,
+   "sludge_max": 492.305,
+   "sludge_per_carb": 1.78834,
+   "max_q_tot": 628.225
+  },
+  "key": [
+   0,
+   -14960.170091443368
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.48736,
+   "vfa_limit_ss": 1.144,
+   "cut_gain": 126.508,
+   "vfa_lookahead": 0.3658,
+   "ph_target": 6.6135,
+   "ph_gain": 50.7497,
+   "carb_max": 299.138,
+   "sludge_max": 440.264,
+   "sludge_per_carb": 2.70812,
+   "max_q_tot": 762.491
+  },
+  "key": [
+   5,
+   -10653.624481704002
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 1.90561,
+   "vfa_limit_ss": 0.454402,
+   "cut_gain": 145.215,
+   "vfa_lookahead": 0.00500129,
+   "ph_target": 6.81127,
+   "ph_gain": 21.7308,
+   "carb_max": 238.383,
+   "sludge_max": 402.316,
+   "sludge_per_carb": 1.63347,
+   "max_q_tot": 656.264
+  },
+  "key": [
+   0,
+   -12930.261701404763
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 1.6198,
+   "vfa_limit_ss": 0.691983,
+   "cut_gain": 129.697,
+   "vfa_lookahead": 0.423253,
+   "ph_target": 6.60674,
+   "ph_gain": 18.4129,
+   "carb_max": 282.869,
+   "sludge_max": 458.209,
+   "sludge_per_carb": 3.14242,
+   "max_q_tot": 630.565
+  },
+  "key": [
+   0,
+   -14615.429881308119
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 1.17638,
+   "vfa_limit_ss": 0.525211,
+   "cut_gain": 99.5368,
+   "vfa_lookahead": 0.226558,
+   "ph_target": 6.63519,
+   "ph_gain": 49.8422,
+   "carb_max": 198.908,
+   "sludge_max": 538.625,
+   "sludge_per_carb": 1.62922,
+   "max_q_tot": 797.625
+  },
+  "key": [
+   0,
+   -14511.893976699319
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 1.85573,
+   "vfa_limit_ss": 0.927998,
+   "cut_gain": 111.775,
+   "vfa_lookahead": 0.306756,
+   "ph_target": 6.66645,
+   "ph_gain": 31.9153,
+   "carb_max": 291.187,
+   "sludge_max": 377.412,
+   "sludge_per_carb": 2.23119,
+   "max_q_tot": 667.117
+  },
+  "key": [
+   6,
+   -7949.6490461917865
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.82504,
+   "vfa_limit_ss": 1.15062,
+   "cut_gain": 192.105,
+   "vfa_lookahead": 0.367899,
+   "ph_target": 6.78768,
+   "ph_gain": 12.1195,
+   "carb_max": 275.578,
+   "sludge_max": 432.288,
+   "sludge_per_carb": 1.5782,
+   "max_q_tot": 620.108
+  },
+  "key": [
+   0,
+   -14600.286241611593
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 1.51283,
+   "vfa_limit_ss": 0.669582,
+   "cut_gain": 127.529,
+   "vfa_lookahead": 0.291379,
+   "ph_target": 6.75212,
+   "ph_gain": 25.8139,
+   "carb_max": 179.528,
+   "sludge_max": 537.552,
+   "sludge_per_carb": 2.21014,
+   "max_q_tot": 748.623
+  },
+  "key": [
+   0,
+   -14096.301810370132
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.4826,
+   "vfa_limit_ss": 0.874954,
+   "cut_gain": 202.256,
+   "vfa_lookahead": 0.190814,
+   "ph_target": 6.7428,
+   "ph_gain": 22.3486,
+   "carb_max": 279.709,
+   "sludge_max": 474.766,
+   "sludge_per_carb": 2.65704,
+   "max_q_tot": 682.822
+  },
+  "key": [
+   0,
+   -15055.236210122775
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.53241,
+   "vfa_limit_ss": 0.714893,
+   "cut_gain": 40.1079,
+   "vfa_lookahead": 0.616711,
+   "ph_target": 6.745,
+   "ph_gain": 43.9476,
+   "carb_max": 245.99,
+   "sludge_max": 449.511,
+   "sludge_per_carb": 2.92868,
+   "max_q_tot": 654.787
+  },
+  "key": [
+   0,
+   -14966.785179965458
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.30826,
+   "vfa_limit_ss": 0.511915,
+   "cut_gain": 126.202,
+   "vfa_lookahead": 0.0204602,
+   "ph_target": 6.65787,
+   "ph_gain": 20.4425,
+   "carb_max": 297.903,
+   "sludge_max": 395.589,
+   "sludge_per_carb": 2.03188,
+   "max_q_tot": 695.414
+  },
+  "key": [
+   0,
+   -14967.606791213806
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.11553,
+   "vfa_limit_ss": 0.542488,
+   "cut_gain": 162.898,
+   "vfa_lookahead": 0.335193,
+   "ph_target": 6.71288,
+   "ph_gain": 96.6699,
+   "carb_max": 257.787,
+   "sludge_max": 505.424,
+   "sludge_per_carb": 3.24485,
+   "max_q_tot": 627.499
+  },
+  "key": [
+   0,
+   -12837.755391356302
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 1.40283,
+   "vfa_limit_ss": 0.739461,
+   "cut_gain": 55.4694,
+   "vfa_lookahead": 0.458322,
+   "ph_target": 6.7549,
+   "ph_gain": 30.169,
+   "carb_max": 263.161,
+   "sludge_max": 503.609,
+   "sludge_per_carb": 1.73957,
+   "max_q_tot": 642.169
+  },
+  "key": [
+   0,
+   -14956.000545534822
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.81152,
+   "vfa_limit_ss": 0.539539,
+   "cut_gain": 61.4153,
+   "vfa_lookahead": 0.404723,
+   "ph_target": 6.67394,
+   "ph_gain": 25.6195,
+   "carb_max": 268.137,
+   "sludge_max": 388.726,
+   "sludge_per_carb": 2.27648,
+   "max_q_tot": 752.35
+  },
+  "key": [
+   0,
+   -15339.593700136938
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.88753,
+   "vfa_limit_ss": 0.829246,
+   "cut_gain": 119.397,
+   "vfa_lookahead": 0.0725373,
+   "ph_target": 6.70247,
+   "ph_gain": 40.1472,
+   "carb_max": 221.792,
+   "sludge_max": 426.493,
+   "sludge_per_carb": 1.9341,
+   "max_q_tot": 664.886
+  },
+  "key": [
+   1,
+   -14048.192886480369
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 1.26524,
+   "vfa_limit_ss": 1.04839,
+   "cut_gain": 97.7824,
+   "vfa_lookahead": 0.43217,
+   "ph_target": 6.69882,
+   "ph_gain": 28.1839,
+   "carb_max": 230.492,
+   "sludge_max": 484.536,
+   "sludge_per_carb": 2.29404,
+   "max_q_tot": 606.152
+  },
+  "key": [
+   2,
+   -11552.47854334165
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 0.969153,
+   "vfa_limit_ss": 0.65208,
+   "cut_gain": 212.513,
+   "vfa_lookahead": 0.557137,
+   "ph_target": 6.67243,
+   "ph_gain": 36.7229,
+   "carb_max": 272.355,
+   "sludge_max": 541.157,
+   "sludge_per_carb": 2.43359,
+   "max_q_tot": 763.274
+  },
+  "key": [
+   0,
+   -13791.194363906265
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.79939,
+   "vfa_limit_ss": 0.646376,
+   "cut_gain": 68.897,
+   "vfa_lookahead": 0.414366,
+   "ph_target": 6.65108,
+   "ph_gain": 37.7269,
+   "carb_max": 281.51,
+   "sludge_max": 404.884,
+   "sludge_per_carb": 1.42389,
+   "max_q_tot": 639.251
+  },
+  "key": [
+   0,
+   -15830.451358127035
+  ],
+  "best": true
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 2.32799,
+   "vfa_limit_ss": 0.755196,
+   "cut_gain": 114.48,
+   "vfa_lookahead": 0.0677557,
+   "ph_target": 6.59016,
+   "ph_gain": 61.6118,
+   "carb_max": 243.075,
+   "sludge_max": 377.385,
+   "sludge_per_carb": 2.65557,
+   "max_q_tot": 727.16
+  },
+  "key": [
+   4,
+   -12240.756099382781
+  ],
+  "best": false
+ },
+ {
+  "generation": 1,
+  "values": {
+   "vfa_limit": 3.07429,
+   "vfa_limit_ss": 0.962831,
+   "cut_gain": 116.966,
+   "vfa_lookahead": 0.0679425,
+   "ph_target": 6.82841,
+   "ph_gain": 25.1755,
+   "carb_max": 239.906,
+   "sludge_max": 432.293,
+   "sludge_per_carb": 2.00042,
+   "max_q_tot": 813.839
+  },
+  "key": [
+   0,
+   -14783.578267087008
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.79939,
+   "vfa_limit_ss": 0.646376,
+   "cut_gain": 68.897,
+   "vfa_lookahead": 0.414366,
+   "ph_target": 6.65108,
+   "ph_gain": 37.7269,
+   "carb_max": 281.51,
+   "sludge_max": 404.884,
+   "sludge_per_carb": 1.42389,
+   "max_q_tot": 639.251
+  },
+  "key": [
+   0,
+   -15464.392905309107
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.36127,
+   "vfa_limit_ss": 0.672705,
+   "cut_gain": 115.38,
+   "vfa_lookahead": 0.311239,
+   "ph_target": 6.67046,
+   "ph_gain": 47.0644,
+   "carb_max": 260.187,
+   "sludge_max": 440.128,
+   "sludge_per_carb": 1.89555,
+   "max_q_tot": 727.222
+  },
+  "key": [
+   0,
+   -15197.142925044716
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.24455,
+   "vfa_limit_ss": 0.811133,
+   "cut_gain": 66.3063,
+   "vfa_lookahead": 0.281241,
+   "ph_target": 6.63966,
+   "ph_gain": 49.9086,
+   "carb_max": 277.487,
+   "sludge_max": 449.463,
+   "sludge_per_carb": 1.77032,
+   "max_q_tot": 723.591
+  },
+  "key": [
+   0,
+   -15808.450266480833
+  ],
+  "best": true
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.01432,
+   "vfa_limit_ss": 0.745396,
+   "cut_gain": 91.0944,
+   "vfa_lookahead": 0.339273,
+   "ph_target": 6.71044,
+   "ph_gain": 29.8554,
+   "carb_max": 193.893,
+   "sludge_max": 408.629,
+   "sludge_per_carb": 2.20913,
+   "max_q_tot": 705.671
+  },
+  "key": [
+   0,
+   -14573.020203964457
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 1.88651,
+   "vfa_limit_ss": 0.59833,
+   "cut_gain": 210.639,
+   "vfa_lookahead": 0.52356,
+   "ph_target": 6.61236,
+   "ph_gain": 28.0868,
+   "carb_max": 240.202,
+   "sludge_max": 510.144,
+   "sludge_per_carb": 1.82056,
+   "max_q_tot": 752.496
+  },
+  "key": [
+   0,
+   -14244.23029394034
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.44137,
+   "vfa_limit_ss": 0.672664,
+   "cut_gain": 93.452,
+   "vfa_lookahead": 0.43116,
+   "ph_target": 6.67253,
+   "ph_gain": 16.7733,
+   "carb_max": 256.443,
+   "sludge_max": 374.406,
+   "sludge_per_carb": 1.92682,
+   "max_q_tot": 697.647
+  },
+  "key": [
+   0,
+   -15032.128725702498
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 1.91262,
+   "vfa_limit_ss": 0.986053,
+   "cut_gain": 108.051,
+   "vfa_lookahead": 0.518667,
+   "ph_target": 6.63452,
+   "ph_gain": 58.1002,
+   "carb_max": 282.645,
+   "sludge_max": 408.247,
+   "sludge_per_carb": 1.4221,
+   "max_q_tot": 756.752
+  },
+  "key": [
+   7,
+   -6401.465415018551
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.7114,
+   "vfa_limit_ss": 0.770255,
+   "cut_gain": 120.187,
+   "vfa_lookahead": 0.345172,
+   "ph_target": 6.6982,
+   "ph_gain": 40.8008,
+   "carb_max": 271.787,
+   "sludge_max": 466.379,
+   "sludge_per_carb": 1.59652,
+   "max_q_tot": 784.442
+  },
+  "key": [
+   0,
+   -15500.136840240815
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 3.18535,
+   "vfa_limit_ss": 1.01996,
+   "cut_gain": 150.167,
+   "vfa_lookahead": 0.303983,
+   "ph_target": 6.61782,
+   "ph_gain": 70.5894,
+   "carb_max": 284.408,
+   "sludge_max": 399.725,
+   "sludge_per_carb": 2.14813,
+   "max_q_tot": 698.392
+  },
+  "key": [
+   5,
+   -8141.056085670941
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 1.80458,
+   "vfa_limit_ss": 0.674345,
+   "cut_gain": 95.4203,
+   "vfa_lookahead": 0.240581,
+   "ph_target": 6.64769,
+   "ph_gain": 34.5615,
+   "carb_max": 220.532,
+   "sludge_max": 547.574,
+   "sludge_per_carb": 2.38635,
+   "max_q_tot": 655.402
+  },
+  "key": [
+   0,
+   -14889.608417758564
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.62313,
+   "vfa_limit_ss": 0.690554,
+   "cut_gain": 110.708,
+   "vfa_lookahead": 0.521179,
+   "ph_target": 6.70091,
+   "ph_gain": 16.134,
+   "carb_max": 249.792,
+   "sludge_max": 351.791,
+   "sludge_per_carb": 2.02248,
+   "max_q_tot": 738.398
+  },
+  "key": [
+   0,
+   -14618.817395532538
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.45256,
+   "vfa_limit_ss": 0.643054,
+   "cut_gain": 118.151,
+   "vfa_lookahead": 0.34538,
+   "ph_target": 6.75104,
+   "ph_gain": 52.2327,
+   "carb_max": 251.916,
+   "sludge_max": 465.849,
+   "sludge_per_carb": 2.18191,
+   "max_q_tot": 804.365
+  },
+  "key": [
+   0,
+   -14318.270474238961
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.9122,
+   "vfa_limit_ss": 0.639578,
+   "cut_gain": 174.674,
+   "vfa_lookahead": 0.228688,
+   "ph_target": 6.61387,
+   "ph_gain": 28.2045,
+   "carb_max": 276.654,
+   "sludge_max": 361.411,
+   "sludge_per_carb": 2.44182,
+   "max_q_tot": 720.755
+  },
+  "key": [
+   1,
+   -13268.715392963693
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.62837,
+   "vfa_limit_ss": 0.618679,
+   "cut_gain": 96.9744,
+   "vfa_lookahead": 0.374281,
+   "ph_target": 6.62762,
+   "ph_gain": 54.1376,
+   "carb_max": 232.555,
+   "sludge_max": 357.058,
+   "sludge_per_carb": 1.56266,
+   "max_q_tot": 755.769
+  },
+  "key": [
+   1,
+   -13305.122941168545
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 1.69959,
+   "vfa_limit_ss": 0.763022,
+   "cut_gain": 115.439,
+   "vfa_lookahead": 0.219362,
+   "ph_target": 6.66907,
+   "ph_gain": 97.8559,
+   "carb_max": 283.075,
+   "sludge_max": 479.649,
+   "sludge_per_carb": 1.79719,
+   "max_q_tot": 627.027
+  },
+  "key": [
+   2,
+   -13348.148592600042
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.83273,
+   "vfa_limit_ss": 0.861265,
+   "cut_gain": 149.066,
+   "vfa_lookahead": 0.38002,
+   "ph_target": 6.69524,
+   "ph_gain": 51.6148,
+   "carb_max": 251.652,
+   "sludge_max": 490.506,
+   "sludge_per_carb": 1.97242,
+   "max_q_tot": 596.481
+  },
+  "key": [
+   3,
+   -12042.83143497451
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.40976,
+   "vfa_limit_ss": 0.629058,
+   "cut_gain": 220.757,
+   "vfa_lookahead": 0.598394,
+   "ph_target": 6.62146,
+   "ph_gain": 67.4421,
+   "carb_max": 253.417,
+   "sludge_max": 450.205,
+   "sludge_per_carb": 1.70958,
+   "max_q_tot": 734.06
+  },
+  "key": [
+   0,
+   -14588.009346386914
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 3.00437,
+   "vfa_limit_ss": 0.71272,
+   "cut_gain": 95.4443,
+   "vfa_lookahead": 0.269983,
+   "ph_target": 6.63354,
+   "ph_gain": 39.2238,
+   "carb_max": 223.113,
+   "sludge_max": 497.646,
+   "sludge_per_carb": 1.93697,
+   "max_q_tot": 670.523
+  },
+  "key": [
+   0,
+   -15426.35581331831
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.0221,
+   "vfa_limit_ss": 0.585506,
+   "cut_gain": 73.969,
+   "vfa_lookahead": 0.440322,
+   "ph_target": 6.71525,
+   "ph_gain": 11.5656,
+   "carb_max": 224.95,
+   "sludge_max": 516.521,
+   "sludge_per_carb": 2.41666,
+   "max_q_tot": 771.874
+  },
+  "key": [
+   0,
+   -13872.24674395406
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 1.35494,
+   "vfa_limit_ss": 0.822648,
+   "cut_gain": 48.3883,
+   "vfa_lookahead": 0.364898,
+   "ph_target": 6.62324,
+   "ph_gain": 51.0685,
+   "carb_max": 241.994,
+   "sludge_max": 450.928,
+   "sludge_per_carb": 1.54484,
+   "max_q_tot": 730.229
+  },
+  "key": [
+   1,
+   -15596.122159996838
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 1.83937,
+   "vfa_limit_ss": 0.68658,
+   "cut_gain": 91.7007,
+   "vfa_lookahead": 0.58031,
+   "ph_target": 6.69759,
+   "ph_gain": 52.2862,
+   "carb_max": 245.67,
+   "sludge_max": 408.933,
+   "sludge_per_carb": 1.79516,
+   "max_q_tot": 794.495
+  },
+  "key": [
+   0,
+   -15031.824091917242
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.99185,
+   "vfa_limit_ss": 0.513314,
+   "cut_gain": 94.8924,
+   "vfa_lookahead": 0.192465,
+   "ph_target": 6.66344,
+   "ph_gain": 59.9662,
+   "carb_max": 226.918,
+   "sludge_max": 468.926,
+   "sludge_per_carb": 2.57994,
+   "max_q_tot": 655.603
+  },
+  "key": [
+   0,
+   -13887.192615795171
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.17442,
+   "vfa_limit_ss": 0.705638,
+   "cut_gain": 130.364,
+   "vfa_lookahead": 0.118054,
+   "ph_target": 6.71531,
+   "ph_gain": 52.8967,
+   "carb_max": 257.415,
+   "sludge_max": 428.804,
+   "sludge_per_carb": 2.63418,
+   "max_q_tot": 645.636
+  },
+  "key": [
+   0,
+   -14468.615725332658
+  ],
+  "best": false
+ },
+ {
+  "generation": 2,
+  "values": {
+   "vfa_limit": 2.32838,
+   "vfa_limit_ss": 0.615925,
+   "cut_gain": 168.025,
+   "vfa_lookahead": 0.359659,
+   "ph_target": 6.70863,
+   "ph_gain": 51.81,
+   "carb_max": 265.065,
+   "sludge_max": 448.112,
+   "sludge_per_carb": 1.78099,
+   "max_q_tot": 762.357
+  },
+  "key": [
+   0,
+   -14605.421198153623
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.24455,
+   "vfa_limit_ss": 0.811133,
+   "cut_gain": 66.3063,
+   "vfa_lookahead": 0.281241,
+   "ph_target": 6.63966,
+   "ph_gain": 49.9086,
+   "carb_max": 277.487,
+   "sludge_max": 449.463,
+   "sludge_per_carb": 1.77032,
+   "max_q_tot": 723.591
+  },
+  "key": [
+   1,
+   -13238.746105954995
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.68993,
+   "vfa_limit_ss": 0.735121,
+   "cut_gain": 87.7087,
+   "vfa_lookahead": 0.32769,
+   "ph_target": 6.65562,
+   "ph_gain": 41.915,
+   "carb_max": 263.474,
+   "sludge_max": 454.593,
+   "sludge_per_carb": 1.68193,
+   "max_q_tot": 704.452
+  },
+  "key": [
+   0,
+   -14343.61333278144
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.572,
+   "vfa_limit_ss": 0.77497,
+   "cut_gain": 119.241,
+   "vfa_lookahead": 0.365664,
+   "ph_target": 6.65019,
+   "ph_gain": 50.5449,
+   "carb_max": 264.495,
+   "sludge_max": 499.701,
+   "sludge_per_carb": 1.72397,
+   "max_q_tot": 726.931
+  },
+  "key": [
+   0,
+   -14143.641556539662
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.55139,
+   "vfa_limit_ss": 0.801547,
+   "cut_gain": 100.797,
+   "vfa_lookahead": 0.368556,
+   "ph_target": 6.65187,
+   "ph_gain": 50.263,
+   "carb_max": 258.809,
+   "sludge_max": 427.104,
+   "sludge_per_carb": 1.70964,
+   "max_q_tot": 650.978
+  },
+  "key": [
+   4,
+   -10273.051924267778
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.57334,
+   "vfa_limit_ss": 0.689441,
+   "cut_gain": 97.9095,
+   "vfa_lookahead": 0.326043,
+   "ph_target": 6.64135,
+   "ph_gain": 39.3617,
+   "carb_max": 229.385,
+   "sludge_max": 464.377,
+   "sludge_per_carb": 1.51773,
+   "max_q_tot": 708.612
+  },
+  "key": [
+   0,
+   -14159.07008014136
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 3.15603,
+   "vfa_limit_ss": 0.709831,
+   "cut_gain": 109.85,
+   "vfa_lookahead": 0.368512,
+   "ph_target": 6.65989,
+   "ph_gain": 45.5101,
+   "carb_max": 264.696,
+   "sludge_max": 485.939,
+   "sludge_per_carb": 1.77463,
+   "max_q_tot": 618.386
+  },
+  "key": [
+   1,
+   -13831.005465680919
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.5465,
+   "vfa_limit_ss": 0.797439,
+   "cut_gain": 105.629,
+   "vfa_lookahead": 0.305765,
+   "ph_target": 6.6467,
+   "ph_gain": 33.7888,
+   "carb_max": 271.161,
+   "sludge_max": 465.569,
+   "sludge_per_carb": 1.66015,
+   "max_q_tot": 656.327
+  },
+  "key": [
+   2,
+   -11881.953674968338
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.84696,
+   "vfa_limit_ss": 0.723704,
+   "cut_gain": 68.5904,
+   "vfa_lookahead": 0.346694,
+   "ph_target": 6.67798,
+   "ph_gain": 20.2334,
+   "carb_max": 273.972,
+   "sludge_max": 462.367,
+   "sludge_per_carb": 1.52768,
+   "max_q_tot": 625.815
+  },
+  "key": [
+   1,
+   -12433.440851918815
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.53807,
+   "vfa_limit_ss": 0.764343,
+   "cut_gain": 64.8256,
+   "vfa_lookahead": 0.217735,
+   "ph_target": 6.68403,
+   "ph_gain": 35.7364,
+   "carb_max": 270.872,
+   "sludge_max": 379.137,
+   "sludge_per_carb": 1.81757,
+   "max_q_tot": 742.852
+  },
+  "key": [
+   0,
+   -13906.540118975836
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.93196,
+   "vfa_limit_ss": 0.664119,
+   "cut_gain": 68.5515,
+   "vfa_lookahead": 0.329086,
+   "ph_target": 6.65725,
+   "ph_gain": 37.9776,
+   "carb_max": 232.426,
+   "sludge_max": 482.774,
+   "sludge_per_carb": 1.69015,
+   "max_q_tot": 713.523
+  },
+  "key": [
+   0,
+   -14234.603132983793
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.30082,
+   "vfa_limit_ss": 0.681968,
+   "cut_gain": 84.1238,
+   "vfa_lookahead": 0.303193,
+   "ph_target": 6.62519,
+   "ph_gain": 35.2832,
+   "carb_max": 227.655,
+   "sludge_max": 460.871,
+   "sludge_per_carb": 2.01872,
+   "max_q_tot": 674.642
+  },
+  "key": [
+   0,
+   -14155.991823521861
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 3.10863,
+   "vfa_limit_ss": 0.870777,
+   "cut_gain": 104.063,
+   "vfa_lookahead": 0.343216,
+   "ph_target": 6.61915,
+   "ph_gain": 39.9752,
+   "carb_max": 254.787,
+   "sludge_max": 464.024,
+   "sludge_per_carb": 1.67925,
+   "max_q_tot": 749.47
+  },
+  "key": [
+   1,
+   -13284.321351016353
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.70991,
+   "vfa_limit_ss": 0.527341,
+   "cut_gain": 82.8402,
+   "vfa_lookahead": 0.315563,
+   "ph_target": 6.66189,
+   "ph_gain": 34.4975,
+   "carb_max": 247.976,
+   "sludge_max": 489.378,
+   "sludge_per_carb": 1.68462,
+   "max_q_tot": 733.961
+  },
+  "key": [
+   0,
+   -13664.540424658593
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.93652,
+   "vfa_limit_ss": 0.706719,
+   "cut_gain": 113.47,
+   "vfa_lookahead": 0.22724,
+   "ph_target": 6.63799,
+   "ph_gain": 32.837,
+   "carb_max": 258.728,
+   "sludge_max": 432.009,
+   "sludge_per_carb": 1.52979,
+   "max_q_tot": 721.789
+  },
+  "key": [
+   0,
+   -14245.62821520178
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.20758,
+   "vfa_limit_ss": 0.711085,
+   "cut_gain": 108.13,
+   "vfa_lookahead": 0.295422,
+   "ph_target": 6.64377,
+   "ph_gain": 39.0331,
+   "carb_max": 241.652,
+   "sludge_max": 439.151,
+   "sludge_per_carb": 1.62256,
+   "max_q_tot": 679.118
+  },
+  "key": [
+   0,
+   -14185.73074202384
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.46335,
+   "vfa_limit_ss": 0.638178,
+   "cut_gain": 91.5933,
+   "vfa_lookahead": 0.205773,
+   "ph_target": 6.66191,
+   "ph_gain": 36.478,
+   "carb_max": 294.606,
+   "sludge_max": 480.898,
+   "sludge_per_carb": 1.74435,
+   "max_q_tot": 703.907
+  },
+  "key": [
+   0,
+   -14028.815605016132
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.59867,
+   "vfa_limit_ss": 0.719473,
+   "cut_gain": 84.2647,
+   "vfa_lookahead": 0.162779,
+   "ph_target": 6.66606,
+   "ph_gain": 52.903,
+   "carb_max": 265.304,
+   "sludge_max": 516.12,
+   "sludge_per_carb": 1.84488,
+   "max_q_tot": 669.079
+  },
+  "key": [
+   0,
+   -14303.041411699998
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.26814,
+   "vfa_limit_ss": 0.729866,
+   "cut_gain": 85.5328,
+   "vfa_lookahead": 0.435403,
+   "ph_target": 6.6656,
+   "ph_gain": 60.2039,
+   "carb_max": 263.38,
+   "sludge_max": 437.807,
+   "sludge_per_carb": 1.73065,
+   "max_q_tot": 795.515
+  },
+  "key": [
+   0,
+   -14233.713518031407
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.65892,
+   "vfa_limit_ss": 0.778705,
+   "cut_gain": 68.6502,
+   "vfa_lookahead": 0.345112,
+   "ph_target": 6.67002,
+   "ph_gain": 50.119,
+   "carb_max": 283.585,
+   "sludge_max": 433.035,
+   "sludge_per_carb": 1.78408,
+   "max_q_tot": 675.772
+  },
+  "key": [
+   0,
+   -14353.684914153971
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.66779,
+   "vfa_limit_ss": 0.822182,
+   "cut_gain": 75.0142,
+   "vfa_lookahead": 0.347115,
+   "ph_target": 6.62868,
+   "ph_gain": 45.0413,
+   "carb_max": 241.547,
+   "sludge_max": 458.72,
+   "sludge_per_carb": 1.81179,
+   "max_q_tot": 772.61
+  },
+  "key": [
+   0,
+   -14457.68418537288
+  ],
+  "best": true
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.55387,
+   "vfa_limit_ss": 0.824746,
+   "cut_gain": 94.4064,
+   "vfa_lookahead": 0.331061,
+   "ph_target": 6.66734,
+   "ph_gain": 43.1082,
+   "carb_max": 270.916,
+   "sludge_max": 441.223,
+   "sludge_per_carb": 1.58779,
+   "max_q_tot": 646.174
+  },
+  "key": [
+   6,
+   -7826.161273050119
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.44426,
+   "vfa_limit_ss": 0.703315,
+   "cut_gain": 62.4626,
+   "vfa_lookahead": 0.292511,
+   "ph_target": 6.71166,
+   "ph_gain": 35.903,
+   "carb_max": 284.277,
+   "sludge_max": 427.308,
+   "sludge_per_carb": 1.50432,
+   "max_q_tot": 667.388
+  },
+  "key": [
+   0,
+   -14065.474706285479
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 3.27664,
+   "vfa_limit_ss": 0.640489,
+   "cut_gain": 65.4584,
+   "vfa_lookahead": 0.282462,
+   "ph_target": 6.65007,
+   "ph_gain": 35.9046,
+   "carb_max": 262.772,
+   "sludge_max": 464.571,
+   "sludge_per_carb": 1.6911,
+   "max_q_tot": 708.601
+  },
+  "key": [
+   0,
+   -14312.524157019394
+  ],
+  "best": false
+ },
+ {
+  "generation": 3,
+  "values": {
+   "vfa_limit": 2.6036,
+   "vfa_limit_ss": 0.691968,
+   "cut_gain": 95.2818,
+   "vfa_lookahead": 0.210035,
+   "ph_target": 6.68328,
+   "ph_gain": 40.2579,
+   "carb_max": 286.283,
+   "sludge_max": 437.128,
+   "sludge_per_carb": 1.63237,
+   "max_q_tot": 726.133
+  },
+  "key": [
+   0,
+   -14189.606186861281
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.66779,
+   "vfa_limit_ss": 0.822182,
+   "cut_gain": 75.0142,
+   "vfa_lookahead": 0.347115,
+   "ph_target": 6.62868,
+   "ph_gain": 45.0413,
+   "carb_max": 241.547,
+   "sludge_max": 458.72,
+   "sludge_per_carb": 1.81179,
+   "max_q_tot": 772.61
+  },
+  "key": [
+   1,
+   -13956.996816997893
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.82332,
+   "vfa_limit_ss": 0.744124,
+   "cut_gain": 74.2079,
+   "vfa_lookahead": 0.325595,
+   "ph_target": 6.6511,
+   "ph_gain": 43.245,
+   "carb_max": 262.844,
+   "sludge_max": 452.73,
+   "sludge_per_carb": 1.74222,
+   "max_q_tot": 715.359
+  },
+  "key": [
+   0,
+   -15463.163042697739
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 3.16881,
+   "vfa_limit_ss": 0.658978,
+   "cut_gain": 66.7059,
+   "vfa_lookahead": 0.384949,
+   "ph_target": 6.64879,
+   "ph_gain": 44.699,
+   "carb_max": 276.554,
+   "sludge_max": 458.27,
+   "sludge_per_carb": 1.78817,
+   "max_q_tot": 757.127
+  },
+  "key": [
+   0,
+   -15334.601703052896
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.89031,
+   "vfa_limit_ss": 0.788332,
+   "cut_gain": 62.4962,
+   "vfa_lookahead": 0.239054,
+   "ph_target": 6.63523,
+   "ph_gain": 55.6197,
+   "carb_max": 262.447,
+   "sludge_max": 472.003,
+   "sludge_per_carb": 1.73165,
+   "max_q_tot": 704.976
+  },
+  "key": [
+   1,
+   -14021.078940666399
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.91628,
+   "vfa_limit_ss": 0.733029,
+   "cut_gain": 50.2565,
+   "vfa_lookahead": 0.349011,
+   "ph_target": 6.68762,
+   "ph_gain": 46.8542,
+   "carb_max": 279.217,
+   "sludge_max": 449.645,
+   "sludge_per_carb": 1.7878,
+   "max_q_tot": 725.22
+  },
+  "key": [
+   0,
+   -15511.935952493503
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 3.18632,
+   "vfa_limit_ss": 0.814659,
+   "cut_gain": 44.6297,
+   "vfa_lookahead": 0.394828,
+   "ph_target": 6.64326,
+   "ph_gain": 44.2305,
+   "carb_max": 240.496,
+   "sludge_max": 468.333,
+   "sludge_per_carb": 1.76255,
+   "max_q_tot": 706.551
+  },
+  "key": [
+   1,
+   -14041.5715803102
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.95209,
+   "vfa_limit_ss": 0.819026,
+   "cut_gain": 95.7836,
+   "vfa_lookahead": 0.413122,
+   "ph_target": 6.66799,
+   "ph_gain": 40.874,
+   "carb_max": 245.439,
+   "sludge_max": 463.397,
+   "sludge_per_carb": 1.70081,
+   "max_q_tot": 758.433
+  },
+  "key": [
+   0,
+   -15465.940395876765
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.88967,
+   "vfa_limit_ss": 0.801107,
+   "cut_gain": 54.6471,
+   "vfa_lookahead": 0.354833,
+   "ph_target": 6.63518,
+   "ph_gain": 42.0623,
+   "carb_max": 263.698,
+   "sludge_max": 463.219,
+   "sludge_per_carb": 1.75653,
+   "max_q_tot": 699.564
+  },
+  "key": [
+   1,
+   -14017.324297315927
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.80205,
+   "vfa_limit_ss": 0.690544,
+   "cut_gain": 68.8016,
+   "vfa_lookahead": 0.42123,
+   "ph_target": 6.63251,
+   "ph_gain": 33.8789,
+   "carb_max": 233.547,
+   "sludge_max": 448.744,
+   "sludge_per_carb": 1.89796,
+   "max_q_tot": 750.649
+  },
+  "key": [
+   0,
+   -15355.923350307607
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 3.13877,
+   "vfa_limit_ss": 0.82293,
+   "cut_gain": 59.6392,
+   "vfa_lookahead": 0.39529,
+   "ph_target": 6.6422,
+   "ph_gain": 33.7426,
+   "carb_max": 267.835,
+   "sludge_max": 491.75,
+   "sludge_per_carb": 1.75345,
+   "max_q_tot": 758.041
+  },
+  "key": [
+   0,
+   -15590.177178111739
+  ],
+  "best": true
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.73619,
+   "vfa_limit_ss": 0.697868,
+   "cut_gain": 65.4681,
+   "vfa_lookahead": 0.289949,
+   "ph_target": 6.66924,
+   "ph_gain": 54.0719,
+   "carb_max": 250.323,
+   "sludge_max": 446.597,
+   "sludge_per_carb": 1.71305,
+   "max_q_tot": 711.263
+  },
+  "key": [
+   0,
+   -15400.842197723507
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 3.00349,
+   "vfa_limit_ss": 0.79619,
+   "cut_gain": 92.3721,
+   "vfa_lookahead": 0.314713,
+   "ph_target": 6.68279,
+   "ph_gain": 48.554,
+   "carb_max": 267.883,
+   "sludge_max": 417.174,
+   "sludge_per_carb": 1.53255,
+   "max_q_tot": 692.272
+  },
+  "key": [
+   1,
+   -15381.96487506654
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.92015,
+   "vfa_limit_ss": 0.856805,
+   "cut_gain": 84.6989,
+   "vfa_lookahead": 0.232869,
+   "ph_target": 6.6341,
+   "ph_gain": 50.4303,
+   "carb_max": 240.818,
+   "sludge_max": 420.018,
+   "sludge_per_carb": 1.96348,
+   "max_q_tot": 757.456
+  },
+  "key": [
+   4,
+   -12748.41835962825
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.57982,
+   "vfa_limit_ss": 0.733022,
+   "cut_gain": 71.8507,
+   "vfa_lookahead": 0.328229,
+   "ph_target": 6.65681,
+   "ph_gain": 52.8896,
+   "carb_max": 253.615,
+   "sludge_max": 431.943,
+   "sludge_per_carb": 1.90666,
+   "max_q_tot": 703.644
+  },
+  "key": [
+   1,
+   -13799.754700348642
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.62455,
+   "vfa_limit_ss": 0.871364,
+   "cut_gain": 73.0038,
+   "vfa_lookahead": 0.407162,
+   "ph_target": 6.63985,
+   "ph_gain": 31.2431,
+   "carb_max": 266.071,
+   "sludge_max": 432.563,
+   "sludge_per_carb": 1.78127,
+   "max_q_tot": 718.952
+  },
+  "key": [
+   4,
+   -13006.082863341979
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.72471,
+   "vfa_limit_ss": 0.564121,
+   "cut_gain": 65.0432,
+   "vfa_lookahead": 0.379548,
+   "ph_target": 6.64644,
+   "ph_gain": 33.4734,
+   "carb_max": 261.437,
+   "sludge_max": 484.005,
+   "sludge_per_carb": 1.69461,
+   "max_q_tot": 746.622
+  },
+  "key": [
+   0,
+   -15023.432565104293
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.41105,
+   "vfa_limit_ss": 0.715699,
+   "cut_gain": 76.0934,
+   "vfa_lookahead": 0.335887,
+   "ph_target": 6.64785,
+   "ph_gain": 42.1617,
+   "carb_max": 273.059,
+   "sludge_max": 456.918,
+   "sludge_per_carb": 1.71061,
+   "max_q_tot": 704.549
+  },
+  "key": [
+   0,
+   -15357.958045561232
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 3.09115,
+   "vfa_limit_ss": 0.611088,
+   "cut_gain": 89.3726,
+   "vfa_lookahead": 0.338985,
+   "ph_target": 6.67305,
+   "ph_gain": 40.6002,
+   "carb_max": 270.066,
+   "sludge_max": 423.372,
+   "sludge_per_carb": 2.13049,
+   "max_q_tot": 714.771
+  },
+  "key": [
+   0,
+   -14929.678931751094
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.56605,
+   "vfa_limit_ss": 0.697184,
+   "cut_gain": 80.7002,
+   "vfa_lookahead": 0.229613,
+   "ph_target": 6.6444,
+   "ph_gain": 40.3288,
+   "carb_max": 247.57,
+   "sludge_max": 498.47,
+   "sludge_per_carb": 1.83037,
+   "max_q_tot": 685.762
+  },
+  "key": [
+   0,
+   -15308.489883983897
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.96443,
+   "vfa_limit_ss": 0.782981,
+   "cut_gain": 74.3717,
+   "vfa_lookahead": 0.374551,
+   "ph_target": 6.63259,
+   "ph_gain": 42.8239,
+   "carb_max": 254.476,
+   "sludge_max": 433.346,
+   "sludge_per_carb": 1.99389,
+   "max_q_tot": 726.803
+  },
+  "key": [
+   1,
+   -13865.731583289438
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.64521,
+   "vfa_limit_ss": 0.872025,
+   "cut_gain": 78.0431,
+   "vfa_lookahead": 0.377153,
+   "ph_target": 6.68336,
+   "ph_gain": 41.5858,
+   "carb_max": 254.591,
+   "sludge_max": 495.123,
+   "sludge_per_carb": 1.90497,
+   "max_q_tot": 675.121
+  },
+  "key": [
+   3,
+   -12595.382862890256
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.61292,
+   "vfa_limit_ss": 0.704932,
+   "cut_gain": 76.5208,
+   "vfa_lookahead": 0.2889,
+   "ph_target": 6.64152,
+   "ph_gain": 47.0172,
+   "carb_max": 240.167,
+   "sludge_max": 500.766,
+   "sludge_per_carb": 1.80159,
+   "max_q_tot": 730.297
+  },
+  "key": [
+   0,
+   -15281.34569204478
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.849,
+   "vfa_limit_ss": 0.733316,
+   "cut_gain": 82.6841,
+   "vfa_lookahead": 0.330487,
+   "ph_target": 6.67072,
+   "ph_gain": 42.6195,
+   "carb_max": 247.764,
+   "sludge_max": 449.69,
+   "sludge_per_carb": 1.91553,
+   "max_q_tot": 691.52
+  },
+  "key": [
+   0,
+   -15371.497780473343
+  ],
+  "best": false
+ },
+ {
+  "generation": 4,
+  "values": {
+   "vfa_limit": 2.96453,
+   "vfa_limit_ss": 0.817194,
+   "cut_gain": 62.8338,
+   "vfa_lookahead": 0.42786,
+   "ph_target": 6.64596,
+   "ph_gain": 38.4864,
+   "carb_max": 257.872,
+   "sludge_max": 443.775,
+   "sludge_per_carb": 1.58959,
+   "max_q_tot": 708.923
+  },
+  "key": [
+   1,
+   -13988.447382811215
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 3.13877,
+   "vfa_limit_ss": 0.82293,
+   "cut_gain": 59.6392,
+   "vfa_lookahead": 0.39529,
+   "ph_target": 6.6422,
+   "ph_gain": 33.7426,
+   "carb_max": 267.835,
+   "sludge_max": 491.75,
+   "sludge_per_carb": 1.75345,
+   "max_q_tot": 758.041
+  },
+  "key": [
+   0,
+   -15354.850385408334
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.95762,
+   "vfa_limit_ss": 0.779777,
+   "cut_gain": 69.9718,
+   "vfa_lookahead": 0.370754,
+   "ph_target": 6.66223,
+   "ph_gain": 41.179,
+   "carb_max": 263.834,
+   "sludge_max": 464.38,
+   "sludge_per_carb": 1.74607,
+   "max_q_tot": 739.263
+  },
+  "key": [
+   1,
+   -15252.442163202979
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.81353,
+   "vfa_limit_ss": 0.768127,
+   "cut_gain": 70.0599,
+   "vfa_lookahead": 0.369955,
+   "ph_target": 6.65766,
+   "ph_gain": 38.1716,
+   "carb_max": 249.264,
+   "sludge_max": 466.634,
+   "sludge_per_carb": 1.64811,
+   "max_q_tot": 734.128
+  },
+  "key": [
+   0,
+   -15259.6734597542
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.86731,
+   "vfa_limit_ss": 0.728666,
+   "cut_gain": 67.1072,
+   "vfa_lookahead": 0.497855,
+   "ph_target": 6.65597,
+   "ph_gain": 42.9579,
+   "carb_max": 279.034,
+   "sludge_max": 443.229,
+   "sludge_per_carb": 2.02318,
+   "max_q_tot": 762.062
+  },
+  "key": [
+   0,
+   -15067.097072679695
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.87027,
+   "vfa_limit_ss": 0.763669,
+   "cut_gain": 44.4579,
+   "vfa_lookahead": 0.306094,
+   "ph_target": 6.693,
+   "ph_gain": 45.0838,
+   "carb_max": 257.396,
+   "sludge_max": 464.343,
+   "sludge_per_carb": 1.72985,
+   "max_q_tot": 749.342
+  },
+  "key": [
+   1,
+   -15290.417586110256
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.78776,
+   "vfa_limit_ss": 0.831516,
+   "cut_gain": 65.1556,
+   "vfa_lookahead": 0.34091,
+   "ph_target": 6.65135,
+   "ph_gain": 42.6756,
+   "carb_max": 247.698,
+   "sludge_max": 465.134,
+   "sludge_per_carb": 1.74565,
+   "max_q_tot": 742.914
+  },
+  "key": [
+   3,
+   -15047.99213699618
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.99088,
+   "vfa_limit_ss": 0.87208,
+   "cut_gain": 98.0787,
+   "vfa_lookahead": 0.422843,
+   "ph_target": 6.65593,
+   "ph_gain": 50.5989,
+   "carb_max": 256.447,
+   "sludge_max": 469.364,
+   "sludge_per_carb": 1.55025,
+   "max_q_tot": 748.557
+  },
+  "key": [
+   2,
+   -15042.584229136664
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 3.12554,
+   "vfa_limit_ss": 0.655999,
+   "cut_gain": 89.305,
+   "vfa_lookahead": 0.384242,
+   "ph_target": 6.67162,
+   "ph_gain": 39.4665,
+   "carb_max": 257.85,
+   "sludge_max": 479.704,
+   "sludge_per_carb": 1.83668,
+   "max_q_tot": 746.863
+  },
+  "key": [
+   0,
+   -14805.428929315638
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.76971,
+   "vfa_limit_ss": 0.781115,
+   "cut_gain": 56.4794,
+   "vfa_lookahead": 0.359686,
+   "ph_target": 6.68014,
+   "ph_gain": 49.7559,
+   "carb_max": 262.721,
+   "sludge_max": 484.076,
+   "sludge_per_carb": 1.69667,
+   "max_q_tot": 684.068
+  },
+  "key": [
+   3,
+   -14961.164853349941
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.81057,
+   "vfa_limit_ss": 0.816441,
+   "cut_gain": 97.8651,
+   "vfa_lookahead": 0.394647,
+   "ph_target": 6.62989,
+   "ph_gain": 41.18,
+   "carb_max": 256.765,
+   "sludge_max": 444.188,
+   "sludge_per_carb": 1.5152,
+   "max_q_tot": 722.431
+  },
+  "key": [
+   4,
+   -14757.35214857686
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.90485,
+   "vfa_limit_ss": 0.849327,
+   "cut_gain": 63.0935,
+   "vfa_lookahead": 0.314462,
+   "ph_target": 6.67484,
+   "ph_gain": 42.4757,
+   "carb_max": 255.577,
+   "sludge_max": 484.899,
+   "sludge_per_carb": 1.76057,
+   "max_q_tot": 766.441
+  },
+  "key": [
+   1,
+   -15326.340366012771
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.87929,
+   "vfa_limit_ss": 0.725252,
+   "cut_gain": 52.2771,
+   "vfa_lookahead": 0.292992,
+   "ph_target": 6.66276,
+   "ph_gain": 41.2366,
+   "carb_max": 289.487,
+   "sludge_max": 458.184,
+   "sludge_per_carb": 2.03163,
+   "max_q_tot": 746.22
+  },
+  "key": [
+   0,
+   -15198.996078998278
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.93177,
+   "vfa_limit_ss": 0.690621,
+   "cut_gain": 79.0405,
+   "vfa_lookahead": 0.316352,
+   "ph_target": 6.66866,
+   "ph_gain": 44.1279,
+   "carb_max": 246.023,
+   "sludge_max": 474.104,
+   "sludge_per_carb": 1.72731,
+   "max_q_tot": 778.509
+  },
+  "key": [
+   0,
+   -15038.651567636147
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.805,
+   "vfa_limit_ss": 0.690098,
+   "cut_gain": 39.4224,
+   "vfa_lookahead": 0.369081,
+   "ph_target": 6.69806,
+   "ph_gain": 42.2678,
+   "carb_max": 247.327,
+   "sludge_max": 467.881,
+   "sludge_per_carb": 1.76208,
+   "max_q_tot": 753.881
+  },
+  "key": [
+   0,
+   -15193.104394394059
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.96515,
+   "vfa_limit_ss": 0.784147,
+   "cut_gain": 53.0437,
+   "vfa_lookahead": 0.381467,
+   "ph_target": 6.63823,
+   "ph_gain": 32.6414,
+   "carb_max": 279.896,
+   "sludge_max": 482.635,
+   "sludge_per_carb": 1.77817,
+   "max_q_tot": 744.095
+  },
+  "key": [
+   0,
+   -15356.228239316544
+  ],
+  "best": true
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.89187,
+   "vfa_limit_ss": 0.767286,
+   "cut_gain": 55.1262,
+   "vfa_lookahead": 0.424509,
+   "ph_target": 6.66522,
+   "ph_gain": 39.6196,
+   "carb_max": 263.352,
+   "sludge_max": 450.171,
+   "sludge_per_carb": 1.70145,
+   "max_q_tot": 751.811
+  },
+  "key": [
+   0,
+   -15304.356381345984
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.96026,
+   "vfa_limit_ss": 0.834326,
+   "cut_gain": 83.7093,
+   "vfa_lookahead": 0.476884,
+   "ph_target": 6.67288,
+   "ph_gain": 48.5004,
+   "carb_max": 239.584,
+   "sludge_max": 449.937,
+   "sludge_per_carb": 1.9853,
+   "max_q_tot": 771.923
+  },
+  "key": [
+   0,
+   -15178.92798972447
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.93351,
+   "vfa_limit_ss": 0.76644,
+   "cut_gain": 95.2574,
+   "vfa_lookahead": 0.330467,
+   "ph_target": 6.65225,
+   "ph_gain": 40.524,
+   "carb_max": 267.845,
+   "sludge_max": 470.736,
+   "sludge_per_carb": 1.79169,
+   "max_q_tot": 711.815
+  },
+  "key": [
+   0,
+   -15148.874664655998
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.98233,
+   "vfa_limit_ss": 0.781334,
+   "cut_gain": 64.6805,
+   "vfa_lookahead": 0.377152,
+   "ph_target": 6.6576,
+   "ph_gain": 32.7888,
+   "carb_max": 257.036,
+   "sludge_max": 436.491,
+   "sludge_per_carb": 1.53064,
+   "max_q_tot": 724.905
+  },
+  "key": [
+   0,
+   -15282.516344591773
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 3.11597,
+   "vfa_limit_ss": 0.843135,
+   "cut_gain": 80.9074,
+   "vfa_lookahead": 0.38323,
+   "ph_target": 6.6515,
+   "ph_gain": 40.6018,
+   "carb_max": 282.677,
+   "sludge_max": 464.063,
+   "sludge_per_carb": 1.83901,
+   "max_q_tot": 803.344
+  },
+  "key": [
+   4,
+   -14793.831877385297
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.75247,
+   "vfa_limit_ss": 0.848429,
+   "cut_gain": 100.489,
+   "vfa_lookahead": 0.358018,
+   "ph_target": 6.66064,
+   "ph_gain": 34.5334,
+   "carb_max": 254.916,
+   "sludge_max": 492.033,
+   "sludge_per_carb": 1.78865,
+   "max_q_tot": 742.337
+  },
+  "key": [
+   1,
+   -15158.139292822352
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.90705,
+   "vfa_limit_ss": 0.742267,
+   "cut_gain": 54.7414,
+   "vfa_lookahead": 0.37452,
+   "ph_target": 6.68139,
+   "ph_gain": 43.8019,
+   "carb_max": 273.067,
+   "sludge_max": 453.658,
+   "sludge_per_carb": 1.63305,
+   "max_q_tot": 716.581
+  },
+  "key": [
+   0,
+   -15270.691093184389
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.89555,
+   "vfa_limit_ss": 0.802214,
+   "cut_gain": 55.7445,
+   "vfa_lookahead": 0.378308,
+   "ph_target": 6.65569,
+   "ph_gain": 36.6559,
+   "carb_max": 268.807,
+   "sludge_max": 434.029,
+   "sludge_per_carb": 1.81414,
+   "max_q_tot": 682.455
+  },
+  "key": [
+   10,
+   -14453.986642102698
+  ],
+  "best": false
+ },
+ {
+  "generation": 5,
+  "values": {
+   "vfa_limit": 2.92451,
+   "vfa_limit_ss": 0.798256,
+   "cut_gain": 63.3664,
+   "vfa_lookahead": 0.366555,
+   "ph_target": 6.66562,
+   "ph_gain": 41.0706,
+   "carb_max": 261.451,
+   "sludge_max": 472.684,
+   "sludge_per_carb": 1.6944,
+   "max_q_tot": 733.346
+  },
+  "key": [
+   1,
+   -15305.035299991168
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.96515,
+   "vfa_limit_ss": 0.784147,
+   "cut_gain": 53.0437,
+   "vfa_lookahead": 0.381467,
+   "ph_target": 6.63823,
+   "ph_gain": 32.6414,
+   "carb_max": 279.896,
+   "sludge_max": 482.635,
+   "sludge_per_carb": 1.77817,
+   "max_q_tot": 744.095
+  },
+  "key": [
+   0,
+   -15356.228239316544
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.99453,
+   "vfa_limit_ss": 0.788924,
+   "cut_gain": 58.1224,
+   "vfa_lookahead": 0.394605,
+   "ph_target": 6.65081,
+   "ph_gain": 34.6981,
+   "carb_max": 267.03,
+   "sludge_max": 465.262,
+   "sludge_per_carb": 1.69093,
+   "max_q_tot": 744.713
+  },
+  "key": [
+   2,
+   -15053.963087110787
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.01666,
+   "vfa_limit_ss": 0.771207,
+   "cut_gain": 67.5606,
+   "vfa_lookahead": 0.459288,
+   "ph_target": 6.65852,
+   "ph_gain": 33.6796,
+   "carb_max": 259.391,
+   "sludge_max": 469.908,
+   "sludge_per_carb": 1.6564,
+   "max_q_tot": 756.193
+  },
+  "key": [
+   0,
+   -15258.778854452168
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.03193,
+   "vfa_limit_ss": 0.854052,
+   "cut_gain": 48.158,
+   "vfa_lookahead": 0.370477,
+   "ph_target": 6.63491,
+   "ph_gain": 36.2357,
+   "carb_max": 258.898,
+   "sludge_max": 505.362,
+   "sludge_per_carb": 1.72544,
+   "max_q_tot": 749.416
+  },
+  "key": [
+   2,
+   -15226.946861279035
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.10517,
+   "vfa_limit_ss": 0.773671,
+   "cut_gain": 62.2251,
+   "vfa_lookahead": 0.379826,
+   "ph_target": 6.65786,
+   "ph_gain": 29.8117,
+   "carb_max": 258.923,
+   "sludge_max": 490.223,
+   "sludge_per_carb": 1.70038,
+   "max_q_tot": 719.875
+  },
+  "key": [
+   0,
+   -15284.000387523161
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.91352,
+   "vfa_limit_ss": 0.769476,
+   "cut_gain": 58.2271,
+   "vfa_lookahead": 0.470061,
+   "ph_target": 6.65971,
+   "ph_gain": 36.9505,
+   "carb_max": 251.036,
+   "sludge_max": 462.742,
+   "sludge_per_carb": 1.83501,
+   "max_q_tot": 764.778
+  },
+  "key": [
+   0,
+   -15273.390820813242
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.12163,
+   "vfa_limit_ss": 0.729566,
+   "cut_gain": 80.2185,
+   "vfa_lookahead": 0.384398,
+   "ph_target": 6.65146,
+   "ph_gain": 40.0033,
+   "carb_max": 260.692,
+   "sludge_max": 463.827,
+   "sludge_per_carb": 1.71757,
+   "max_q_tot": 739.287
+  },
+  "key": [
+   0,
+   -15150.712506532307
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.04357,
+   "vfa_limit_ss": 0.763373,
+   "cut_gain": 56.3965,
+   "vfa_lookahead": 0.435702,
+   "ph_target": 6.67887,
+   "ph_gain": 32.5618,
+   "carb_max": 262.225,
+   "sludge_max": 488.265,
+   "sludge_per_carb": 1.59438,
+   "max_q_tot": 758.78
+  },
+  "key": [
+   1,
+   -15240.149679379181
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.94833,
+   "vfa_limit_ss": 0.84345,
+   "cut_gain": 48.1243,
+   "vfa_lookahead": 0.423125,
+   "ph_target": 6.65366,
+   "ph_gain": 34.1566,
+   "carb_max": 272.034,
+   "sludge_max": 466.466,
+   "sludge_per_carb": 1.76232,
+   "max_q_tot": 755.175
+  },
+  "key": [
+   3,
+   -15120.760426929453
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.90193,
+   "vfa_limit_ss": 0.807402,
+   "cut_gain": 54.2102,
+   "vfa_lookahead": 0.388558,
+   "ph_target": 6.6499,
+   "ph_gain": 35.1314,
+   "carb_max": 266.653,
+   "sludge_max": 433.836,
+   "sludge_per_carb": 1.80565,
+   "max_q_tot": 747.294
+  },
+  "key": [
+   5,
+   -14767.1798898469
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.99451,
+   "vfa_limit_ss": 0.814394,
+   "cut_gain": 47.1806,
+   "vfa_lookahead": 0.461927,
+   "ph_target": 6.65658,
+   "ph_gain": 39.4184,
+   "carb_max": 274.463,
+   "sludge_max": 471.272,
+   "sludge_per_carb": 1.54365,
+   "max_q_tot": 742.521
+  },
+  "key": [
+   0,
+   -15408.723997403411
+  ],
+  "best": true
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.01356,
+   "vfa_limit_ss": 0.6921,
+   "cut_gain": 66.9675,
+   "vfa_lookahead": 0.379573,
+   "ph_target": 6.65998,
+   "ph_gain": 38.1816,
+   "carb_max": 274.639,
+   "sludge_max": 456.618,
+   "sludge_per_carb": 1.68283,
+   "max_q_tot": 728.765
+  },
+  "key": [
+   0,
+   -15147.68226190649
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.09089,
+   "vfa_limit_ss": 0.838265,
+   "cut_gain": 55.8161,
+   "vfa_lookahead": 0.353053,
+   "ph_target": 6.65699,
+   "ph_gain": 35.4027,
+   "carb_max": 275.306,
+   "sludge_max": 451.304,
+   "sludge_per_carb": 1.61134,
+   "max_q_tot": 723.17
+  },
+  "key": [
+   4,
+   -15064.873486306928
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.88296,
+   "vfa_limit_ss": 0.887715,
+   "cut_gain": 57.8502,
+   "vfa_lookahead": 0.388797,
+   "ph_target": 6.65293,
+   "ph_gain": 30.7976,
+   "carb_max": 260.911,
+   "sludge_max": 465.792,
+   "sludge_per_carb": 1.71952,
+   "max_q_tot": 734.605
+  },
+  "key": [
+   11,
+   -14236.540927291271
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.18784,
+   "vfa_limit_ss": 0.810913,
+   "cut_gain": 57.0341,
+   "vfa_lookahead": 0.403691,
+   "ph_target": 6.64774,
+   "ph_gain": 34.4595,
+   "carb_max": 265.132,
+   "sludge_max": 424.939,
+   "sludge_per_carb": 1.78711,
+   "max_q_tot": 721.576
+  },
+  "key": [
+   13,
+   -13667.692380661325
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.1643,
+   "vfa_limit_ss": 0.774102,
+   "cut_gain": 44.5388,
+   "vfa_lookahead": 0.413893,
+   "ph_target": 6.66166,
+   "ph_gain": 29.6009,
+   "carb_max": 272.948,
+   "sludge_max": 483.79,
+   "sludge_per_carb": 1.68889,
+   "max_q_tot": 714.457
+  },
+  "key": [
+   0,
+   -15394.069373097214
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.98828,
+   "vfa_limit_ss": 0.7512,
+   "cut_gain": 70.0329,
+   "vfa_lookahead": 0.400314,
+   "ph_target": 6.63116,
+   "ph_gain": 34.7621,
+   "carb_max": 261.513,
+   "sludge_max": 478.913,
+   "sludge_per_carb": 1.6744,
+   "max_q_tot": 735.292
+  },
+  "key": [
+   0,
+   -15237.11527347904
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.94407,
+   "vfa_limit_ss": 0.76276,
+   "cut_gain": 51.7649,
+   "vfa_lookahead": 0.339606,
+   "ph_target": 6.65969,
+   "ph_gain": 33.8303,
+   "carb_max": 280.422,
+   "sludge_max": 458.355,
+   "sludge_per_carb": 1.73461,
+   "max_q_tot": 738.782
+  },
+  "key": [
+   1,
+   -15315.555848715056
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.94739,
+   "vfa_limit_ss": 0.745522,
+   "cut_gain": 62.4881,
+   "vfa_lookahead": 0.450531,
+   "ph_target": 6.66097,
+   "ph_gain": 31.4115,
+   "carb_max": 253.877,
+   "sludge_max": 437.574,
+   "sludge_per_carb": 1.65554,
+   "max_q_tot": 749.021
+  },
+  "key": [
+   0,
+   -15222.660092396001
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.06605,
+   "vfa_limit_ss": 0.796824,
+   "cut_gain": 70.5181,
+   "vfa_lookahead": 0.410392,
+   "ph_target": 6.63887,
+   "ph_gain": 40.1097,
+   "carb_max": 257.808,
+   "sludge_max": 460.972,
+   "sludge_per_carb": 1.60257,
+   "max_q_tot": 769.244
+  },
+  "key": [
+   1,
+   -15282.165844490655
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 3.20313,
+   "vfa_limit_ss": 0.818682,
+   "cut_gain": 49.8019,
+   "vfa_lookahead": 0.450551,
+   "ph_target": 6.62809,
+   "ph_gain": 31.7834,
+   "carb_max": 275.277,
+   "sludge_max": 448.071,
+   "sludge_per_carb": 1.82516,
+   "max_q_tot": 776.682
+  },
+  "key": [
+   14,
+   -13906.131627886818
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.81285,
+   "vfa_limit_ss": 0.78734,
+   "cut_gain": 49.3812,
+   "vfa_lookahead": 0.486234,
+   "ph_target": 6.62088,
+   "ph_gain": 28.4465,
+   "carb_max": 283.773,
+   "sludge_max": 406.76,
+   "sludge_per_carb": 1.67219,
+   "max_q_tot": 768.508
+  },
+  "key": [
+   24,
+   -11949.202159699045
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.98881,
+   "vfa_limit_ss": 0.777767,
+   "cut_gain": 52.7051,
+   "vfa_lookahead": 0.448394,
+   "ph_target": 6.65139,
+   "ph_gain": 31.7239,
+   "carb_max": 248.248,
+   "sludge_max": 430.412,
+   "sludge_per_carb": 1.67434,
+   "max_q_tot": 739.421
+  },
+  "key": [
+   2,
+   -15005.545862861132
+  ],
+  "best": false
+ },
+ {
+  "generation": 6,
+  "values": {
+   "vfa_limit": 2.92959,
+   "vfa_limit_ss": 0.706093,
+   "cut_gain": 35.2873,
+   "vfa_lookahead": 0.441389,
+   "ph_target": 6.66457,
+   "ph_gain": 31.4081,
+   "carb_max": 261.688,
+   "sludge_max": 466.148,
+   "sludge_per_carb": 1.67694,
+   "max_q_tot": 763.414
+  },
+  "key": [
+   0,
+   -15336.31304777549
+  ],
+  "best": false
+ },
+ {
+  "generation": "final",
+  "values": {
+   "vfa_limit": 2.15,
+   "vfa_limit_ss": 0.8,
+   "cut_gain": 115.0,
+   "vfa_lookahead": 0.28,
+   "ph_target": 6.7,
+   "ph_gain": 30.0,
+   "carb_max": 280.0,
+   "sludge_max": 450.0,
+   "sludge_per_carb": 2.12,
+   "max_q_tot": 700.0
+  },
+  "key": [
+   0,
+   -14856.67979071782
+  ],
+  "best": false
+ },
+ {
+  "generation": "final",
+  "values": {
+   "vfa_limit": 3.01339,
+   "vfa_limit_ss": 0.769684,
+   "cut_gain": 45.0126,
+   "vfa_lookahead": 0.424669,
+   "ph_target": 6.65526,
+   "ph_gain": 33.2672,
+   "carb_max": 272.249,
+   "sludge_max": 475.961,
+   "sludge_per_carb": 1.67191,
+   "max_q_tot": 741.122
+  },
+  "key": [
+   1,
+   -15353.185837495765
+  ],
+  "best": false
+ },
+ {
+  "generation": "final",
+  "values": {
+   "vfa_limit": 2.99451,
+   "vfa_limit_ss": 0.814394,
+   "cut_gain": 47.1806,
+   "vfa_lookahead": 0.461927,
+   "ph_target": 6.65658,
+   "ph_gain": 39.4184,
+   "carb_max": 274.463,
+   "sludge_max": 471.272,
+   "sludge_per_carb": 1.54365,
+   "max_q_tot": 742.521
+  },
+  "key": [
+   0,
+   -15408.723997403411
+  ],
+  "best": true
+ },
+ {
+  "generation": "final",
+  "values": {
+   "vfa_limit": 2.96515,
+   "vfa_limit_ss": 0.784147,
+   "cut_gain": 53.0437,
+   "vfa_lookahead": 0.381467,
+   "ph_target": 6.63823,
+   "ph_gain": 32.6414,
+   "carb_max": 279.896,
+   "sludge_max": 482.635,
+   "sludge_per_carb": 1.77817,
+   "max_q_tot": 744.095
+  },
+  "key": [
+   0,
+   -15356.228239316544
+  ],
+  "best": false
+ },
+ {
+  "generation": "final",
+  "values": {
+   "vfa_limit": 3.13877,
+   "vfa_limit_ss": 0.82293,
+   "cut_gain": 59.6392,
+   "vfa_lookahead": 0.39529,
+   "ph_target": 6.6422,
+   "ph_gain": 33.7426,
+   "carb_max": 267.835,
+   "sludge_max": 491.75,
+   "sludge_per_carb": 1.75345,
+   "max_q_tot": 758.041
+  },
+  "key": [
+   0,
+   -15354.850385408334
+  ],
+  "best": false
+ }
+]

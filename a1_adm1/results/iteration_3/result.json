@@ -1,0 +1,73 @@
+{
+ "reason": "the dollar budget has no room for a round like the last, which cost $183.14",
+ "attempts": 20,
+ "dollars": 344.4839,
+ "top": {
+  "attempt": 11,
+  "mean": 14894.236312293307,
+  "failed": 0
+ },
+ "selected": {
+  "attempt": 11,
+  "mean": 15327.566654872613,
+  "evaluation_mean": 14894.236312293307,
+  "endings": {
+   "truncated": 100
+  },
+  "failed": 0
+ },
+ "finalists": 8,
+ "barred": {},
+ "played": {
+  "baseline": {
+   "episodes": 60,
+   "seconds": 197.1
+  },
+  "experiment": {
+   "episodes": 4702,
+   "seconds": 37203.1
+  },
+  "debug": {
+   "episodes": 116,
+   "seconds": 932.7
+  },
+  "evaluation": {
+   "episodes": 5840,
+   "seconds": 10923.5
+  },
+  "tuning": {
+   "episodes": 25056,
+   "seconds": 18661.6
+  },
+  "trial": {
+   "episodes": 1200,
+   "seconds": 1212.6
+  },
+  "selection": {
+   "episodes": 800,
+   "seconds": 647.5
+  }
+ },
+ "met": [
+  "hold",
+  "reach_10000",
+  "reach_11000",
+  "reach_12000",
+  "reach_13000",
+  "reach_14000"
+ ],
+ "skills": {
+  "capped_share_trend": 227200,
+  "carbonate_ph_fusion": 0,
+  "gas_paced_carb_ramp": 0,
+  "ic_settling_forecast": 0,
+  "lab_acid_nowcast": 0,
+  "sludge_buffer_estimate": 0,
+  "startup_vfa_wave_done": 318080
+ },
+ "imported_by": {},
+ "package": {
+  "commit": "f279fe7",
+  "dirty": false
+ }
+}

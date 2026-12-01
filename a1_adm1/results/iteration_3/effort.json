@@ -1,0 +1,30 @@
+{
+ "baseline": {
+  "episodes": 60,
+  "seconds": 197.1
+ },
+ "experiment": {
+  "episodes": 4702,
+  "seconds": 37203.1
+ },
+ "debug": {
+  "episodes": 116,
+  "seconds": 932.7
+ },
+ "evaluation": {
+  "episodes": 5840,
+  "seconds": 10923.5
+ },
+ "tuning": {
+  "episodes": 25056,
+  "seconds": 18661.6
+ },
+ "trial": {
+  "episodes": 1200,
+  "seconds": 1212.6
+ },
+ "selection": {
+  "episodes": 800,
+  "seconds": 647.5
+ }
+}
