@@ -1,0 +1,128 @@
+{
+ "reason": "the dollar budget is spent",
+ "attempts": 30,
+ "dollars": 460.6146,
+ "top": {
+  "attempt": 28,
+  "mean": 69639.82814567663,
+  "failed": 0
+ },
+ "selected": {
+  "attempt": 26,
+  "mean": 68937.88821168206,
+  "evaluation_mean": 69175.63042302802,
+  "endings": {
+   "truncated": 100
+  },
+  "failed": 0
+ },
+ "finalists": 12,
+ "barred": {},
+ "played": {
+  "baseline": {
+   "episodes": 80,
+   "seconds": 296.6
+  },
+  "experiment": {
+   "episodes": 4833,
+   "seconds": 39758.7
+  },
+  "debug": {
+   "episodes": 134,
+   "seconds": 1497.4
+  },
+  "evaluation": {
+   "episodes": 6000,
+   "seconds": 18712.8
+  },
+  "tuning": {
+   "episodes": 7584,
+   "seconds": 6482.1
+  },
+  "trial": {
+   "episodes": 2240,
+   "seconds": 3331.1
+  },
+  "selection": {
+   "episodes": 1200,
+   "seconds": 1442.6
+  }
+ },
+ "met": [
+  "hold",
+  "reach_25750",
+  "reach_26000",
+  "reach_26250",
+  "reach_26500",
+  "reach_26750",
+  "reach_27000",
+  "reach_27250",
+  "reach_27500",
+  "reach_27750",
+  "reach_28000",
+  "reach_28250",
+  "reach_28500",
+  "reach_28750",
+  "reach_29000",
+  "reach_29250",
+  "reach_29500",
+  "reach_29750",
+  "reach_30000",
+  "reach_30250",
+  "reach_30500",
+  "reach_30750",
+  "reach_31000",
+  "reach_31250",
+  "reach_31500",
+  "reach_31750",
+  "reach_32000",
+  "reach_32250",
+  "reach_32500",
+  "reach_32750",
+  "reach_33000",
+  "reach_33250",
+  "reach_33500",
+  "reach_33750",
+  "reach_34000",
+  "reach_34250",
+  "reach_34500",
+  "reach_34750",
+  "reach_35000",
+  "reach_35250",
+  "reach_35500",
+  "reach_35750",
+  "reach_36000",
+  "reach_36250",
+  "reach_36500",
+  "reach_36750",
+  "reach_37000",
+  "reach_37250",
+  "reach_37500",
+  "reach_37750",
+  "reach_38000",
+  "reach_60000",
+  "reach_62500",
+  "reach_65000",
+  "reach_67500"
+ ],
+ "skills": {
+  "acid_batch_inactivation_gate": 94769,
+  "acid_batch_substrate_load": 0,
+  "assay_paced_taper": 157521,
+  "batch_regrowth_gate": 2877,
+  "bh_extinction_tracker": 1536000,
+  "competitor_acid_preload": 0,
+  "establishment_feed_ramp": 76769,
+  "extinction_flush": 0,
+  "producer_establishment_latch": 1091003,
+  "reservoir_strength_tracker": 3128927,
+  "reservoir_tilted_residual_control": 836922,
+  "trehalose_floor_share": 192000,
+  "uptake_proxy_flow_push": 0
+ },
+ "imported_by": {},
+ "package": {
+  "commit": "c1d8193",
+  "dirty": false
+ }
+}

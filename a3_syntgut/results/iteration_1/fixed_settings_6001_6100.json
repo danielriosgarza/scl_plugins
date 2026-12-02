@@ -1,0 +1,5442 @@
+[
+[
+"hold_reference",
+6001,
+{
+"butyrate_total": 29022.631437419306,
+"failed": false,
+"bh_gone_hour": 413,
+"ri_gone_hour": null,
+"inoculum_bh": 232.6697731089687,
+"inoculum_bt": 128.73347937925124,
+"inoculum_ri": 163.15517328551311,
+"pyruvate_reservoir": 26.066245454210883,
+"glucose_reservoir": 23.521599842020805,
+"trehalose_reservoir": 2.194950146996823,
+"true_ri": 446851.4325815145
+}
+],
+[
+"hold_reference",
+6014,
+{
+"butyrate_total": 28404.886009699447,
+"failed": false,
+"bh_gone_hour": 426,
+"ri_gone_hour": null,
+"inoculum_bh": 413.60312009825986,
+"inoculum_bt": 434.9978476868745,
+"inoculum_ri": 122.50213271082033,
+"pyruvate_reservoir": 27.684046195010033,
+"glucose_reservoir": 24.257251822710067,
+"trehalose_reservoir": 1.9003869411449346,
+"true_ri": 460406.1538515135
+}
+],
+[
+"hold_reference",
+6027,
+{
+"butyrate_total": 26003.966156215367,
+"failed": false,
+"bh_gone_hour": 330,
+"ri_gone_hour": null,
+"inoculum_bh": 146.1767651861599,
+"inoculum_bt": 252.6909733221431,
+"inoculum_ri": 194.95406187328808,
+"pyruvate_reservoir": 20.097397056745198,
+"glucose_reservoir": 23.320471622173912,
+"trehalose_reservoir": 1.8972540631088646,
+"true_ri": 406190.7344862298
+}
+],
+[
+"hold_reference",
+6040,
+{
+"butyrate_total": 29810.383010704827,
+"failed": false,
+"bh_gone_hour": 362,
+"ri_gone_hour": null,
+"inoculum_bh": 538.686403511253,
+"inoculum_bt": 102.46936067554802,
+"inoculum_ri": 433.30555518787094,
+"pyruvate_reservoir": 25.111220308590347,
+"glucose_reservoir": 23.608903409940588,
+"trehalose_reservoir": 1.8140631318197327,
+"true_ri": 442999.6040332865
+}
+],
+[
+"hold_reference",
+6053,
+{
+"butyrate_total": 29155.27132539443,
+"failed": false,
+"bh_gone_hour": 318,
+"ri_gone_hour": null,
+"inoculum_bh": 129.57252595384512,
+"inoculum_bt": 200.79472585749616,
+"inoculum_ri": 142.1234322734754,
+"pyruvate_reservoir": 21.773439466935265,
+"glucose_reservoir": 30.267929147522185,
+"trehalose_reservoir": 2.111721262885741,
+"true_ri": 471790.4510134929
+}
+],
+[
+"hold_reference",
+6066,
+{
+"butyrate_total": 31778.532744181757,
+"failed": false,
+"bh_gone_hour": 375,
+"ri_gone_hour": null,
+"inoculum_bh": 215.05424614164014,
+"inoculum_bt": 296.2806127552302,
+"inoculum_ri": 143.74220502260633,
+"pyruvate_reservoir": 28.681144410668406,
+"glucose_reservoir": 29.278166856607818,
+"trehalose_reservoir": 1.9312988456958116,
+"true_ri": 507032.43408537935
+}
+],
+[
+"hold_reference",
+6079,
+{
+"butyrate_total": 26939.65650803849,
+"failed": false,
+"bh_gone_hour": 411,
+"ri_gone_hour": null,
+"inoculum_bh": 495.08986498642116,
+"inoculum_bt": 493.6010055568999,
+"inoculum_ri": 164.11321636097838,
+"pyruvate_reservoir": 22.556084800497015,
+"glucose_reservoir": 23.601503407501607,
+"trehalose_reservoir": 2.2337598029893924,
+"true_ri": 427735.6159667573
+}
+],
+[
+"hold_reference",
+6092,
+{
+"butyrate_total": 431.3950276469862,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 282,
+"inoculum_bh": 654.7764038870723,
+"inoculum_bt": 223.91273694619085,
+"inoculum_ri": 425.34999955134606,
+"pyruvate_reservoir": 21.460417243125974,
+"glucose_reservoir": 22.053165455242684,
+"trehalose_reservoir": 1.6864335318269008,
+"true_ri": 0.0
+}
+],
+[
+"hold_complete_wc",
+6005,
+{
+"butyrate_total": 23384.888917383985,
+"failed": false,
+"bh_gone_hour": 527,
+"ri_gone_hour": null,
+"inoculum_bh": 394.41839099092795,
+"inoculum_bt": 797.5851428217695,
+"inoculum_ri": 164.5780852739293,
+"pyruvate_reservoir": 28.021949098743967,
+"glucose_reservoir": 25.084501440860638,
+"trehalose_reservoir": 1.6475851989118542,
+"true_ri": 356068.37143725564
+}
+],
+[
+"hold_complete_wc",
+6018,
+{
+"butyrate_total": 24051.859931355273,
+"failed": false,
+"bh_gone_hour": 505,
+"ri_gone_hour": null,
+"inoculum_bh": 172.39088594437976,
+"inoculum_bt": 310.9126974281122,
+"inoculum_ri": 140.7062341142714,
+"pyruvate_reservoir": 25.63047430330068,
+"glucose_reservoir": 28.01816691423024,
+"trehalose_reservoir": 2.428522006433633,
+"true_ri": 360967.282293369
+}
+],
+[
+"hold_complete_wc",
+6031,
+{
+"butyrate_total": 22067.294267092366,
+"failed": false,
+"bh_gone_hour": 513,
+"ri_gone_hour": null,
+"inoculum_bh": 398.3439564675528,
+"inoculum_bt": 114.69274129074472,
+"inoculum_ri": 739.4016615727355,
+"pyruvate_reservoir": 23.874960752888953,
+"glucose_reservoir": 22.22457442221354,
+"trehalose_reservoir": 2.2206761009772595,
+"true_ri": 302776.7078976991
+}
+],
+[
+"hold_complete_wc",
+6044,
+{
+"butyrate_total": 21892.03641909425,
+"failed": false,
+"bh_gone_hour": 365,
+"ri_gone_hour": null,
+"inoculum_bh": 218.8074421498004,
+"inoculum_bt": 170.5892497076613,
+"inoculum_ri": 547.4407041577613,
+"pyruvate_reservoir": 21.572052236321447,
+"glucose_reservoir": 26.56754746461658,
+"trehalose_reservoir": 1.7165241392671742,
+"true_ri": 319782.9578182827
+}
+],
+[
+"hold_complete_wc",
+6057,
+{
+"butyrate_total": 21530.328542385247,
+"failed": false,
+"bh_gone_hour": 589,
+"ri_gone_hour": null,
+"inoculum_bh": 747.5311271291112,
+"inoculum_bt": 867.2691395088345,
+"inoculum_ri": 142.57259036367935,
+"pyruvate_reservoir": 26.53878859731703,
+"glucose_reservoir": 23.325018670678528,
+"trehalose_reservoir": 1.7558123300379835,
+"true_ri": 334429.9454904344
+}
+],
+[
+"hold_complete_wc",
+6070,
+{
+"butyrate_total": 19819.08848883472,
+"failed": false,
+"bh_gone_hour": 537,
+"ri_gone_hour": null,
+"inoculum_bh": 865.9283129476387,
+"inoculum_bt": 128.17033544259579,
+"inoculum_ri": 111.5187014028885,
+"pyruvate_reservoir": 21.837393816021837,
+"glucose_reservoir": 22.959764689754202,
+"trehalose_reservoir": 2.0643726545960295,
+"true_ri": 290466.3392155204
+}
+],
+[
+"hold_complete_wc",
+6083,
+{
+"butyrate_total": 24349.95994929662,
+"failed": false,
+"bh_gone_hour": 411,
+"ri_gone_hour": null,
+"inoculum_bh": 143.16884600948964,
+"inoculum_bt": 157.8091494865647,
+"inoculum_ri": 395.61370961199344,
+"pyruvate_reservoir": 24.62939465779115,
+"glucose_reservoir": 28.20022227515159,
+"trehalose_reservoir": 2.090667763549463,
+"true_ri": 354917.65523048735
+}
+],
+[
+"hold_complete_wc",
+6096,
+{
+"butyrate_total": 26345.56308645086,
+"failed": false,
+"bh_gone_hour": 492,
+"ri_gone_hour": null,
+"inoculum_bh": 419.3533248164064,
+"inoculum_bt": 218.6961702578887,
+"inoculum_ri": 249.25771738650485,
+"pyruvate_reservoir": 29.281637339640792,
+"glucose_reservoir": 28.03414731373221,
+"trehalose_reservoir": 1.8975655260703845,
+"true_ri": 383194.16050460027
+}
+],
+[
+"hold_three_species",
+6009,
+{
+"butyrate_total": 22857.141853826037,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 273.59919891773467,
+"inoculum_bt": 863.4848853029047,
+"inoculum_ri": 173.54245319495743,
+"pyruvate_reservoir": 25.32345152816093,
+"glucose_reservoir": 22.854631145421184,
+"trehalose_reservoir": 2.1568926018644694,
+"true_ri": 474628.58058202127
+}
+],
+[
+"hold_three_species",
+6022,
+{
+"butyrate_total": 8267.444650819314,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 122.18615243010979,
+"inoculum_bt": 131.5656165112701,
+"inoculum_ri": 148.74206328397477,
+"pyruvate_reservoir": 21.777333411410524,
+"glucose_reservoir": 31.216529415738698,
+"trehalose_reservoir": 1.9467209079917724,
+"true_ri": 0.00829717409209307
+}
+],
+[
+"hold_three_species",
+6035,
+{
+"butyrate_total": 23028.733366211545,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 170.40458568979477,
+"inoculum_bt": 129.25990435882127,
+"inoculum_ri": 365.79044027659427,
+"pyruvate_reservoir": 25.072613302172307,
+"glucose_reservoir": 25.10602316226232,
+"trehalose_reservoir": 2.3301833811183994,
+"true_ri": 471595.7961148317
+}
+],
+[
+"hold_three_species",
+6048,
+{
+"butyrate_total": 3996.2387339352426,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2328,
+"inoculum_bh": 164.060902019196,
+"inoculum_bt": 108.99678412638963,
+"inoculum_ri": 865.9950379692209,
+"pyruvate_reservoir": 20.384747908364133,
+"glucose_reservoir": 28.160258645010288,
+"trehalose_reservoir": 1.8540123339631056,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6061,
+{
+"butyrate_total": 23150.20645859825,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 371.9912416716888,
+"inoculum_bt": 198.1439782397333,
+"inoculum_ri": 154.18832644364574,
+"pyruvate_reservoir": 23.544388507281685,
+"glucose_reservoir": 31.77753750766193,
+"trehalose_reservoir": 1.6801945463351509,
+"true_ri": 479472.87583223305
+}
+],
+[
+"hold_three_species",
+6074,
+{
+"butyrate_total": 23348.32438852463,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 232.42445847566313,
+"inoculum_bt": 178.62915548655263,
+"inoculum_ri": 403.40024817953145,
+"pyruvate_reservoir": 24.283277973885262,
+"glucose_reservoir": 23.797830682622802,
+"trehalose_reservoir": 1.7824925878672437,
+"true_ri": 479550.02521872387
+}
+],
+[
+"hold_three_species",
+6087,
+{
+"butyrate_total": 23191.132450228906,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 176.94237854752018,
+"inoculum_bt": 811.7797769533166,
+"inoculum_ri": 616.144433720026,
+"pyruvate_reservoir": 24.607603276325943,
+"glucose_reservoir": 29.708443375345688,
+"trehalose_reservoir": 1.9827096839052354,
+"true_ri": 476861.4608878366
+}
+],
+[
+"hold_three_species",
+6100,
+{
+"butyrate_total": 22973.295618129923,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 352.04897839357443,
+"inoculum_bt": 162.74131069647248,
+"inoculum_ri": 199.72584137344663,
+"pyruvate_reservoir": 25.241505879355255,
+"glucose_reservoir": 22.53168507313077,
+"trehalose_reservoir": 2.1930501172081422,
+"true_ri": 473973.7586782045
+}
+],
+[
+"hold_no_trehalose",
+6013,
+{
+"butyrate_total": 232.97687174481996,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 316,
+"inoculum_bh": 724.1481637484743,
+"inoculum_bt": 570.1056199929693,
+"inoculum_ri": 678.6870775803388,
+"pyruvate_reservoir": 21.11909763095736,
+"glucose_reservoir": 29.85224396502556,
+"trehalose_reservoir": 1.8615222574472763,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6002,
+{
+"butyrate_total": 30112.819763968557,
+"failed": false,
+"bh_gone_hour": 349,
+"ri_gone_hour": null,
+"inoculum_bh": 254.19936499526193,
+"inoculum_bt": 512.5746283736491,
+"inoculum_ri": 537.4721973479915,
+"pyruvate_reservoir": 25.896094233774267,
+"glucose_reservoir": 25.42682676552463,
+"trehalose_reservoir": 1.7363213980868997,
+"true_ri": 462799.92798081785
+}
+],
+[
+"hold_reference",
+6015,
+{
+"butyrate_total": 30534.990656055114,
+"failed": false,
+"bh_gone_hour": 396,
+"ri_gone_hour": null,
+"inoculum_bh": 150.5747818853169,
+"inoculum_bt": 489.5825750062681,
+"inoculum_ri": 277.01606845366194,
+"pyruvate_reservoir": 26.459553103012762,
+"glucose_reservoir": 27.23607166515639,
+"trehalose_reservoir": 2.4359084898119634,
+"true_ri": 480652.6713898781
+}
+],
+[
+"hold_reference",
+6028,
+{
+"butyrate_total": 30412.52542232139,
+"failed": false,
+"bh_gone_hour": 427,
+"ri_gone_hour": null,
+"inoculum_bh": 214.4962431379278,
+"inoculum_bt": 177.34986606002448,
+"inoculum_ri": 141.03599928420425,
+"pyruvate_reservoir": 28.70907268275468,
+"glucose_reservoir": 25.747260579519285,
+"trehalose_reservoir": 2.267363156994643,
+"true_ri": 477622.41469190957
+}
+],
+[
+"hold_reference",
+6041,
+{
+"butyrate_total": 30523.859893835986,
+"failed": false,
+"bh_gone_hour": 410,
+"ri_gone_hour": null,
+"inoculum_bh": 658.3110215530983,
+"inoculum_bt": 474.6492227191002,
+"inoculum_ri": 264.9551945548657,
+"pyruvate_reservoir": 29.12534469999475,
+"glucose_reservoir": 25.96616124712434,
+"trehalose_reservoir": 1.8553883858301208,
+"true_ri": 481047.7454333887
+}
+],
+[
+"hold_reference",
+6054,
+{
+"butyrate_total": 28505.74619275502,
+"failed": false,
+"bh_gone_hour": 370,
+"ri_gone_hour": null,
+"inoculum_bh": 365.38996384034533,
+"inoculum_bt": 260.6175912835848,
+"inoculum_ri": 123.53266522910644,
+"pyruvate_reservoir": 22.45701863972165,
+"glucose_reservoir": 27.20101151701659,
+"trehalose_reservoir": 2.2142381617119042,
+"true_ri": 455664.1051227117
+}
+],
+[
+"hold_reference",
+6067,
+{
+"butyrate_total": 26815.280053162223,
+"failed": false,
+"bh_gone_hour": 486,
+"ri_gone_hour": null,
+"inoculum_bh": 167.83633741707058,
+"inoculum_bt": 212.24630900657115,
+"inoculum_ri": 102.78659064466945,
+"pyruvate_reservoir": 27.364138805427352,
+"glucose_reservoir": 21.94048523524295,
+"trehalose_reservoir": 2.4255731363127992,
+"true_ri": 437372.1695877893
+}
+],
+[
+"hold_reference",
+6080,
+{
+"butyrate_total": 31051.11075034419,
+"failed": false,
+"bh_gone_hour": 358,
+"ri_gone_hour": null,
+"inoculum_bh": 145.74773501409547,
+"inoculum_bt": 194.0037899661128,
+"inoculum_ri": 114.48677524651198,
+"pyruvate_reservoir": 27.644212650873968,
+"glucose_reservoir": 28.050804936736718,
+"trehalose_reservoir": 1.7883992948288,
+"true_ri": 492787.1309907744
+}
+],
+[
+"hold_reference",
+6093,
+{
+"butyrate_total": 31817.673192470447,
+"failed": false,
+"bh_gone_hour": 355,
+"ri_gone_hour": null,
+"inoculum_bh": 682.8016423672661,
+"inoculum_bt": 875.360393879535,
+"inoculum_ri": 709.796588326391,
+"pyruvate_reservoir": 25.660134314138084,
+"glucose_reservoir": 30.663442031482255,
+"trehalose_reservoir": 2.0205800441282893,
+"true_ri": 502692.59553898167
+}
+],
+[
+"hold_complete_wc",
+6006,
+{
+"butyrate_total": 24325.887873564272,
+"failed": false,
+"bh_gone_hour": 532,
+"ri_gone_hour": null,
+"inoculum_bh": 627.0211132457277,
+"inoculum_bt": 168.971979954147,
+"inoculum_ri": 259.83601054419194,
+"pyruvate_reservoir": 28.83672739632584,
+"glucose_reservoir": 23.327261461378246,
+"trehalose_reservoir": 1.6566329568009153,
+"true_ri": 347154.688839608
+}
+],
+[
+"hold_complete_wc",
+6019,
+{
+"butyrate_total": 23643.54110521292,
+"failed": false,
+"bh_gone_hour": 556,
+"ri_gone_hour": null,
+"inoculum_bh": 624.0640076485803,
+"inoculum_bt": 165.92979385090587,
+"inoculum_ri": 226.15676645535947,
+"pyruvate_reservoir": 27.95809985020975,
+"glucose_reservoir": 22.88324939442685,
+"trehalose_reservoir": 1.7827224831745556,
+"true_ri": 339215.3169621561
+}
+],
+[
+"hold_complete_wc",
+6032,
+{
+"butyrate_total": 18531.40838388168,
+"failed": false,
+"bh_gone_hour": 515,
+"ri_gone_hour": null,
+"inoculum_bh": 170.73433655473465,
+"inoculum_bt": 360.43882239651697,
+"inoculum_ri": 309.91372085233667,
+"pyruvate_reservoir": 20.186919173134203,
+"glucose_reservoir": 22.67381104541871,
+"trehalose_reservoir": 2.425763214677961,
+"true_ri": 270803.61856164597
+}
+],
+[
+"hold_complete_wc",
+6045,
+{
+"butyrate_total": 24801.219568807042,
+"failed": false,
+"bh_gone_hour": 486,
+"ri_gone_hour": null,
+"inoculum_bh": 334.9541006324545,
+"inoculum_bt": 426.91789576433916,
+"inoculum_ri": 103.27750282634318,
+"pyruvate_reservoir": 26.916068303172125,
+"glucose_reservoir": 29.398745942492216,
+"trehalose_reservoir": 1.9715610305480924,
+"true_ri": 378061.4131629323
+}
+],
+[
+"hold_complete_wc",
+6058,
+{
+"butyrate_total": 18776.39519160952,
+"failed": false,
+"bh_gone_hour": 482,
+"ri_gone_hour": null,
+"inoculum_bh": 277.1245531296979,
+"inoculum_bt": 191.75689683085653,
+"inoculum_ri": 317.1118269999136,
+"pyruvate_reservoir": 20.645819499162474,
+"glucose_reservoir": 21.984179964529126,
+"trehalose_reservoir": 1.9702185874089675,
+"true_ri": 268679.38740450994
+}
+],
+[
+"hold_complete_wc",
+6071,
+{
+"butyrate_total": 22275.762585847137,
+"failed": false,
+"bh_gone_hour": 670,
+"ri_gone_hour": null,
+"inoculum_bh": 479.3273195030842,
+"inoculum_bt": 701.3303889040981,
+"inoculum_ri": 111.88436268407062,
+"pyruvate_reservoir": 29.19497544773154,
+"glucose_reservoir": 23.733557930541036,
+"trehalose_reservoir": 2.0080603568676194,
+"true_ri": 352010.5576291704
+}
+],
+[
+"hold_complete_wc",
+6084,
+{
+"butyrate_total": 25221.034433588422,
+"failed": false,
+"bh_gone_hour": 420,
+"ri_gone_hour": null,
+"inoculum_bh": 166.333555798589,
+"inoculum_bt": 468.1520651100947,
+"inoculum_ri": 403.3776021083065,
+"pyruvate_reservoir": 25.618287897491484,
+"glucose_reservoir": 30.86641409536091,
+"trehalose_reservoir": 2.14313790306307,
+"true_ri": 377789.9017487364
+}
+],
+[
+"hold_complete_wc",
+6097,
+{
+"butyrate_total": 23542.45942990507,
+"failed": false,
+"bh_gone_hour": 509,
+"ri_gone_hour": null,
+"inoculum_bh": 463.3654493907621,
+"inoculum_bt": 143.45164884771674,
+"inoculum_ri": 119.97411080151856,
+"pyruvate_reservoir": 25.070199550536955,
+"glucose_reservoir": 26.549795929658792,
+"trehalose_reservoir": 2.193340021204774,
+"true_ri": 347783.77847397816
+}
+],
+[
+"hold_three_species",
+6010,
+{
+"butyrate_total": 22931.21577767882,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 142.10318329342945,
+"inoculum_bt": 236.94800713770204,
+"inoculum_ri": 297.46322324520725,
+"pyruvate_reservoir": 23.107440925214707,
+"glucose_reservoir": 31.740481862722095,
+"trehalose_reservoir": 2.139170639803881,
+"true_ri": 471296.92762373434
+}
+],
+[
+"hold_three_species",
+6023,
+{
+"butyrate_total": 23045.402377801893,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 104.79078683686778,
+"inoculum_bt": 136.0780156735527,
+"inoculum_ri": 264.0312073805916,
+"pyruvate_reservoir": 25.030303750786377,
+"glucose_reservoir": 28.834730854995495,
+"trehalose_reservoir": 2.26236511667358,
+"true_ri": 472696.25068474025
+}
+],
+[
+"hold_three_species",
+6036,
+{
+"butyrate_total": 5220.142638127388,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 371.97602179948046,
+"inoculum_bt": 263.96363589609786,
+"inoculum_ri": 179.31989083227018,
+"pyruvate_reservoir": 21.39338770536418,
+"glucose_reservoir": 21.42883743065656,
+"trehalose_reservoir": 2.341185926107169,
+"true_ri": 0.00019065764154999997
+}
+],
+[
+"hold_three_species",
+6049,
+{
+"butyrate_total": 23239.946194260425,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 102.41345530402747,
+"inoculum_bt": 551.7513466204628,
+"inoculum_ri": 380.2705235305815,
+"pyruvate_reservoir": 24.08453069129976,
+"glucose_reservoir": 25.67540689870142,
+"trehalose_reservoir": 1.8337309211395985,
+"true_ri": 478459.7744353958
+}
+],
+[
+"hold_three_species",
+6062,
+{
+"butyrate_total": 4120.484960764382,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2380,
+"inoculum_bh": 895.303728712565,
+"inoculum_bt": 289.7130425023931,
+"inoculum_ri": 119.822088405133,
+"pyruvate_reservoir": 22.349532446149272,
+"glucose_reservoir": 25.958967680730833,
+"trehalose_reservoir": 1.6928169000351154,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6075,
+{
+"butyrate_total": 22993.579462252863,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 203.87722154594388,
+"inoculum_bt": 148.7376478507069,
+"inoculum_ri": 155.98761832691616,
+"pyruvate_reservoir": 25.606887490142764,
+"glucose_reservoir": 25.611895311678317,
+"trehalose_reservoir": 2.1803732305722052,
+"true_ri": 474382.77301181835
+}
+],
+[
+"hold_three_species",
+6088,
+{
+"butyrate_total": 22941.723207106694,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 416.3198960853732,
+"inoculum_bt": 802.7494693059091,
+"inoculum_ri": 100.70528563052709,
+"pyruvate_reservoir": 25.85085821993603,
+"glucose_reservoir": 26.32275100460562,
+"trehalose_reservoir": 1.7294883567934634,
+"true_ri": 482263.5069915094
+}
+],
+[
+"hold_no_trehalose",
+6001,
+{
+"butyrate_total": 119.34449368775488,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 256,
+"inoculum_bh": 232.6697731089687,
+"inoculum_bt": 128.73347937925124,
+"inoculum_ri": 163.15517328551311,
+"pyruvate_reservoir": 26.066245454210883,
+"glucose_reservoir": 23.521599842020805,
+"trehalose_reservoir": 2.194950146996823,
+"true_ri": 0.0
+}
+],
+[
+"hold_no_trehalose",
+6014,
+{
+"butyrate_total": 43.51420823504945,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 249,
+"inoculum_bh": 413.60312009825986,
+"inoculum_bt": 434.9978476868745,
+"inoculum_ri": 122.50213271082033,
+"pyruvate_reservoir": 27.684046195010033,
+"glucose_reservoir": 24.257251822710067,
+"trehalose_reservoir": 1.9003869411449346,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6003,
+{
+"butyrate_total": 26828.741779930904,
+"failed": false,
+"bh_gone_hour": 392,
+"ri_gone_hour": null,
+"inoculum_bh": 179.58338123387014,
+"inoculum_bt": 324.2026005064689,
+"inoculum_ri": 148.7240916988914,
+"pyruvate_reservoir": 22.818583556746958,
+"glucose_reservoir": 22.820211254216787,
+"trehalose_reservoir": 2.123214753493977,
+"true_ri": 422774.148436229
+}
+],
+[
+"hold_reference",
+6016,
+{
+"butyrate_total": 30344.009245857156,
+"failed": false,
+"bh_gone_hour": 369,
+"ri_gone_hour": null,
+"inoculum_bh": 415.38167826041655,
+"inoculum_bt": 583.3793418991655,
+"inoculum_ri": 567.8497413786124,
+"pyruvate_reservoir": 25.034600756518174,
+"glucose_reservoir": 26.91301435571655,
+"trehalose_reservoir": 2.110168447100717,
+"true_ri": 470494.8683984731
+}
+],
+[
+"hold_reference",
+6029,
+{
+"butyrate_total": 605.1680781115285,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 300,
+"inoculum_bh": 325.56070605675745,
+"inoculum_bt": 431.691067962543,
+"inoculum_ri": 827.5323535902227,
+"pyruvate_reservoir": 20.075439459550385,
+"glucose_reservoir": 29.51785343934774,
+"trehalose_reservoir": 1.654843388093098,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6042,
+{
+"butyrate_total": 27263.8658062752,
+"failed": false,
+"bh_gone_hour": 336,
+"ri_gone_hour": null,
+"inoculum_bh": 853.3152674401919,
+"inoculum_bt": 280.7742792773424,
+"inoculum_ri": 235.44948838559327,
+"pyruvate_reservoir": 20.148232580976657,
+"glucose_reservoir": 27.018530877711218,
+"trehalose_reservoir": 1.9704397576762755,
+"true_ri": 434511.8464159693
+}
+],
+[
+"hold_reference",
+6055,
+{
+"butyrate_total": 24849.95831202811,
+"failed": false,
+"bh_gone_hour": 397,
+"ri_gone_hour": null,
+"inoculum_bh": 206.0776419318054,
+"inoculum_bt": 688.3719648642048,
+"inoculum_ri": 132.87132581767955,
+"pyruvate_reservoir": 20.40287658650234,
+"glucose_reservoir": 22.311474284018193,
+"trehalose_reservoir": 2.244167728476943,
+"true_ri": 400538.9434954266
+}
+],
+[
+"hold_reference",
+6068,
+{
+"butyrate_total": 30672.545457693053,
+"failed": false,
+"bh_gone_hour": 416,
+"ri_gone_hour": null,
+"inoculum_bh": 589.8895593871802,
+"inoculum_bt": 432.10992744747267,
+"inoculum_ri": 750.4089059636848,
+"pyruvate_reservoir": 26.989163457793964,
+"glucose_reservoir": 24.979987986319404,
+"trehalose_reservoir": 2.3313387380673154,
+"true_ri": 464002.9197062813
+}
+],
+[
+"hold_reference",
+6081,
+{
+"butyrate_total": 31407.857199010818,
+"failed": false,
+"bh_gone_hour": 364,
+"ri_gone_hour": null,
+"inoculum_bh": 105.43741888461253,
+"inoculum_bt": 689.6530897227383,
+"inoculum_ri": 103.76415155189561,
+"pyruvate_reservoir": 28.235469051568767,
+"glucose_reservoir": 30.5043047635187,
+"trehalose_reservoir": 1.9239280562154377,
+"true_ri": 514678.6927673145
+}
+],
+[
+"hold_reference",
+6094,
+{
+"butyrate_total": 31665.247520262343,
+"failed": false,
+"bh_gone_hour": 379,
+"ri_gone_hour": null,
+"inoculum_bh": 591.6852523113902,
+"inoculum_bt": 844.0887816445457,
+"inoculum_ri": 268.90827128131707,
+"pyruvate_reservoir": 27.707948636576646,
+"glucose_reservoir": 29.92056152084773,
+"trehalose_reservoir": 1.892679127206109,
+"true_ri": 507827.6999977509
+}
+],
+[
+"hold_complete_wc",
+6007,
+{
+"butyrate_total": 24964.323329682098,
+"failed": false,
+"bh_gone_hour": 515,
+"ri_gone_hour": null,
+"inoculum_bh": 854.7462632081151,
+"inoculum_bt": 119.21675256935697,
+"inoculum_ri": 531.9466035715271,
+"pyruvate_reservoir": 26.03598504850299,
+"glucose_reservoir": 26.463172925076048,
+"trehalose_reservoir": 2.448585725780837,
+"true_ri": 353740.29506750946
+}
+],
+[
+"hold_complete_wc",
+6020,
+{
+"butyrate_total": 25377.13761003679,
+"failed": false,
+"bh_gone_hour": 463,
+"ri_gone_hour": null,
+"inoculum_bh": 792.4300397985352,
+"inoculum_bt": 148.3340036011391,
+"inoculum_ri": 403.13112220116625,
+"pyruvate_reservoir": 27.00746393719809,
+"glucose_reservoir": 26.794336336891494,
+"trehalose_reservoir": 1.8216831520974712,
+"true_ri": 362043.67099916295
+}
+],
+[
+"hold_complete_wc",
+6033,
+{
+"butyrate_total": 22227.652372183064,
+"failed": false,
+"bh_gone_hour": 432,
+"ri_gone_hour": null,
+"inoculum_bh": 189.49146703912356,
+"inoculum_bt": 178.22936778411773,
+"inoculum_ri": 887.5854992516231,
+"pyruvate_reservoir": 24.147683192675537,
+"glucose_reservoir": 22.2441930301399,
+"trehalose_reservoir": 1.7336556499236044,
+"true_ri": 305541.16693041613
+}
+],
+[
+"hold_complete_wc",
+6046,
+{
+"butyrate_total": 22319.11691210813,
+"failed": false,
+"bh_gone_hour": 479,
+"ri_gone_hour": null,
+"inoculum_bh": 399.00245012325166,
+"inoculum_bt": 273.0615057798897,
+"inoculum_ri": 115.57239018848817,
+"pyruvate_reservoir": 23.535572949382594,
+"glucose_reservoir": 26.519043497142835,
+"trehalose_reservoir": 2.023570043545457,
+"true_ri": 336173.74857056985
+}
+],
+[
+"hold_complete_wc",
+6059,
+{
+"butyrate_total": 24202.557011603407,
+"failed": false,
+"bh_gone_hour": 400,
+"ri_gone_hour": null,
+"inoculum_bh": 116.7417572183502,
+"inoculum_bt": 137.29711955050564,
+"inoculum_ri": 261.1127687524568,
+"pyruvate_reservoir": 24.328329349427758,
+"glucose_reservoir": 28.993760945639778,
+"trehalose_reservoir": 2.0364162445251157,
+"true_ri": 357355.0472289961
+}
+],
+[
+"hold_complete_wc",
+6072,
+{
+"butyrate_total": 18677.840426230585,
+"failed": false,
+"bh_gone_hour": 492,
+"ri_gone_hour": null,
+"inoculum_bh": 391.71688363637435,
+"inoculum_bt": 322.69949280725325,
+"inoculum_ri": 236.42544647746035,
+"pyruvate_reservoir": 20.990514631229694,
+"glucose_reservoir": 22.105493384017766,
+"trehalose_reservoir": 1.832169522629746,
+"true_ri": 273246.848383804
+}
+],
+[
+"hold_complete_wc",
+6085,
+{
+"butyrate_total": 24350.394103914787,
+"failed": false,
+"bh_gone_hour": 603,
+"ri_gone_hour": null,
+"inoculum_bh": 500.0809096611644,
+"inoculum_bt": 687.7129875963259,
+"inoculum_ri": 373.03183638667844,
+"pyruvate_reservoir": 28.61777729793659,
+"glucose_reservoir": 24.80059237698235,
+"trehalose_reservoir": 2.2449474314143285,
+"true_ri": 357150.3260267612
+}
+],
+[
+"hold_complete_wc",
+6098,
+{
+"butyrate_total": 22621.952331158987,
+"failed": false,
+"bh_gone_hour": 361,
+"ri_gone_hour": null,
+"inoculum_bh": 368.3085640835686,
+"inoculum_bt": 129.37054801771782,
+"inoculum_ri": 141.64342653606013,
+"pyruvate_reservoir": 21.70807523373665,
+"glucose_reservoir": 31.849115154121602,
+"trehalose_reservoir": 1.683579104577374,
+"true_ri": 350498.1207319255
+}
+],
+[
+"hold_three_species",
+6011,
+{
+"butyrate_total": 21598.175501220987,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 121.33915591303419,
+"inoculum_bt": 127.2344367196578,
+"inoculum_ri": 454.0263064987597,
+"pyruvate_reservoir": 22.097747670757457,
+"glucose_reservoir": 31.70343863296674,
+"trehalose_reservoir": 2.1628775768405375,
+"true_ri": 207027.0794097463
+}
+],
+[
+"hold_three_species",
+6024,
+{
+"butyrate_total": 22667.5046365918,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 398.7088726817917,
+"inoculum_bt": 555.7239979531009,
+"inoculum_ri": 212.14585921819815,
+"pyruvate_reservoir": 25.278765147510555,
+"glucose_reservoir": 23.533019598004547,
+"trehalose_reservoir": 2.4581038095481427,
+"true_ri": 469528.98980763846
+}
+],
+[
+"hold_three_species",
+6037,
+{
+"butyrate_total": 8955.056414661909,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 776.5396921840934,
+"inoculum_bt": 156.7705355678357,
+"inoculum_ri": 350.56185247189785,
+"pyruvate_reservoir": 21.819461083420805,
+"glucose_reservoir": 27.050415044434963,
+"trehalose_reservoir": 2.3076786803217586,
+"true_ri": 0.020609025977275132
+}
+],
+[
+"hold_three_species",
+6050,
+{
+"butyrate_total": 22425.813040627163,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 614.3600264086188,
+"inoculum_bt": 171.851199986787,
+"inoculum_ri": 526.6918627816987,
+"pyruvate_reservoir": 22.35066355353241,
+"glucose_reservoir": 24.734310563277035,
+"trehalose_reservoir": 2.1659065579784516,
+"true_ri": 459368.65903069713
+}
+],
+[
+"hold_three_species",
+6063,
+{
+"butyrate_total": 18197.303265774983,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 134.9839214736975,
+"inoculum_bt": 117.44192619556415,
+"inoculum_ri": 636.428111010214,
+"pyruvate_reservoir": 22.01929079777464,
+"glucose_reservoir": 26.782946073378476,
+"trehalose_reservoir": 2.1124799749552503,
+"true_ri": 2061.2943629910005
+}
+],
+[
+"hold_three_species",
+6076,
+{
+"butyrate_total": 23005.08238495632,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 338.2756964061795,
+"inoculum_bt": 621.1528582508107,
+"inoculum_ri": 445.94371482250176,
+"pyruvate_reservoir": 22.921782863263324,
+"glucose_reservoir": 31.440348587495745,
+"trehalose_reservoir": 1.7343166619715022,
+"true_ri": 474425.286485772
+}
+],
+[
+"hold_three_species",
+6089,
+{
+"butyrate_total": 22519.388863984394,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 275.02356214135773,
+"inoculum_bt": 178.61356132170488,
+"inoculum_ri": 276.2732161800038,
+"pyruvate_reservoir": 22.396190788281007,
+"glucose_reservoir": 31.09258572855436,
+"trehalose_reservoir": 1.8246699570712264,
+"true_ri": 461320.442706383
+}
+],
+[
+"hold_no_trehalose",
+6002,
+{
+"butyrate_total": 175.72946971377178,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 270,
+"inoculum_bh": 254.19936499526193,
+"inoculum_bt": 512.5746283736491,
+"inoculum_ri": 537.4721973479915,
+"pyruvate_reservoir": 25.896094233774267,
+"glucose_reservoir": 25.42682676552463,
+"trehalose_reservoir": 1.7363213980868997,
+"true_ri": 0.0
+}
+],
+[
+"hold_no_trehalose",
+6015,
+{
+"butyrate_total": 109.34428192872326,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 272,
+"inoculum_bh": 150.5747818853169,
+"inoculum_bt": 489.5825750062681,
+"inoculum_ri": 277.01606845366194,
+"pyruvate_reservoir": 26.459553103012762,
+"glucose_reservoir": 27.23607166515639,
+"trehalose_reservoir": 2.4359084898119634,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6004,
+{
+"butyrate_total": 26418.19296929534,
+"failed": false,
+"bh_gone_hour": 418,
+"ri_gone_hour": null,
+"inoculum_bh": 874.1964307132399,
+"inoculum_bt": 476.607113134239,
+"inoculum_ri": 218.36797097468227,
+"pyruvate_reservoir": 21.717678863333727,
+"glucose_reservoir": 22.768131160043506,
+"trehalose_reservoir": 2.286467286411984,
+"true_ri": 414721.66837522533
+}
+],
+[
+"hold_reference",
+6017,
+{
+"butyrate_total": 672.4020705190992,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 300,
+"inoculum_bh": 142.95553269200332,
+"inoculum_bt": 116.8028643726197,
+"inoculum_ri": 370.53676861292587,
+"pyruvate_reservoir": 21.398873012457823,
+"glucose_reservoir": 25.96497857322706,
+"trehalose_reservoir": 1.6663643685322644,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6030,
+{
+"butyrate_total": 29413.662295614722,
+"failed": false,
+"bh_gone_hour": 258,
+"ri_gone_hour": null,
+"inoculum_bh": 125.28651262918002,
+"inoculum_bt": 108.97519425632255,
+"inoculum_ri": 559.3334688194145,
+"pyruvate_reservoir": 20.692295133085565,
+"glucose_reservoir": 31.732883092481906,
+"trehalose_reservoir": 1.7448734369300574,
+"true_ri": 471103.29337140097
+}
+],
+[
+"hold_reference",
+6043,
+{
+"butyrate_total": 28507.7590236829,
+"failed": false,
+"bh_gone_hour": 400,
+"ri_gone_hour": null,
+"inoculum_bh": 259.61031683992,
+"inoculum_bt": 151.93966826164976,
+"inoculum_ri": 126.77311109694809,
+"pyruvate_reservoir": 26.338802775786622,
+"glucose_reservoir": 23.275501022681606,
+"trehalose_reservoir": 1.8733089671622052,
+"true_ri": 445830.24909008335
+}
+],
+[
+"hold_reference",
+6056,
+{
+"butyrate_total": 27260.337633997915,
+"failed": false,
+"bh_gone_hour": 457,
+"ri_gone_hour": null,
+"inoculum_bh": 166.89589722298908,
+"inoculum_bt": 772.1388997451631,
+"inoculum_ri": 459.9142942979464,
+"pyruvate_reservoir": 29.065501439592847,
+"glucose_reservoir": 21.53802146565583,
+"trehalose_reservoir": 2.168236688961189,
+"true_ri": 439164.97571961326
+}
+],
+[
+"hold_reference",
+6069,
+{
+"butyrate_total": 30401.242622523263,
+"failed": false,
+"bh_gone_hour": 407,
+"ri_gone_hour": null,
+"inoculum_bh": 854.3059314529531,
+"inoculum_bt": 355.35915987892236,
+"inoculum_ri": 141.7559021393036,
+"pyruvate_reservoir": 27.925803868119583,
+"glucose_reservoir": 26.955474906254533,
+"trehalose_reservoir": 1.8572210432629914,
+"true_ri": 484954.9999622019
+}
+],
+[
+"hold_reference",
+6082,
+{
+"butyrate_total": 115.86161253423121,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 263,
+"inoculum_bh": 698.9212093966519,
+"inoculum_bt": 260.8906222788018,
+"inoculum_ri": 122.69426415186723,
+"pyruvate_reservoir": 22.98248043824198,
+"glucose_reservoir": 28.210406711285472,
+"trehalose_reservoir": 1.6457094919620516,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6095,
+{
+"butyrate_total": 1135.6479455204844,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 364,
+"inoculum_bh": 148.7667070096178,
+"inoculum_bt": 501.33442678824866,
+"inoculum_ri": 641.4565094628848,
+"pyruvate_reservoir": 23.81724765027094,
+"glucose_reservoir": 30.97236671924022,
+"trehalose_reservoir": 1.685099026230442,
+"true_ri": 0.0
+}
+],
+[
+"hold_complete_wc",
+6008,
+{
+"butyrate_total": 26068.765367504766,
+"failed": false,
+"bh_gone_hour": 465,
+"ri_gone_hour": null,
+"inoculum_bh": 158.33059033436234,
+"inoculum_bt": 152.5079027292377,
+"inoculum_ri": 152.52327332565383,
+"pyruvate_reservoir": 29.245686467502637,
+"glucose_reservoir": 27.77084706493705,
+"trehalose_reservoir": 1.7743264138411285,
+"true_ri": 381238.2653389834
+}
+],
+[
+"hold_complete_wc",
+6021,
+{
+"butyrate_total": 22933.155799023643,
+"failed": false,
+"bh_gone_hour": 412,
+"ri_gone_hour": null,
+"inoculum_bh": 271.0151528810852,
+"inoculum_bt": 282.9513265039096,
+"inoculum_ri": 112.30520443971173,
+"pyruvate_reservoir": 23.195670956738205,
+"glucose_reservoir": 29.655526036592935,
+"trehalose_reservoir": 1.819049217174839,
+"true_ri": 352064.50658882345
+}
+],
+[
+"hold_complete_wc",
+6034,
+{
+"butyrate_total": 25688.373590638606,
+"failed": false,
+"bh_gone_hour": 416,
+"ri_gone_hour": null,
+"inoculum_bh": 181.27969585675243,
+"inoculum_bt": 285.458433422953,
+"inoculum_ri": 292.3152392330673,
+"pyruvate_reservoir": 25.930336834870065,
+"glucose_reservoir": 32.00357474362333,
+"trehalose_reservoir": 2.1282607655998853,
+"true_ri": 386450.49045130826
+}
+],
+[
+"hold_complete_wc",
+6047,
+{
+"butyrate_total": 27344.477603931035,
+"failed": false,
+"bh_gone_hour": 443,
+"ri_gone_hour": null,
+"inoculum_bh": 357.49270149187,
+"inoculum_bt": 184.62550577445063,
+"inoculum_ri": 377.9701636369639,
+"pyruvate_reservoir": 28.84082529789731,
+"glucose_reservoir": 30.910368070287234,
+"trehalose_reservoir": 1.954937941322195,
+"true_ri": 399110.67952349794
+}
+],
+[
+"hold_complete_wc",
+6060,
+{
+"butyrate_total": 26728.88285702992,
+"failed": false,
+"bh_gone_hour": 427,
+"ri_gone_hour": null,
+"inoculum_bh": 140.98051705686098,
+"inoculum_bt": 127.61569011048057,
+"inoculum_ri": 135.08416625494883,
+"pyruvate_reservoir": 28.56391642193538,
+"glucose_reservoir": 30.731105172355853,
+"trehalose_reservoir": 1.8019639702350867,
+"true_ri": 396395.5500852646
+}
+],
+[
+"hold_complete_wc",
+6073,
+{
+"butyrate_total": 27217.94454287604,
+"failed": false,
+"bh_gone_hour": 472,
+"ri_gone_hour": null,
+"inoculum_bh": 841.6005487141406,
+"inoculum_bt": 113.41535748650067,
+"inoculum_ri": 429.2503450705643,
+"pyruvate_reservoir": 27.890569197389794,
+"glucose_reservoir": 31.525597348480886,
+"trehalose_reservoir": 2.330606260849489,
+"true_ri": 397033.5919013051
+}
+],
+[
+"hold_complete_wc",
+6086,
+{
+"butyrate_total": 21656.923349435183,
+"failed": false,
+"bh_gone_hour": 412,
+"ri_gone_hour": null,
+"inoculum_bh": 145.02319339663856,
+"inoculum_bt": 689.6962912867679,
+"inoculum_ri": 156.1507126218001,
+"pyruvate_reservoir": 22.261398583866864,
+"glucose_reservoir": 27.791350929768186,
+"trehalose_reservoir": 1.8023392001638578,
+"true_ri": 333530.37358204235
+}
+],
+[
+"hold_complete_wc",
+6099,
+{
+"butyrate_total": 22856.9732824501,
+"failed": false,
+"bh_gone_hour": 341,
+"ri_gone_hour": null,
+"inoculum_bh": 715.5394029637426,
+"inoculum_bt": 125.51844090813604,
+"inoculum_ri": 585.2919102407773,
+"pyruvate_reservoir": 21.43911358516287,
+"glucose_reservoir": 32.01768974134866,
+"trehalose_reservoir": 1.6480644756025737,
+"true_ri": 348797.697433544
+}
+],
+[
+"hold_three_species",
+6012,
+{
+"butyrate_total": 11232.762457644321,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 705.7466756140717,
+"inoculum_bt": 498.6016712926232,
+"inoculum_ri": 565.0815622394177,
+"pyruvate_reservoir": 21.858551081334404,
+"glucose_reservoir": 26.74836650200205,
+"trehalose_reservoir": 2.442991929196533,
+"true_ri": 0.41572632399517545
+}
+],
+[
+"hold_three_species",
+6025,
+{
+"butyrate_total": 22738.076098264057,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 259.77153634896166,
+"inoculum_bt": 577.655655343778,
+"inoculum_ri": 195.37696619541882,
+"pyruvate_reservoir": 25.049373824909978,
+"glucose_reservoir": 24.91971400156492,
+"trehalose_reservoir": 2.3835215440312534,
+"true_ri": 470698.3071999293
+}
+],
+[
+"hold_three_species",
+6038,
+{
+"butyrate_total": 22968.586903162843,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 109.1080264360691,
+"inoculum_bt": 268.8095478328607,
+"inoculum_ri": 643.4406918946025,
+"pyruvate_reservoir": 23.555419490701603,
+"glucose_reservoir": 29.236451072365934,
+"trehalose_reservoir": 2.3946142458316326,
+"true_ri": 469254.2656259928
+}
+],
+[
+"hold_three_species",
+6051,
+{
+"butyrate_total": 3260.7313465937955,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2270,
+"inoculum_bh": 127.91579782818299,
+"inoculum_bt": 337.1621773095849,
+"inoculum_ri": 224.6942250898066,
+"pyruvate_reservoir": 20.188728877327854,
+"glucose_reservoir": 28.000048775432298,
+"trehalose_reservoir": 2.1988012605554617,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6064,
+{
+"butyrate_total": 4280.670059129291,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2378,
+"inoculum_bh": 513.4229094551597,
+"inoculum_bt": 318.0088004960544,
+"inoculum_ri": 253.85790484026123,
+"pyruvate_reservoir": 21.347067453906476,
+"glucose_reservoir": 28.440878375821796,
+"trehalose_reservoir": 1.851609869772862,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6077,
+{
+"butyrate_total": 23208.949424988517,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 238.75715778320577,
+"inoculum_bt": 415.62203923046735,
+"inoculum_ri": 531.4211847346862,
+"pyruvate_reservoir": 25.1666382947299,
+"glucose_reservoir": 21.797501613583353,
+"trehalose_reservoir": 2.0175450414144733,
+"true_ri": 476837.8223187768
+}
+],
+[
+"hold_three_species",
+6090,
+{
+"butyrate_total": 4184.730109177999,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2379,
+"inoculum_bh": 428.6074562120071,
+"inoculum_bt": 606.0220852976976,
+"inoculum_ri": 230.30534330913412,
+"pyruvate_reservoir": 21.14613144748792,
+"glucose_reservoir": 21.597743351489758,
+"trehalose_reservoir": 2.422509637844613,
+"true_ri": 0.0
+}
+],
+[
+"hold_no_trehalose",
+6003,
+{
+"butyrate_total": 65.17242555491958,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 251,
+"inoculum_bh": 179.58338123387014,
+"inoculum_bt": 324.2026005064689,
+"inoculum_ri": 148.7240916988914,
+"pyruvate_reservoir": 22.818583556746958,
+"glucose_reservoir": 22.820211254216787,
+"trehalose_reservoir": 2.123214753493977,
+"true_ri": 0.0
+}
+],
+[
+"hold_no_trehalose",
+6016,
+{
+"butyrate_total": 179.3031472101551,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 275,
+"inoculum_bh": 415.38167826041655,
+"inoculum_bt": 583.3793418991655,
+"inoculum_ri": 567.8497413786124,
+"pyruvate_reservoir": 25.034600756518174,
+"glucose_reservoir": 26.91301435571655,
+"trehalose_reservoir": 2.110168447100717,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6005,
+{
+"butyrate_total": 61.12594718077081,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 253,
+"inoculum_bh": 394.41839099092795,
+"inoculum_bt": 797.5851428217695,
+"inoculum_ri": 164.5780852739293,
+"pyruvate_reservoir": 28.021949098743967,
+"glucose_reservoir": 25.084501440860638,
+"trehalose_reservoir": 1.6475851989118542,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6018,
+{
+"butyrate_total": 30284.1217142752,
+"failed": false,
+"bh_gone_hour": 394,
+"ri_gone_hour": null,
+"inoculum_bh": 172.39088594437976,
+"inoculum_bt": 310.9126974281122,
+"inoculum_ri": 140.7062341142714,
+"pyruvate_reservoir": 25.63047430330068,
+"glucose_reservoir": 28.01816691423024,
+"trehalose_reservoir": 2.428522006433633,
+"true_ri": 482587.53785571
+}
+],
+[
+"hold_reference",
+6031,
+{
+"butyrate_total": 29005.51872966213,
+"failed": false,
+"bh_gone_hour": 377,
+"ri_gone_hour": null,
+"inoculum_bh": 398.3439564675528,
+"inoculum_bt": 114.69274129074472,
+"inoculum_ri": 739.4016615727355,
+"pyruvate_reservoir": 23.874960752888953,
+"glucose_reservoir": 22.22457442221354,
+"trehalose_reservoir": 2.2206761009772595,
+"true_ri": 423865.48675057216
+}
+],
+[
+"hold_reference",
+6044,
+{
+"butyrate_total": 28828.118255007943,
+"failed": false,
+"bh_gone_hour": 294,
+"ri_gone_hour": null,
+"inoculum_bh": 218.8074421498004,
+"inoculum_bt": 170.5892497076613,
+"inoculum_ri": 547.4407041577613,
+"pyruvate_reservoir": 21.572052236321447,
+"glucose_reservoir": 26.56754746461658,
+"trehalose_reservoir": 1.7165241392671742,
+"true_ri": 443912.33248411777
+}
+],
+[
+"hold_reference",
+6057,
+{
+"butyrate_total": 27135.851519403357,
+"failed": false,
+"bh_gone_hour": 428,
+"ri_gone_hour": null,
+"inoculum_bh": 747.5311271291112,
+"inoculum_bt": 867.2691395088345,
+"inoculum_ri": 142.57259036367935,
+"pyruvate_reservoir": 26.53878859731703,
+"glucose_reservoir": 23.325018670678528,
+"trehalose_reservoir": 1.7558123300379835,
+"true_ri": 447159.940192964
+}
+],
+[
+"hold_reference",
+6070,
+{
+"butyrate_total": 26816.829594418596,
+"failed": false,
+"bh_gone_hour": 397,
+"ri_gone_hour": null,
+"inoculum_bh": 865.9283129476387,
+"inoculum_bt": 128.17033544259579,
+"inoculum_ri": 111.5187014028885,
+"pyruvate_reservoir": 21.837393816021837,
+"glucose_reservoir": 22.959764689754202,
+"trehalose_reservoir": 2.0643726545960295,
+"true_ri": 417226.59885870444
+}
+],
+[
+"hold_reference",
+6083,
+{
+"butyrate_total": 30979.468021959718,
+"failed": false,
+"bh_gone_hour": 331,
+"ri_gone_hour": null,
+"inoculum_bh": 143.16884600948964,
+"inoculum_bt": 157.8091494865647,
+"inoculum_ri": 395.61370961199344,
+"pyruvate_reservoir": 24.62939465779115,
+"glucose_reservoir": 28.20022227515159,
+"trehalose_reservoir": 2.090667763549463,
+"true_ri": 478158.2671049915
+}
+],
+[
+"hold_reference",
+6096,
+{
+"butyrate_total": 32061.561104487577,
+"failed": false,
+"bh_gone_hour": 385,
+"ri_gone_hour": null,
+"inoculum_bh": 419.3533248164064,
+"inoculum_bt": 218.6961702578887,
+"inoculum_ri": 249.25771738650485,
+"pyruvate_reservoir": 29.281637339640792,
+"glucose_reservoir": 28.03414731373221,
+"trehalose_reservoir": 1.8975655260703845,
+"true_ri": 499268.23619653477
+}
+],
+[
+"hold_complete_wc",
+6009,
+{
+"butyrate_total": 20949.87636250431,
+"failed": false,
+"bh_gone_hour": 612,
+"ri_gone_hour": null,
+"inoculum_bh": 273.59919891773467,
+"inoculum_bt": 863.4848853029047,
+"inoculum_ri": 173.54245319495743,
+"pyruvate_reservoir": 25.32345152816093,
+"glucose_reservoir": 22.854631145421184,
+"trehalose_reservoir": 2.1568926018644694,
+"true_ri": 321779.2064512863
+}
+],
+[
+"hold_complete_wc",
+6022,
+{
+"butyrate_total": 22585.12202332641,
+"failed": false,
+"bh_gone_hour": 366,
+"ri_gone_hour": null,
+"inoculum_bh": 122.18615243010979,
+"inoculum_bt": 131.5656165112701,
+"inoculum_ri": 148.74206328397477,
+"pyruvate_reservoir": 21.777333411410524,
+"glucose_reservoir": 31.216529415738698,
+"trehalose_reservoir": 1.9467209079917724,
+"true_ri": 347928.851953015
+}
+],
+[
+"hold_complete_wc",
+6035,
+{
+"butyrate_total": 23783.457177354398,
+"failed": false,
+"bh_gone_hour": 482,
+"ri_gone_hour": null,
+"inoculum_bh": 170.40458568979477,
+"inoculum_bt": 129.25990435882127,
+"inoculum_ri": 365.79044027659427,
+"pyruvate_reservoir": 25.072613302172307,
+"glucose_reservoir": 25.10602316226232,
+"trehalose_reservoir": 2.3301833811183994,
+"true_ri": 338039.6668530207
+}
+],
+[
+"hold_complete_wc",
+6048,
+{
+"butyrate_total": 21459.018309280094,
+"failed": false,
+"bh_gone_hour": 337,
+"ri_gone_hour": null,
+"inoculum_bh": 164.060902019196,
+"inoculum_bt": 108.99678412638963,
+"inoculum_ri": 865.9950379692209,
+"pyruvate_reservoir": 20.384747908364133,
+"glucose_reservoir": 28.160258645010288,
+"trehalose_reservoir": 1.8540123339631056,
+"true_ri": 318501.31855570944
+}
+],
+[
+"hold_complete_wc",
+6061,
+{
+"butyrate_total": 23892.07661218478,
+"failed": false,
+"bh_gone_hour": 380,
+"ri_gone_hour": null,
+"inoculum_bh": 371.9912416716888,
+"inoculum_bt": 198.1439782397333,
+"inoculum_ri": 154.18832644364574,
+"pyruvate_reservoir": 23.544388507281685,
+"glucose_reservoir": 31.77753750766193,
+"trehalose_reservoir": 1.6801945463351509,
+"true_ri": 366483.9839043791
+}
+],
+[
+"hold_complete_wc",
+6074,
+{
+"butyrate_total": 22695.582651343826,
+"failed": false,
+"bh_gone_hour": 442,
+"ri_gone_hour": null,
+"inoculum_bh": 232.42445847566313,
+"inoculum_bt": 178.62915548655263,
+"inoculum_ri": 403.40024817953145,
+"pyruvate_reservoir": 24.283277973885262,
+"glucose_reservoir": 23.797830682622802,
+"trehalose_reservoir": 1.7824925878672437,
+"true_ri": 321764.0109735307
+}
+],
+[
+"hold_complete_wc",
+6087,
+{
+"butyrate_total": 24324.6099315475,
+"failed": false,
+"bh_gone_hour": 404,
+"ri_gone_hour": null,
+"inoculum_bh": 176.94237854752018,
+"inoculum_bt": 811.7797769533166,
+"inoculum_ri": 616.144433720026,
+"pyruvate_reservoir": 24.607603276325943,
+"glucose_reservoir": 29.708443375345688,
+"trehalose_reservoir": 1.9827096839052354,
+"true_ri": 363631.0467686303
+}
+],
+[
+"hold_complete_wc",
+6100,
+{
+"butyrate_total": 22116.71790716205,
+"failed": false,
+"bh_gone_hour": 574,
+"ri_gone_hour": null,
+"inoculum_bh": 352.04897839357443,
+"inoculum_bt": 162.74131069647248,
+"inoculum_ri": 199.72584137344663,
+"pyruvate_reservoir": 25.241505879355255,
+"glucose_reservoir": 22.53168507313077,
+"trehalose_reservoir": 2.1930501172081422,
+"true_ri": 318088.72996930673
+}
+],
+[
+"hold_three_species",
+6013,
+{
+"butyrate_total": 4461.890193305452,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2392,
+"inoculum_bh": 724.1481637484743,
+"inoculum_bt": 570.1056199929693,
+"inoculum_ri": 678.6870775803388,
+"pyruvate_reservoir": 21.11909763095736,
+"glucose_reservoir": 29.85224396502556,
+"trehalose_reservoir": 1.8615222574472763,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6026,
+{
+"butyrate_total": 23462.15251358574,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 215.2678831392176,
+"inoculum_bt": 391.1562324349399,
+"inoculum_ri": 321.00414510566156,
+"pyruvate_reservoir": 27.19121762951262,
+"glucose_reservoir": 24.433284692328524,
+"trehalose_reservoir": 1.6798293774235773,
+"true_ri": 484111.41687376506
+}
+],
+[
+"hold_three_species",
+6039,
+{
+"butyrate_total": 3898.537678191141,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2333,
+"inoculum_bh": 192.90172353703568,
+"inoculum_bt": 397.5780013368787,
+"inoculum_ri": 364.10627077262757,
+"pyruvate_reservoir": 20.75744443051698,
+"glucose_reservoir": 22.95700066078948,
+"trehalose_reservoir": 1.7802327256572412,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6052,
+{
+"butyrate_total": 19281.80347396559,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 179.4537914263094,
+"inoculum_bt": 429.0695006743991,
+"inoculum_ri": 614.0540478635462,
+"pyruvate_reservoir": 21.97716162773645,
+"glucose_reservoir": 25.221673936511806,
+"trehalose_reservoir": 2.4443742869198455,
+"true_ri": 11880.906646254783
+}
+],
+[
+"hold_three_species",
+6065,
+{
+"butyrate_total": 23044.572231452137,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 317.8861396934457,
+"inoculum_bt": 259.10486711290326,
+"inoculum_ri": 509.54755094243876,
+"pyruvate_reservoir": 24.99301734664774,
+"glucose_reservoir": 22.966530405773064,
+"trehalose_reservoir": 2.256763095927022,
+"true_ri": 472765.94931884215
+}
+],
+[
+"hold_three_species",
+6078,
+{
+"butyrate_total": 23293.56232590896,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 333.1303695140582,
+"inoculum_bt": 107.30290548829268,
+"inoculum_ri": 311.7160881316344,
+"pyruvate_reservoir": 28.264091133724335,
+"glucose_reservoir": 24.629174965615476,
+"trehalose_reservoir": 1.9836398232845842,
+"true_ri": 478564.10034393804
+}
+],
+[
+"hold_three_species",
+6091,
+{
+"butyrate_total": 23357.303261498404,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 357.20165784001466,
+"inoculum_bt": 754.0041878363598,
+"inoculum_ri": 239.9758260693221,
+"pyruvate_reservoir": 28.27204405798063,
+"glucose_reservoir": 21.4041856230755,
+"trehalose_reservoir": 1.6625614535095647,
+"true_ri": 484907.63917075476
+}
+],
+[
+"hold_no_trehalose",
+6004,
+{
+"butyrate_total": 68.36357122586273,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 249,
+"inoculum_bh": 874.1964307132399,
+"inoculum_bt": 476.607113134239,
+"inoculum_ri": 218.36797097468227,
+"pyruvate_reservoir": 21.717678863333727,
+"glucose_reservoir": 22.768131160043506,
+"trehalose_reservoir": 2.286467286411984,
+"true_ri": 0.0
+}
+],
+[
+"hold_no_trehalose",
+6017,
+{
+"butyrate_total": 297.70616359961934,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 280,
+"inoculum_bh": 142.95553269200332,
+"inoculum_bt": 116.8028643726197,
+"inoculum_ri": 370.53676861292587,
+"pyruvate_reservoir": 21.398873012457823,
+"glucose_reservoir": 25.96497857322706,
+"trehalose_reservoir": 1.6663643685322644,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6006,
+{
+"butyrate_total": 205.98914455374327,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 253,
+"inoculum_bh": 627.0211132457277,
+"inoculum_bt": 168.971979954147,
+"inoculum_ri": 259.83601054419194,
+"pyruvate_reservoir": 28.83672739632584,
+"glucose_reservoir": 23.327261461378246,
+"trehalose_reservoir": 1.6566329568009153,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6019,
+{
+"butyrate_total": 29147.722725987653,
+"failed": false,
+"bh_gone_hour": 414,
+"ri_gone_hour": null,
+"inoculum_bh": 624.0640076485803,
+"inoculum_bt": 165.92979385090587,
+"inoculum_ri": 226.15676645535947,
+"pyruvate_reservoir": 27.95809985020975,
+"glucose_reservoir": 22.88324939442685,
+"trehalose_reservoir": 1.7827224831745556,
+"true_ri": 448656.17282294953
+}
+],
+[
+"hold_reference",
+6032,
+{
+"butyrate_total": 25959.340937150824,
+"failed": false,
+"bh_gone_hour": 367,
+"ri_gone_hour": null,
+"inoculum_bh": 170.73433655473465,
+"inoculum_bt": 360.43882239651697,
+"inoculum_ri": 309.91372085233667,
+"pyruvate_reservoir": 20.186919173134203,
+"glucose_reservoir": 22.67381104541871,
+"trehalose_reservoir": 2.425763214677961,
+"true_ri": 401715.05340270716
+}
+],
+[
+"hold_reference",
+6045,
+{
+"butyrate_total": 30852.96244442555,
+"failed": false,
+"bh_gone_hour": 383,
+"ri_gone_hour": null,
+"inoculum_bh": 334.9541006324545,
+"inoculum_bt": 426.91789576433916,
+"inoculum_ri": 103.27750282634318,
+"pyruvate_reservoir": 26.916068303172125,
+"glucose_reservoir": 29.398745942492216,
+"trehalose_reservoir": 1.9715610305480924,
+"true_ri": 500026.81212502316
+}
+],
+[
+"hold_reference",
+6058,
+{
+"butyrate_total": 26333.062312312406,
+"failed": false,
+"bh_gone_hour": 347,
+"ri_gone_hour": null,
+"inoculum_bh": 277.1245531296979,
+"inoculum_bt": 191.75689683085653,
+"inoculum_ri": 317.1118269999136,
+"pyruvate_reservoir": 20.645819499162474,
+"glucose_reservoir": 21.984179964529126,
+"trehalose_reservoir": 1.9702185874089675,
+"true_ri": 399765.74401915295
+}
+],
+[
+"hold_reference",
+6071,
+{
+"butyrate_total": 27326.628303991525,
+"failed": false,
+"bh_gone_hour": 465,
+"ri_gone_hour": null,
+"inoculum_bh": 479.3273195030842,
+"inoculum_bt": 701.3303889040981,
+"inoculum_ri": 111.88436268407062,
+"pyruvate_reservoir": 29.19497544773154,
+"glucose_reservoir": 23.733557930541036,
+"trehalose_reservoir": 2.0080603568676194,
+"true_ri": 460975.9838917869
+}
+],
+[
+"hold_reference",
+6084,
+{
+"butyrate_total": 31786.98917456364,
+"failed": false,
+"bh_gone_hour": 340,
+"ri_gone_hour": null,
+"inoculum_bh": 166.333555798589,
+"inoculum_bt": 468.1520651100947,
+"inoculum_ri": 403.3776021083065,
+"pyruvate_reservoir": 25.618287897491484,
+"glucose_reservoir": 30.86641409536091,
+"trehalose_reservoir": 2.14313790306307,
+"true_ri": 503912.1619968769
+}
+],
+[
+"hold_reference",
+6097,
+{
+"butyrate_total": 29796.087504051662,
+"failed": false,
+"bh_gone_hour": 396,
+"ri_gone_hour": null,
+"inoculum_bh": 463.3654493907621,
+"inoculum_bt": 143.45164884771674,
+"inoculum_ri": 119.97411080151856,
+"pyruvate_reservoir": 25.070199550536955,
+"glucose_reservoir": 26.549795929658792,
+"trehalose_reservoir": 2.193340021204774,
+"true_ri": 467769.5736654987
+}
+],
+[
+"hold_complete_wc",
+6010,
+{
+"butyrate_total": 23785.414609410967,
+"failed": false,
+"bh_gone_hour": 383,
+"ri_gone_hour": null,
+"inoculum_bh": 142.10318329342945,
+"inoculum_bt": 236.94800713770204,
+"inoculum_ri": 297.46322324520725,
+"pyruvate_reservoir": 23.107440925214707,
+"glucose_reservoir": 31.740481862722095,
+"trehalose_reservoir": 2.139170639803881,
+"true_ri": 362556.26756345405
+}
+],
+[
+"hold_complete_wc",
+6023,
+{
+"butyrate_total": 24623.24371443274,
+"failed": false,
+"bh_gone_hour": 426,
+"ri_gone_hour": null,
+"inoculum_bh": 104.79078683686778,
+"inoculum_bt": 136.0780156735527,
+"inoculum_ri": 264.0312073805916,
+"pyruvate_reservoir": 25.030303750786377,
+"glucose_reservoir": 28.834730854995495,
+"trehalose_reservoir": 2.26236511667358,
+"true_ri": 361671.9619151714
+}
+],
+[
+"hold_complete_wc",
+6036,
+{
+"butyrate_total": 18411.290418701465,
+"failed": false,
+"bh_gone_hour": 597,
+"ri_gone_hour": null,
+"inoculum_bh": 371.97602179948046,
+"inoculum_bt": 263.96363589609786,
+"inoculum_ri": 179.31989083227018,
+"pyruvate_reservoir": 21.39338770536418,
+"glucose_reservoir": 21.42883743065656,
+"trehalose_reservoir": 2.341185926107169,
+"true_ri": 270384.7012236416
+}
+],
+[
+"hold_complete_wc",
+6049,
+{
+"butyrate_total": 22761.94752937036,
+"failed": false,
+"bh_gone_hour": 423,
+"ri_gone_hour": null,
+"inoculum_bh": 102.41345530402747,
+"inoculum_bt": 551.7513466204628,
+"inoculum_ri": 380.2705235305815,
+"pyruvate_reservoir": 24.08453069129976,
+"glucose_reservoir": 25.67540689870142,
+"trehalose_reservoir": 1.8337309211395985,
+"true_ri": 334784.46960330335
+}
+],
+[
+"hold_complete_wc",
+6062,
+{
+"butyrate_total": 21360.659587533304,
+"failed": false,
+"bh_gone_hour": 452,
+"ri_gone_hour": null,
+"inoculum_bh": 895.303728712565,
+"inoculum_bt": 289.7130425023931,
+"inoculum_ri": 119.822088405133,
+"pyruvate_reservoir": 22.349532446149272,
+"glucose_reservoir": 25.958967680730833,
+"trehalose_reservoir": 1.6928169000351154,
+"true_ri": 322512.1713174943
+}
+],
+[
+"hold_complete_wc",
+6075,
+{
+"butyrate_total": 23660.507724010815,
+"failed": false,
+"bh_gone_hour": 502,
+"ri_gone_hour": null,
+"inoculum_bh": 203.87722154594388,
+"inoculum_bt": 148.7376478507069,
+"inoculum_ri": 155.98761832691616,
+"pyruvate_reservoir": 25.606887490142764,
+"glucose_reservoir": 25.611895311678317,
+"trehalose_reservoir": 2.1803732305722052,
+"true_ri": 345212.79104655556
+}
+],
+[
+"hold_complete_wc",
+6088,
+{
+"butyrate_total": 22795.18103107769,
+"failed": false,
+"bh_gone_hour": 504,
+"ri_gone_hour": null,
+"inoculum_bh": 416.3198960853732,
+"inoculum_bt": 802.7494693059091,
+"inoculum_ri": 100.70528563052709,
+"pyruvate_reservoir": 25.85085821993603,
+"glucose_reservoir": 26.32275100460562,
+"trehalose_reservoir": 1.7294883567934634,
+"true_ri": 351601.01078573347
+}
+],
+[
+"hold_three_species",
+6001,
+{
+"butyrate_total": 23000.16016401589,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 232.6697731089687,
+"inoculum_bt": 128.73347937925124,
+"inoculum_ri": 163.15517328551311,
+"pyruvate_reservoir": 26.066245454210883,
+"glucose_reservoir": 23.521599842020805,
+"trehalose_reservoir": 2.194950146996823,
+"true_ri": 474307.0063316182
+}
+],
+[
+"hold_three_species",
+6014,
+{
+"butyrate_total": 23044.63721658898,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 413.60312009825986,
+"inoculum_bt": 434.9978476868745,
+"inoculum_ri": 122.50213271082033,
+"pyruvate_reservoir": 27.684046195010033,
+"glucose_reservoir": 24.257251822710067,
+"trehalose_reservoir": 1.9003869411449346,
+"true_ri": 480132.5750905952
+}
+],
+[
+"hold_three_species",
+6027,
+{
+"butyrate_total": 2898.111591485015,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2225,
+"inoculum_bh": 146.1767651861599,
+"inoculum_bt": 252.6909733221431,
+"inoculum_ri": 194.95406187328808,
+"pyruvate_reservoir": 20.097397056745198,
+"glucose_reservoir": 23.320471622173912,
+"trehalose_reservoir": 1.8972540631088646,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6040,
+{
+"butyrate_total": 23392.64245298274,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 538.686403511253,
+"inoculum_bt": 102.46936067554802,
+"inoculum_ri": 433.30555518787094,
+"pyruvate_reservoir": 25.111220308590347,
+"glucose_reservoir": 23.608903409940588,
+"trehalose_reservoir": 1.8140631318197327,
+"true_ri": 480124.74856572965
+}
+],
+[
+"hold_three_species",
+6053,
+{
+"butyrate_total": 8244.008316442732,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 129.57252595384512,
+"inoculum_bt": 200.79472585749616,
+"inoculum_ri": 142.1234322734754,
+"pyruvate_reservoir": 21.773439466935265,
+"glucose_reservoir": 30.267929147522185,
+"trehalose_reservoir": 2.111721262885741,
+"true_ri": 0.008744965414594722
+}
+],
+[
+"hold_three_species",
+6066,
+{
+"butyrate_total": 23153.452061265696,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 215.05424614164014,
+"inoculum_bt": 296.2806127552302,
+"inoculum_ri": 143.74220502260633,
+"pyruvate_reservoir": 28.681144410668406,
+"glucose_reservoir": 29.278166856607818,
+"trehalose_reservoir": 1.9312988456958116,
+"true_ri": 479609.3000017387
+}
+],
+[
+"hold_three_species",
+6079,
+{
+"butyrate_total": 22325.041705294,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 495.08986498642116,
+"inoculum_bt": 493.6010055568999,
+"inoculum_ri": 164.11321636097838,
+"pyruvate_reservoir": 22.556084800497015,
+"glucose_reservoir": 23.601503407501607,
+"trehalose_reservoir": 2.2337598029893924,
+"true_ri": 463213.7933362418
+}
+],
+[
+"hold_three_species",
+6092,
+{
+"butyrate_total": 5265.690034376459,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 654.7764038870723,
+"inoculum_bt": 223.91273694619085,
+"inoculum_ri": 425.34999955134606,
+"pyruvate_reservoir": 21.460417243125974,
+"glucose_reservoir": 22.053165455242684,
+"trehalose_reservoir": 1.6864335318269008,
+"true_ri": 0.00015989782426123537
+}
+],
+[
+"hold_no_trehalose",
+6005,
+{
+"butyrate_total": 41.51320299978308,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 252,
+"inoculum_bh": 394.41839099092795,
+"inoculum_bt": 797.5851428217695,
+"inoculum_ri": 164.5780852739293,
+"pyruvate_reservoir": 28.021949098743967,
+"glucose_reservoir": 25.084501440860638,
+"trehalose_reservoir": 1.6475851989118542,
+"true_ri": 0.0
+}
+],
+[
+"hold_no_trehalose",
+6018,
+{
+"butyrate_total": 78.86941071403592,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 271,
+"inoculum_bh": 172.39088594437976,
+"inoculum_bt": 310.9126974281122,
+"inoculum_ri": 140.7062341142714,
+"pyruvate_reservoir": 25.63047430330068,
+"glucose_reservoir": 28.01816691423024,
+"trehalose_reservoir": 2.428522006433633,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6007,
+{
+"butyrate_total": 31345.677683469155,
+"failed": false,
+"bh_gone_hour": 404,
+"ri_gone_hour": null,
+"inoculum_bh": 854.7462632081151,
+"inoculum_bt": 119.21675256935697,
+"inoculum_ri": 531.9466035715271,
+"pyruvate_reservoir": 26.03598504850299,
+"glucose_reservoir": 26.463172925076048,
+"trehalose_reservoir": 2.448585725780837,
+"true_ri": 472202.1388021388
+}
+],
+[
+"hold_reference",
+6020,
+{
+"butyrate_total": 31534.256094849843,
+"failed": false,
+"bh_gone_hour": 369,
+"ri_gone_hour": null,
+"inoculum_bh": 792.4300397985352,
+"inoculum_bt": 148.3340036011391,
+"inoculum_ri": 403.13112220116625,
+"pyruvate_reservoir": 27.00746393719809,
+"glucose_reservoir": 26.794336336891494,
+"trehalose_reservoir": 1.8216831520974712,
+"true_ri": 479610.75559035
+}
+],
+[
+"hold_reference",
+6033,
+{
+"butyrate_total": 29060.14560243656,
+"failed": false,
+"bh_gone_hour": 330,
+"ri_gone_hour": null,
+"inoculum_bh": 189.49146703912356,
+"inoculum_bt": 178.22936778411773,
+"inoculum_ri": 887.5854992516231,
+"pyruvate_reservoir": 24.147683192675537,
+"glucose_reservoir": 22.2441930301399,
+"trehalose_reservoir": 1.7336556499236044,
+"true_ri": 425562.8768896796
+}
+],
+[
+"hold_reference",
+6046,
+{
+"butyrate_total": 28741.081070007855,
+"failed": false,
+"bh_gone_hour": 375,
+"ri_gone_hour": null,
+"inoculum_bh": 399.00245012325166,
+"inoculum_bt": 273.0615057798897,
+"inoculum_ri": 115.57239018848817,
+"pyruvate_reservoir": 23.535572949382594,
+"glucose_reservoir": 26.519043497142835,
+"trehalose_reservoir": 2.023570043545457,
+"true_ri": 458120.13440052164
+}
+],
+[
+"hold_reference",
+6059,
+{
+"butyrate_total": 30874.477605861623,
+"failed": false,
+"bh_gone_hour": 324,
+"ri_gone_hour": null,
+"inoculum_bh": 116.7417572183502,
+"inoculum_bt": 137.29711955050564,
+"inoculum_ri": 261.1127687524568,
+"pyruvate_reservoir": 24.328329349427758,
+"glucose_reservoir": 28.993760945639778,
+"trehalose_reservoir": 2.0364162445251157,
+"true_ri": 482217.783375087
+}
+],
+[
+"hold_reference",
+6072,
+{
+"butyrate_total": 26046.16475063727,
+"failed": false,
+"bh_gone_hour": 360,
+"ri_gone_hour": null,
+"inoculum_bh": 391.71688363637435,
+"inoculum_bt": 322.69949280725325,
+"inoculum_ri": 236.42544647746035,
+"pyruvate_reservoir": 20.990514631229694,
+"glucose_reservoir": 22.105493384017766,
+"trehalose_reservoir": 1.832169522629746,
+"true_ri": 403550.7676656369
+}
+],
+[
+"hold_reference",
+6085,
+{
+"butyrate_total": 29849.98291799167,
+"failed": false,
+"bh_gone_hour": 445,
+"ri_gone_hour": null,
+"inoculum_bh": 500.0809096611644,
+"inoculum_bt": 687.7129875963259,
+"inoculum_ri": 373.03183638667844,
+"pyruvate_reservoir": 28.61777729793659,
+"glucose_reservoir": 24.80059237698235,
+"trehalose_reservoir": 2.2449474314143285,
+"true_ri": 468843.0932880683
+}
+],
+[
+"hold_reference",
+6098,
+{
+"butyrate_total": 606.870667666455,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 335,
+"inoculum_bh": 368.3085640835686,
+"inoculum_bt": 129.37054801771782,
+"inoculum_ri": 141.64342653606013,
+"pyruvate_reservoir": 21.70807523373665,
+"glucose_reservoir": 31.849115154121602,
+"trehalose_reservoir": 1.683579104577374,
+"true_ri": 0.0
+}
+],
+[
+"hold_complete_wc",
+6011,
+{
+"butyrate_total": 23293.335640645397,
+"failed": false,
+"bh_gone_hour": 356,
+"ri_gone_hour": null,
+"inoculum_bh": 121.33915591303419,
+"inoculum_bt": 127.2344367196578,
+"inoculum_ri": 454.0263064987597,
+"pyruvate_reservoir": 22.097747670757457,
+"glucose_reservoir": 31.70343863296674,
+"trehalose_reservoir": 2.1628775768405375,
+"true_ri": 353372.32408727123
+}
+],
+[
+"hold_complete_wc",
+6024,
+{
+"butyrate_total": 21953.40020773664,
+"failed": false,
+"bh_gone_hour": 618,
+"ri_gone_hour": null,
+"inoculum_bh": 398.7088726817917,
+"inoculum_bt": 555.7239979531009,
+"inoculum_ri": 212.14585921819815,
+"pyruvate_reservoir": 25.278765147510555,
+"glucose_reservoir": 23.533019598004547,
+"trehalose_reservoir": 2.4581038095481427,
+"true_ri": 327397.43398054945
+}
+],
+[
+"hold_complete_wc",
+6037,
+{
+"butyrate_total": 22065.673611684433,
+"failed": false,
+"bh_gone_hour": 451,
+"ri_gone_hour": null,
+"inoculum_bh": 776.5396921840934,
+"inoculum_bt": 156.7705355678357,
+"inoculum_ri": 350.56185247189785,
+"pyruvate_reservoir": 21.819461083420805,
+"glucose_reservoir": 27.050415044434963,
+"trehalose_reservoir": 2.3076786803217586,
+"true_ri": 325164.7058581007
+}
+],
+[
+"hold_complete_wc",
+6050,
+{
+"butyrate_total": 21861.134463877646,
+"failed": false,
+"bh_gone_hour": 462,
+"ri_gone_hour": null,
+"inoculum_bh": 614.3600264086188,
+"inoculum_bt": 171.851199986787,
+"inoculum_ri": 526.6918627816987,
+"pyruvate_reservoir": 22.35066355353241,
+"glucose_reservoir": 24.734310563277035,
+"trehalose_reservoir": 2.1659065579784516,
+"true_ri": 312764.3790586854
+}
+],
+[
+"hold_complete_wc",
+6063,
+{
+"butyrate_total": 22423.23518359993,
+"failed": false,
+"bh_gone_hour": 384,
+"ri_gone_hour": null,
+"inoculum_bh": 134.9839214736975,
+"inoculum_bt": 117.44192619556415,
+"inoculum_ri": 636.428111010214,
+"pyruvate_reservoir": 22.01929079777464,
+"glucose_reservoir": 26.782946073378476,
+"trehalose_reservoir": 2.1124799749552503,
+"true_ri": 325224.6160110324
+}
+],
+[
+"hold_complete_wc",
+6076,
+{
+"butyrate_total": 23462.32470311278,
+"failed": false,
+"bh_gone_hour": 371,
+"ri_gone_hour": null,
+"inoculum_bh": 338.2756964061795,
+"inoculum_bt": 621.1528582508107,
+"inoculum_ri": 445.94371482250176,
+"pyruvate_reservoir": 22.921782863263324,
+"glucose_reservoir": 31.440348587495745,
+"trehalose_reservoir": 1.7343166619715022,
+"true_ri": 359373.5238190876
+}
+],
+[
+"hold_complete_wc",
+6089,
+{
+"butyrate_total": 23188.05189886154,
+"failed": false,
+"bh_gone_hour": 368,
+"ri_gone_hour": null,
+"inoculum_bh": 275.02356214135773,
+"inoculum_bt": 178.61356132170488,
+"inoculum_ri": 276.2732161800038,
+"pyruvate_reservoir": 22.396190788281007,
+"glucose_reservoir": 31.09258572855436,
+"trehalose_reservoir": 1.8246699570712264,
+"true_ri": 352916.68043421
+}
+],
+[
+"hold_three_species",
+6002,
+{
+"butyrate_total": 23426.170093032535,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 254.19936499526193,
+"inoculum_bt": 512.5746283736491,
+"inoculum_ri": 537.4721973479915,
+"pyruvate_reservoir": 25.896094233774267,
+"glucose_reservoir": 25.42682676552463,
+"trehalose_reservoir": 1.7363213980868997,
+"true_ri": 482192.59423777077
+}
+],
+[
+"hold_three_species",
+6015,
+{
+"butyrate_total": 22813.502170163774,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 150.5747818853169,
+"inoculum_bt": 489.5825750062681,
+"inoculum_ri": 277.01606845366194,
+"pyruvate_reservoir": 26.459553103012762,
+"glucose_reservoir": 27.23607166515639,
+"trehalose_reservoir": 2.4359084898119634,
+"true_ri": 470022.97675028536
+}
+],
+[
+"hold_three_species",
+6028,
+{
+"butyrate_total": 22882.789264279945,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 214.4962431379278,
+"inoculum_bt": 177.34986606002448,
+"inoculum_ri": 141.03599928420425,
+"pyruvate_reservoir": 28.70907268275468,
+"glucose_reservoir": 25.747260579519285,
+"trehalose_reservoir": 2.267363156994643,
+"true_ri": 472754.9311285215
+}
+],
+[
+"hold_three_species",
+6041,
+{
+"butyrate_total": 23190.52047156124,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 658.3110215530983,
+"inoculum_bt": 474.6492227191002,
+"inoculum_ri": 264.9551945548657,
+"pyruvate_reservoir": 29.12534469999475,
+"glucose_reservoir": 25.96616124712434,
+"trehalose_reservoir": 1.8553883858301208,
+"true_ri": 481152.3397567587
+}
+],
+[
+"hold_three_species",
+6054,
+{
+"butyrate_total": 22256.124685666957,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 365.38996384034533,
+"inoculum_bt": 260.6175912835848,
+"inoculum_ri": 123.53266522910644,
+"pyruvate_reservoir": 22.45701863972165,
+"glucose_reservoir": 27.20101151701659,
+"trehalose_reservoir": 2.2142381617119042,
+"true_ri": 460622.6041432461
+}
+],
+[
+"hold_three_species",
+6067,
+{
+"butyrate_total": 22710.777657704213,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 167.83633741707058,
+"inoculum_bt": 212.24630900657115,
+"inoculum_ri": 102.78659064466945,
+"pyruvate_reservoir": 27.364138805427352,
+"glucose_reservoir": 21.94048523524295,
+"trehalose_reservoir": 2.4255731363127992,
+"true_ri": 470050.33481879934
+}
+],
+[
+"hold_three_species",
+6080,
+{
+"butyrate_total": 23296.85521511459,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 145.74773501409547,
+"inoculum_bt": 194.0037899661128,
+"inoculum_ri": 114.48677524651198,
+"pyruvate_reservoir": 27.644212650873968,
+"glucose_reservoir": 28.050804936736718,
+"trehalose_reservoir": 1.7883992948288,
+"true_ri": 482267.14549989207
+}
+],
+[
+"hold_three_species",
+6093,
+{
+"butyrate_total": 23144.801215643103,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 682.8016423672661,
+"inoculum_bt": 875.360393879535,
+"inoculum_ri": 709.796588326391,
+"pyruvate_reservoir": 25.660134314138084,
+"glucose_reservoir": 30.663442031482255,
+"trehalose_reservoir": 2.0205800441282893,
+"true_ri": 477146.3095219425
+}
+],
+[
+"hold_no_trehalose",
+6006,
+{
+"butyrate_total": 141.10303951628723,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 255,
+"inoculum_bh": 627.0211132457277,
+"inoculum_bt": 168.971979954147,
+"inoculum_ri": 259.83601054419194,
+"pyruvate_reservoir": 28.83672739632584,
+"glucose_reservoir": 23.327261461378246,
+"trehalose_reservoir": 1.6566329568009153,
+"true_ri": 0.0
+}
+],
+[
+"hold_no_trehalose",
+6019,
+{
+"butyrate_total": 124.24430510592936,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 252,
+"inoculum_bh": 624.0640076485803,
+"inoculum_bt": 165.92979385090587,
+"inoculum_ri": 226.15676645535947,
+"pyruvate_reservoir": 27.95809985020975,
+"glucose_reservoir": 22.88324939442685,
+"trehalose_reservoir": 1.7827224831745556,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6008,
+{
+"butyrate_total": 31722.131729211113,
+"failed": false,
+"bh_gone_hour": 363,
+"ri_gone_hour": null,
+"inoculum_bh": 158.33059033436234,
+"inoculum_bt": 152.5079027292377,
+"inoculum_ri": 152.52327332565383,
+"pyruvate_reservoir": 29.245686467502637,
+"glucose_reservoir": 27.77084706493705,
+"trehalose_reservoir": 1.7743264138411285,
+"true_ri": 496944.26426278887
+}
+],
+[
+"hold_reference",
+6021,
+{
+"butyrate_total": 29605.513806576146,
+"failed": false,
+"bh_gone_hour": 333,
+"ri_gone_hour": null,
+"inoculum_bh": 271.0151528810852,
+"inoculum_bt": 282.9513265039096,
+"inoculum_ri": 112.30520443971173,
+"pyruvate_reservoir": 23.195670956738205,
+"glucose_reservoir": 29.655526036592935,
+"trehalose_reservoir": 1.819049217174839,
+"true_ri": 479101.2592779653
+}
+],
+[
+"hold_reference",
+6034,
+{
+"butyrate_total": 32286.441189660945,
+"failed": false,
+"bh_gone_hour": 339,
+"ri_gone_hour": null,
+"inoculum_bh": 181.27969585675243,
+"inoculum_bt": 285.458433422953,
+"inoculum_ri": 292.3152392330673,
+"pyruvate_reservoir": 25.930336834870065,
+"glucose_reservoir": 32.00357474362333,
+"trehalose_reservoir": 2.1282607655998853,
+"true_ri": 513838.4811831501
+}
+],
+[
+"hold_reference",
+6047,
+{
+"butyrate_total": 33453.01697353124,
+"failed": false,
+"bh_gone_hour": 358,
+"ri_gone_hour": null,
+"inoculum_bh": 357.49270149187,
+"inoculum_bt": 184.62550577445063,
+"inoculum_ri": 377.9701636369639,
+"pyruvate_reservoir": 28.84082529789731,
+"glucose_reservoir": 30.910368070287234,
+"trehalose_reservoir": 1.954937941322195,
+"true_ri": 520378.2128003468
+}
+],
+[
+"hold_reference",
+6060,
+{
+"butyrate_total": 32745.110877063475,
+"failed": false,
+"bh_gone_hour": 343,
+"ri_gone_hour": null,
+"inoculum_bh": 140.98051705686098,
+"inoculum_bt": 127.61569011048057,
+"inoculum_ri": 135.08416625494883,
+"pyruvate_reservoir": 28.56391642193538,
+"glucose_reservoir": 30.731105172355853,
+"trehalose_reservoir": 1.8019639702350867,
+"true_ri": 517838.7210730398
+}
+],
+[
+"hold_reference",
+6073,
+{
+"butyrate_total": 33614.879271365935,
+"failed": false,
+"bh_gone_hour": 384,
+"ri_gone_hour": null,
+"inoculum_bh": 841.6005487141406,
+"inoculum_bt": 113.41535748650067,
+"inoculum_ri": 429.2503450705643,
+"pyruvate_reservoir": 27.890569197389794,
+"glucose_reservoir": 31.525597348480886,
+"trehalose_reservoir": 2.330606260849489,
+"true_ri": 520757.2463930684
+}
+],
+[
+"hold_reference",
+6086,
+{
+"butyrate_total": 28273.249579400053,
+"failed": false,
+"bh_gone_hour": 328,
+"ri_gone_hour": null,
+"inoculum_bh": 145.02319339663856,
+"inoculum_bt": 689.6962912867679,
+"inoculum_ri": 156.1507126218001,
+"pyruvate_reservoir": 22.261398583866864,
+"glucose_reservoir": 27.791350929768186,
+"trehalose_reservoir": 1.8023392001638578,
+"true_ri": 458519.5655042514
+}
+],
+[
+"hold_reference",
+6099,
+{
+"butyrate_total": 692.5159649337144,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 299,
+"inoculum_bh": 715.5394029637426,
+"inoculum_bt": 125.51844090813604,
+"inoculum_ri": 585.2919102407773,
+"pyruvate_reservoir": 21.43911358516287,
+"glucose_reservoir": 32.01768974134866,
+"trehalose_reservoir": 1.6480644756025737,
+"true_ri": 0.0
+}
+],
+[
+"hold_complete_wc",
+6012,
+{
+"butyrate_total": 21847.17522201649,
+"failed": false,
+"bh_gone_hour": 470,
+"ri_gone_hour": null,
+"inoculum_bh": 705.7466756140717,
+"inoculum_bt": 498.6016712926232,
+"inoculum_ri": 565.0815622394177,
+"pyruvate_reservoir": 21.858551081334404,
+"glucose_reservoir": 26.74836650200205,
+"trehalose_reservoir": 2.442991929196533,
+"true_ri": 323574.69096829713
+}
+],
+[
+"hold_complete_wc",
+6025,
+{
+"butyrate_total": 22491.71986816863,
+"failed": false,
+"bh_gone_hour": 560,
+"ri_gone_hour": null,
+"inoculum_bh": 259.77153634896166,
+"inoculum_bt": 577.655655343778,
+"inoculum_ri": 195.37696619541882,
+"pyruvate_reservoir": 25.049373824909978,
+"glucose_reservoir": 24.91971400156492,
+"trehalose_reservoir": 2.3835215440312534,
+"true_ri": 336537.92747452884
+}
+],
+[
+"hold_complete_wc",
+6038,
+{
+"butyrate_total": 23890.175077115353,
+"failed": false,
+"bh_gone_hour": 403,
+"ri_gone_hour": null,
+"inoculum_bh": 109.1080264360691,
+"inoculum_bt": 268.8095478328607,
+"inoculum_ri": 643.4406918946025,
+"pyruvate_reservoir": 23.555419490701603,
+"glucose_reservoir": 29.236451072365934,
+"trehalose_reservoir": 2.3946142458316326,
+"true_ri": 352660.95293678174
+}
+],
+[
+"hold_complete_wc",
+6051,
+{
+"butyrate_total": 20601.61697224209,
+"failed": false,
+"bh_gone_hour": 399,
+"ri_gone_hour": null,
+"inoculum_bh": 127.91579782818299,
+"inoculum_bt": 337.1621773095849,
+"inoculum_ri": 224.6942250898066,
+"pyruvate_reservoir": 20.188728877327854,
+"glucose_reservoir": 28.000048775432298,
+"trehalose_reservoir": 2.1988012605554617,
+"true_ri": 315676.35818652133
+}
+],
+[
+"hold_complete_wc",
+6064,
+{
+"butyrate_total": 21672.16249777286,
+"failed": false,
+"bh_gone_hour": 402,
+"ri_gone_hour": null,
+"inoculum_bh": 513.4229094551597,
+"inoculum_bt": 318.0088004960544,
+"inoculum_ri": 253.85790484026123,
+"pyruvate_reservoir": 21.347067453906476,
+"glucose_reservoir": 28.440878375821796,
+"trehalose_reservoir": 1.851609869772862,
+"true_ri": 329144.27782157937
+}
+],
+[
+"hold_complete_wc",
+6077,
+{
+"butyrate_total": 21835.70457069637,
+"failed": false,
+"bh_gone_hour": 538,
+"ri_gone_hour": null,
+"inoculum_bh": 238.75715778320577,
+"inoculum_bt": 415.62203923046735,
+"inoculum_ri": 531.4211847346862,
+"pyruvate_reservoir": 25.1666382947299,
+"glucose_reservoir": 21.797501613583353,
+"trehalose_reservoir": 2.0175450414144733,
+"true_ri": 310127.65711390343
+}
+],
+[
+"hold_complete_wc",
+6090,
+{
+"butyrate_total": 18057.331749400582,
+"failed": false,
+"bh_gone_hour": 614,
+"ri_gone_hour": null,
+"inoculum_bh": 428.6074562120071,
+"inoculum_bt": 606.0220852976976,
+"inoculum_ri": 230.30534330913412,
+"pyruvate_reservoir": 21.14613144748792,
+"glucose_reservoir": 21.597743351489758,
+"trehalose_reservoir": 2.422509637844613,
+"true_ri": 269715.22672258696
+}
+],
+[
+"hold_three_species",
+6003,
+{
+"butyrate_total": 22673.677715812853,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 179.58338123387014,
+"inoculum_bt": 324.2026005064689,
+"inoculum_ri": 148.7240916988914,
+"pyruvate_reservoir": 22.818583556746958,
+"glucose_reservoir": 22.820211254216787,
+"trehalose_reservoir": 2.123214753493977,
+"true_ri": 468725.0887380376
+}
+],
+[
+"hold_three_species",
+6016,
+{
+"butyrate_total": 23087.356648117042,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 415.38167826041655,
+"inoculum_bt": 583.3793418991655,
+"inoculum_ri": 567.8497413786124,
+"pyruvate_reservoir": 25.034600756518174,
+"glucose_reservoir": 26.91301435571655,
+"trehalose_reservoir": 2.110168447100717,
+"true_ri": 475206.2908963124
+}
+],
+[
+"hold_three_species",
+6029,
+{
+"butyrate_total": 3286.759896015757,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2258,
+"inoculum_bh": 325.56070605675745,
+"inoculum_bt": 431.691067962543,
+"inoculum_ri": 827.5323535902227,
+"pyruvate_reservoir": 20.075439459550385,
+"glucose_reservoir": 29.51785343934774,
+"trehalose_reservoir": 1.654843388093098,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6042,
+{
+"butyrate_total": 2230.7887705116655,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2148,
+"inoculum_bh": 853.3152674401919,
+"inoculum_bt": 280.7742792773424,
+"inoculum_ri": 235.44948838559327,
+"pyruvate_reservoir": 20.148232580976657,
+"glucose_reservoir": 27.018530877711218,
+"trehalose_reservoir": 1.9704397576762755,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6055,
+{
+"butyrate_total": 2525.0815165624476,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2194,
+"inoculum_bh": 206.0776419318054,
+"inoculum_bt": 688.3719648642048,
+"inoculum_ri": 132.87132581767955,
+"pyruvate_reservoir": 20.40287658650234,
+"glucose_reservoir": 22.311474284018193,
+"trehalose_reservoir": 2.244167728476943,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6068,
+{
+"butyrate_total": 22991.778315586165,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 589.8895593871802,
+"inoculum_bt": 432.10992744747267,
+"inoculum_ri": 750.4089059636848,
+"pyruvate_reservoir": 26.989163457793964,
+"glucose_reservoir": 24.979987986319404,
+"trehalose_reservoir": 2.3313387380673154,
+"true_ri": 471912.3869261676
+}
+],
+[
+"hold_three_species",
+6081,
+{
+"butyrate_total": 23089.265711365264,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 105.43741888461253,
+"inoculum_bt": 689.6530897227383,
+"inoculum_ri": 103.76415155189561,
+"pyruvate_reservoir": 28.235469051568767,
+"glucose_reservoir": 30.5043047635187,
+"trehalose_reservoir": 1.9239280562154377,
+"true_ri": 479747.12758974906
+}
+],
+[
+"hold_three_species",
+6094,
+{
+"butyrate_total": 23115.410054489625,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 591.6852523113902,
+"inoculum_bt": 844.0887816445457,
+"inoculum_ri": 268.90827128131707,
+"pyruvate_reservoir": 27.707948636576646,
+"glucose_reservoir": 29.92056152084773,
+"trehalose_reservoir": 1.892679127206109,
+"true_ri": 480285.70594642987
+}
+],
+[
+"hold_no_trehalose",
+6007,
+{
+"butyrate_total": 343.3263752973697,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 276,
+"inoculum_bh": 854.7462632081151,
+"inoculum_bt": 119.21675256935697,
+"inoculum_ri": 531.9466035715271,
+"pyruvate_reservoir": 26.03598504850299,
+"glucose_reservoir": 26.463172925076048,
+"trehalose_reservoir": 2.448585725780837,
+"true_ri": 0.0
+}
+],
+[
+"hold_no_trehalose",
+6020,
+{
+"butyrate_total": 255.97397092949933,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 274,
+"inoculum_bh": 792.4300397985352,
+"inoculum_bt": 148.3340036011391,
+"inoculum_ri": 403.13112220116625,
+"pyruvate_reservoir": 27.00746393719809,
+"glucose_reservoir": 26.794336336891494,
+"trehalose_reservoir": 1.8216831520974712,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6009,
+{
+"butyrate_total": 26887.24707916616,
+"failed": false,
+"bh_gone_hour": 439,
+"ri_gone_hour": null,
+"inoculum_bh": 273.59919891773467,
+"inoculum_bt": 863.4848853029047,
+"inoculum_ri": 173.54245319495743,
+"pyruvate_reservoir": 25.32345152816093,
+"glucose_reservoir": 22.854631145421184,
+"trehalose_reservoir": 2.1568926018644694,
+"true_ri": 437246.40401703294
+}
+],
+[
+"hold_reference",
+6022,
+{
+"butyrate_total": 29568.524063100795,
+"failed": false,
+"bh_gone_hour": 299,
+"ri_gone_hour": null,
+"inoculum_bh": 122.18615243010979,
+"inoculum_bt": 131.5656165112701,
+"inoculum_ri": 148.74206328397477,
+"pyruvate_reservoir": 21.777333411410524,
+"glucose_reservoir": 31.216529415738698,
+"trehalose_reservoir": 1.9467209079917724,
+"true_ri": 478080.1719134296
+}
+],
+[
+"hold_reference",
+6035,
+{
+"butyrate_total": 30152.458600948372,
+"failed": false,
+"bh_gone_hour": 373,
+"ri_gone_hour": null,
+"inoculum_bh": 170.40458568979477,
+"inoculum_bt": 129.25990435882127,
+"inoculum_ri": 365.79044027659427,
+"pyruvate_reservoir": 25.072613302172307,
+"glucose_reservoir": 25.10602316226232,
+"trehalose_reservoir": 2.3301833811183994,
+"true_ri": 455810.6098503075
+}
+],
+[
+"hold_reference",
+6048,
+{
+"butyrate_total": 28564.374036576257,
+"failed": false,
+"bh_gone_hour": 272,
+"ri_gone_hour": null,
+"inoculum_bh": 164.060902019196,
+"inoculum_bt": 108.99678412638963,
+"inoculum_ri": 865.9950379692209,
+"pyruvate_reservoir": 20.384747908364133,
+"glucose_reservoir": 28.160258645010288,
+"trehalose_reservoir": 1.8540123339631056,
+"true_ri": 444749.0562054358
+}
+],
+[
+"hold_reference",
+6061,
+{
+"butyrate_total": 428.0783614121259,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 322,
+"inoculum_bh": 371.9912416716888,
+"inoculum_bt": 198.1439782397333,
+"inoculum_ri": 154.18832644364574,
+"pyruvate_reservoir": 23.544388507281685,
+"glucose_reservoir": 31.77753750766193,
+"trehalose_reservoir": 1.6801945463351509,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6074,
+{
+"butyrate_total": 29190.525482950197,
+"failed": false,
+"bh_gone_hour": 343,
+"ri_gone_hour": null,
+"inoculum_bh": 232.42445847566313,
+"inoculum_bt": 178.62915548655263,
+"inoculum_ri": 403.40024817953145,
+"pyruvate_reservoir": 24.283277973885262,
+"glucose_reservoir": 23.797830682622802,
+"trehalose_reservoir": 1.7824925878672437,
+"true_ri": 440197.86286086723
+}
+],
+[
+"hold_reference",
+6087,
+{
+"butyrate_total": 30965.685909654367,
+"failed": false,
+"bh_gone_hour": 327,
+"ri_gone_hour": null,
+"inoculum_bh": 176.94237854752018,
+"inoculum_bt": 811.7797769533166,
+"inoculum_ri": 616.144433720026,
+"pyruvate_reservoir": 24.607603276325943,
+"glucose_reservoir": 29.708443375345688,
+"trehalose_reservoir": 1.9827096839052354,
+"true_ri": 489277.5593431284
+}
+],
+[
+"hold_reference",
+6100,
+{
+"butyrate_total": 28273.762061461894,
+"failed": false,
+"bh_gone_hour": 422,
+"ri_gone_hour": null,
+"inoculum_bh": 352.04897839357443,
+"inoculum_bt": 162.74131069647248,
+"inoculum_ri": 199.72584137344663,
+"pyruvate_reservoir": 25.241505879355255,
+"glucose_reservoir": 22.53168507313077,
+"trehalose_reservoir": 2.1930501172081422,
+"true_ri": 433871.7690848621
+}
+],
+[
+"hold_complete_wc",
+6013,
+{
+"butyrate_total": 21973.407917539884,
+"failed": false,
+"bh_gone_hour": 381,
+"ri_gone_hour": null,
+"inoculum_bh": 724.1481637484743,
+"inoculum_bt": 570.1056199929693,
+"inoculum_ri": 678.6870775803388,
+"pyruvate_reservoir": 21.11909763095736,
+"glucose_reservoir": 29.85224396502556,
+"trehalose_reservoir": 1.8615222574472763,
+"true_ri": 334688.039884306
+}
+],
+[
+"hold_complete_wc",
+6026,
+{
+"butyrate_total": 23899.016877935588,
+"failed": false,
+"bh_gone_hour": 477,
+"ri_gone_hour": null,
+"inoculum_bh": 215.2678831392176,
+"inoculum_bt": 391.1562324349399,
+"inoculum_ri": 321.00414510566156,
+"pyruvate_reservoir": 27.19121762951262,
+"glucose_reservoir": 24.433284692328524,
+"trehalose_reservoir": 1.6798293774235773,
+"true_ri": 346732.3299138633
+}
+],
+[
+"hold_complete_wc",
+6039,
+{
+"butyrate_total": 19188.908068142,
+"failed": false,
+"bh_gone_hour": 437,
+"ri_gone_hour": null,
+"inoculum_bh": 192.90172353703568,
+"inoculum_bt": 397.5780013368787,
+"inoculum_ri": 364.10627077262757,
+"pyruvate_reservoir": 20.75744443051698,
+"glucose_reservoir": 22.95700066078948,
+"trehalose_reservoir": 1.7802327256572412,
+"true_ri": 279430.3871503057
+}
+],
+[
+"hold_complete_wc",
+6052,
+{
+"butyrate_total": 21528.71864158102,
+"failed": false,
+"bh_gone_hour": 458,
+"ri_gone_hour": null,
+"inoculum_bh": 179.4537914263094,
+"inoculum_bt": 429.0695006743991,
+"inoculum_ri": 614.0540478635462,
+"pyruvate_reservoir": 21.97716162773645,
+"glucose_reservoir": 25.221673936511806,
+"trehalose_reservoir": 2.4443742869198455,
+"true_ri": 313406.735828654
+}
+],
+[
+"hold_complete_wc",
+6065,
+{
+"butyrate_total": 22709.36592783976,
+"failed": false,
+"bh_gone_hour": 535,
+"ri_gone_hour": null,
+"inoculum_bh": 317.8861396934457,
+"inoculum_bt": 259.10486711290326,
+"inoculum_ri": 509.54755094243876,
+"pyruvate_reservoir": 24.99301734664774,
+"glucose_reservoir": 22.966530405773064,
+"trehalose_reservoir": 2.256763095927022,
+"true_ri": 320140.41343355767
+}
+],
+[
+"hold_complete_wc",
+6078,
+{
+"butyrate_total": 25197.9342299225,
+"failed": false,
+"bh_gone_hour": 515,
+"ri_gone_hour": null,
+"inoculum_bh": 333.1303695140582,
+"inoculum_bt": 107.30290548829268,
+"inoculum_ri": 311.7160881316344,
+"pyruvate_reservoir": 28.264091133724335,
+"glucose_reservoir": 24.629174965615476,
+"trehalose_reservoir": 1.9836398232845842,
+"true_ri": 354060.75227727427
+}
+],
+[
+"hold_complete_wc",
+6091,
+{
+"butyrate_total": 20682.9853763566,
+"failed": false,
+"bh_gone_hour": 627,
+"ri_gone_hour": null,
+"inoculum_bh": 357.20165784001466,
+"inoculum_bt": 754.0041878363598,
+"inoculum_ri": 239.9758260693221,
+"pyruvate_reservoir": 28.27204405798063,
+"glucose_reservoir": 21.4041856230755,
+"trehalose_reservoir": 1.6625614535095647,
+"true_ri": 328658.64866470004
+}
+],
+[
+"hold_three_species",
+6004,
+{
+"butyrate_total": 4822.091122760989,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 874.1964307132399,
+"inoculum_bt": 476.607113134239,
+"inoculum_ri": 218.36797097468227,
+"pyruvate_reservoir": 21.717678863333727,
+"glucose_reservoir": 22.768131160043506,
+"trehalose_reservoir": 2.286467286411984,
+"true_ri": 0.00011774867693136487
+}
+],
+[
+"hold_three_species",
+6017,
+{
+"butyrate_total": 6435.202646917749,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 142.95553269200332,
+"inoculum_bt": 116.8028643726197,
+"inoculum_ri": 370.53676861292587,
+"pyruvate_reservoir": 21.398873012457823,
+"glucose_reservoir": 25.96497857322706,
+"trehalose_reservoir": 1.6663643685322644,
+"true_ri": 0.0006915533156996195
+}
+],
+[
+"hold_three_species",
+6030,
+{
+"butyrate_total": 4542.349766693383,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2392,
+"inoculum_bh": 125.28651262918002,
+"inoculum_bt": 108.97519425632255,
+"inoculum_ri": 559.3334688194145,
+"pyruvate_reservoir": 20.692295133085565,
+"glucose_reservoir": 31.732883092481906,
+"trehalose_reservoir": 1.7448734369300574,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6043,
+{
+"butyrate_total": 23197.399511214193,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 259.61031683992,
+"inoculum_bt": 151.93966826164976,
+"inoculum_ri": 126.77311109694809,
+"pyruvate_reservoir": 26.338802775786622,
+"glucose_reservoir": 23.275501022681606,
+"trehalose_reservoir": 1.8733089671622052,
+"true_ri": 480121.93140090513
+}
+],
+[
+"hold_three_species",
+6056,
+{
+"butyrate_total": 23067.157272730197,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 166.89589722298908,
+"inoculum_bt": 772.1388997451631,
+"inoculum_ri": 459.9142942979464,
+"pyruvate_reservoir": 29.065501439592847,
+"glucose_reservoir": 21.53802146565583,
+"trehalose_reservoir": 2.168236688961189,
+"true_ri": 474681.5095596622
+}
+],
+[
+"hold_three_species",
+6069,
+{
+"butyrate_total": 23016.882101277715,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 854.3059314529531,
+"inoculum_bt": 355.35915987892236,
+"inoculum_ri": 141.7559021393036,
+"pyruvate_reservoir": 27.925803868119583,
+"glucose_reservoir": 26.955474906254533,
+"trehalose_reservoir": 1.8572210432629914,
+"true_ri": 481013.98555192666
+}
+],
+[
+"hold_three_species",
+6082,
+{
+"butyrate_total": 22824.664064418204,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 698.9212093966519,
+"inoculum_bt": 260.8906222788018,
+"inoculum_ri": 122.69426415186723,
+"pyruvate_reservoir": 22.98248043824198,
+"glucose_reservoir": 28.210406711285472,
+"trehalose_reservoir": 1.6457094919620516,
+"true_ri": 476110.12645052426
+}
+],
+[
+"hold_three_species",
+6095,
+{
+"butyrate_total": 23374.874458452457,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 148.7667070096178,
+"inoculum_bt": 501.33442678824866,
+"inoculum_ri": 641.4565094628848,
+"pyruvate_reservoir": 23.81724765027094,
+"glucose_reservoir": 30.97236671924022,
+"trehalose_reservoir": 1.685099026230442,
+"true_ri": 480156.83474351134
+}
+],
+[
+"hold_no_trehalose",
+6008,
+{
+"butyrate_total": 122.44679396988039,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 272,
+"inoculum_bh": 158.33059033436234,
+"inoculum_bt": 152.5079027292377,
+"inoculum_ri": 152.52327332565383,
+"pyruvate_reservoir": 29.245686467502637,
+"glucose_reservoir": 27.77084706493705,
+"trehalose_reservoir": 1.7743264138411285,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6010,
+{
+"butyrate_total": 30743.133694629407,
+"failed": false,
+"bh_gone_hour": 314,
+"ri_gone_hour": null,
+"inoculum_bh": 142.10318329342945,
+"inoculum_bt": 236.94800713770204,
+"inoculum_ri": 297.46322324520725,
+"pyruvate_reservoir": 23.107440925214707,
+"glucose_reservoir": 31.740481862722095,
+"trehalose_reservoir": 2.139170639803881,
+"true_ri": 492695.65951491205
+}
+],
+[
+"hold_reference",
+6023,
+{
+"butyrate_total": 31187.88773792707,
+"failed": false,
+"bh_gone_hour": 342,
+"ri_gone_hour": null,
+"inoculum_bh": 104.79078683686778,
+"inoculum_bt": 136.0780156735527,
+"inoculum_ri": 264.0312073805916,
+"pyruvate_reservoir": 25.030303750786377,
+"glucose_reservoir": 28.834730854995495,
+"trehalose_reservoir": 2.26236511667358,
+"true_ri": 485418.91345346306
+}
+],
+[
+"hold_reference",
+6036,
+{
+"butyrate_total": 25785.732075871296,
+"failed": false,
+"bh_gone_hour": 415,
+"ri_gone_hour": null,
+"inoculum_bh": 371.97602179948046,
+"inoculum_bt": 263.96363589609786,
+"inoculum_ri": 179.31989083227018,
+"pyruvate_reservoir": 21.39338770536418,
+"glucose_reservoir": 21.42883743065656,
+"trehalose_reservoir": 2.341185926107169,
+"true_ri": 400691.08835474384
+}
+],
+[
+"hold_reference",
+6049,
+{
+"butyrate_total": 29177.922718529248,
+"failed": false,
+"bh_gone_hour": 332,
+"ri_gone_hour": null,
+"inoculum_bh": 102.41345530402747,
+"inoculum_bt": 551.7513466204628,
+"inoculum_ri": 380.2705235305815,
+"pyruvate_reservoir": 24.08453069129976,
+"glucose_reservoir": 25.67540689870142,
+"trehalose_reservoir": 1.8337309211395985,
+"true_ri": 454868.40827255417
+}
+],
+[
+"hold_reference",
+6062,
+{
+"butyrate_total": 157.74448434706042,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 285,
+"inoculum_bh": 895.303728712565,
+"inoculum_bt": 289.7130425023931,
+"inoculum_ri": 119.822088405133,
+"pyruvate_reservoir": 22.349532446149272,
+"glucose_reservoir": 25.958967680730833,
+"trehalose_reservoir": 1.6928169000351154,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6075,
+{
+"butyrate_total": 29788.891270272794,
+"failed": false,
+"bh_gone_hour": 387,
+"ri_gone_hour": null,
+"inoculum_bh": 203.87722154594388,
+"inoculum_bt": 148.7376478507069,
+"inoculum_ri": 155.98761832691616,
+"pyruvate_reservoir": 25.606887490142764,
+"glucose_reservoir": 25.611895311678317,
+"trehalose_reservoir": 2.1803732305722052,
+"true_ri": 462905.794945031
+}
+],
+[
+"hold_reference",
+6088,
+{
+"butyrate_total": 28712.151837454257,
+"failed": false,
+"bh_gone_hour": 387,
+"ri_gone_hour": null,
+"inoculum_bh": 416.3198960853732,
+"inoculum_bt": 802.7494693059091,
+"inoculum_ri": 100.70528563052709,
+"pyruvate_reservoir": 25.85085821993603,
+"glucose_reservoir": 26.32275100460562,
+"trehalose_reservoir": 1.7294883567934634,
+"true_ri": 470099.4768480922
+}
+],
+[
+"hold_complete_wc",
+6001,
+{
+"butyrate_total": 23098.769305825175,
+"failed": false,
+"bh_gone_hour": 552,
+"ri_gone_hour": null,
+"inoculum_bh": 232.6697731089687,
+"inoculum_bt": 128.73347937925124,
+"inoculum_ri": 163.15517328551311,
+"pyruvate_reservoir": 26.066245454210883,
+"glucose_reservoir": 23.521599842020805,
+"trehalose_reservoir": 2.194950146996823,
+"true_ri": 332906.4854026325
+}
+],
+[
+"hold_complete_wc",
+6014,
+{
+"butyrate_total": 22938.76476515577,
+"failed": false,
+"bh_gone_hour": 580,
+"ri_gone_hour": null,
+"inoculum_bh": 413.60312009825986,
+"inoculum_bt": 434.9978476868745,
+"inoculum_ri": 122.50213271082033,
+"pyruvate_reservoir": 27.684046195010033,
+"glucose_reservoir": 24.257251822710067,
+"trehalose_reservoir": 1.9003869411449346,
+"true_ri": 348214.0703403616
+}
+],
+[
+"hold_complete_wc",
+6027,
+{
+"butyrate_total": 18722.34662951729,
+"failed": false,
+"bh_gone_hour": 442,
+"ri_gone_hour": null,
+"inoculum_bh": 146.1767651861599,
+"inoculum_bt": 252.6909733221431,
+"inoculum_ri": 194.95406187328808,
+"pyruvate_reservoir": 20.097397056745198,
+"glucose_reservoir": 23.320471622173912,
+"trehalose_reservoir": 1.8972540631088646,
+"true_ri": 276207.6599286162
+}
+],
+[
+"hold_complete_wc",
+6040,
+{
+"butyrate_total": 23421.30738191507,
+"failed": false,
+"bh_gone_hour": 465,
+"ri_gone_hour": null,
+"inoculum_bh": 538.686403511253,
+"inoculum_bt": 102.46936067554802,
+"inoculum_ri": 433.30555518787094,
+"pyruvate_reservoir": 25.111220308590347,
+"glucose_reservoir": 23.608903409940588,
+"trehalose_reservoir": 1.8140631318197327,
+"true_ri": 326767.0976005641
+}
+],
+[
+"hold_complete_wc",
+6053,
+{
+"butyrate_total": 22265.831462970713,
+"failed": false,
+"bh_gone_hour": 393,
+"ri_gone_hour": null,
+"inoculum_bh": 129.57252595384512,
+"inoculum_bt": 200.79472585749616,
+"inoculum_ri": 142.1234322734754,
+"pyruvate_reservoir": 21.773439466935265,
+"glucose_reservoir": 30.267929147522185,
+"trehalose_reservoir": 2.111721262885741,
+"true_ri": 342956.43850602506
+}
+],
+[
+"hold_complete_wc",
+6066,
+{
+"butyrate_total": 25971.8740240089,
+"failed": false,
+"bh_gone_hour": 479,
+"ri_gone_hour": null,
+"inoculum_bh": 215.05424614164014,
+"inoculum_bt": 296.2806127552302,
+"inoculum_ri": 143.74220502260633,
+"pyruvate_reservoir": 28.681144410668406,
+"glucose_reservoir": 29.278166856607818,
+"trehalose_reservoir": 1.9312988456958116,
+"true_ri": 388026.3586369155
+}
+],
+[
+"hold_complete_wc",
+6079,
+{
+"butyrate_total": 20266.23604670091,
+"failed": false,
+"bh_gone_hour": 554,
+"ri_gone_hour": null,
+"inoculum_bh": 495.08986498642116,
+"inoculum_bt": 493.6010055568999,
+"inoculum_ri": 164.11321636097838,
+"pyruvate_reservoir": 22.556084800497015,
+"glucose_reservoir": 23.601503407501607,
+"trehalose_reservoir": 2.2337598029893924,
+"true_ri": 304137.91839642933
+}
+],
+[
+"hold_complete_wc",
+6092,
+{
+"butyrate_total": 19545.451082117997,
+"failed": false,
+"bh_gone_hour": 463,
+"ri_gone_hour": null,
+"inoculum_bh": 654.7764038870723,
+"inoculum_bt": 223.91273694619085,
+"inoculum_ri": 425.34999955134606,
+"pyruvate_reservoir": 21.460417243125974,
+"glucose_reservoir": 22.053165455242684,
+"trehalose_reservoir": 1.6864335318269008,
+"true_ri": 277350.3124337707
+}
+],
+[
+"hold_three_species",
+6005,
+{
+"butyrate_total": 23268.72551293151,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 394.41839099092795,
+"inoculum_bt": 797.5851428217695,
+"inoculum_ri": 164.5780852739293,
+"pyruvate_reservoir": 28.021949098743967,
+"glucose_reservoir": 25.084501440860638,
+"trehalose_reservoir": 1.6475851989118542,
+"true_ri": 485108.9659579229
+}
+],
+[
+"hold_three_species",
+6018,
+{
+"butyrate_total": 22735.63124536399,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 172.39088594437976,
+"inoculum_bt": 310.9126974281122,
+"inoculum_ri": 140.7062341142714,
+"pyruvate_reservoir": 25.63047430330068,
+"glucose_reservoir": 28.01816691423024,
+"trehalose_reservoir": 2.428522006433633,
+"true_ri": 470115.1551803932
+}
+],
+[
+"hold_three_species",
+6031,
+{
+"butyrate_total": 23144.191686797792,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 398.3439564675528,
+"inoculum_bt": 114.69274129074472,
+"inoculum_ri": 739.4016615727355,
+"pyruvate_reservoir": 23.874960752888953,
+"glucose_reservoir": 22.22457442221354,
+"trehalose_reservoir": 2.2206761009772595,
+"true_ri": 472310.41943541274
+}
+],
+[
+"hold_three_species",
+6044,
+{
+"butyrate_total": 7607.437714525094,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 218.8074421498004,
+"inoculum_bt": 170.5892497076613,
+"inoculum_ri": 547.4407041577613,
+"pyruvate_reservoir": 21.572052236321447,
+"glucose_reservoir": 26.56754746461658,
+"trehalose_reservoir": 1.7165241392671742,
+"true_ri": 0.0030145947764625663
+}
+],
+[
+"hold_three_species",
+6057,
+{
+"butyrate_total": 22921.80467183345,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 747.5311271291112,
+"inoculum_bt": 867.2691395088345,
+"inoculum_ri": 142.57259036367935,
+"pyruvate_reservoir": 26.53878859731703,
+"glucose_reservoir": 23.325018670678528,
+"trehalose_reservoir": 1.7558123300379835,
+"true_ri": 482333.9254212725
+}
+],
+[
+"hold_three_species",
+6070,
+{
+"butyrate_total": 4046.130054754268,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2362,
+"inoculum_bh": 865.9283129476387,
+"inoculum_bt": 128.17033544259579,
+"inoculum_ri": 111.5187014028885,
+"pyruvate_reservoir": 21.837393816021837,
+"glucose_reservoir": 22.959764689754202,
+"trehalose_reservoir": 2.0643726545960295,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6083,
+{
+"butyrate_total": 23191.0991825017,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 143.16884600948964,
+"inoculum_bt": 157.8091494865647,
+"inoculum_ri": 395.61370961199344,
+"pyruvate_reservoir": 24.62939465779115,
+"glucose_reservoir": 28.20022227515159,
+"trehalose_reservoir": 2.090667763549463,
+"true_ri": 475168.94784715696
+}
+],
+[
+"hold_three_species",
+6096,
+{
+"butyrate_total": 23251.112487405702,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 419.3533248164064,
+"inoculum_bt": 218.6961702578887,
+"inoculum_ri": 249.25771738650485,
+"pyruvate_reservoir": 29.281637339640792,
+"glucose_reservoir": 28.03414731373221,
+"trehalose_reservoir": 1.8975655260703845,
+"true_ri": 480270.55535603245
+}
+],
+[
+"hold_no_trehalose",
+6009,
+{
+"butyrate_total": 39.269539353879814,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 246,
+"inoculum_bh": 273.59919891773467,
+"inoculum_bt": 863.4848853029047,
+"inoculum_ri": 173.54245319495743,
+"pyruvate_reservoir": 25.32345152816093,
+"glucose_reservoir": 22.854631145421184,
+"trehalose_reservoir": 2.1568926018644694,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6011,
+{
+"butyrate_total": 30438.914435720202,
+"failed": false,
+"bh_gone_hour": 292,
+"ri_gone_hour": null,
+"inoculum_bh": 121.33915591303419,
+"inoculum_bt": 127.2344367196578,
+"inoculum_ri": 454.0263064987597,
+"pyruvate_reservoir": 22.097747670757457,
+"glucose_reservoir": 31.70343863296674,
+"trehalose_reservoir": 2.1628775768405375,
+"true_ri": 484064.27911447413
+}
+],
+[
+"hold_reference",
+6024,
+{
+"butyrate_total": 27968.86578023723,
+"failed": false,
+"bh_gone_hour": 453,
+"ri_gone_hour": null,
+"inoculum_bh": 398.7088726817917,
+"inoculum_bt": 555.7239979531009,
+"inoculum_ri": 212.14585921819815,
+"pyruvate_reservoir": 25.278765147510555,
+"glucose_reservoir": 23.533019598004547,
+"trehalose_reservoir": 2.4581038095481427,
+"true_ri": 443172.14756218286
+}
+],
+[
+"hold_reference",
+6037,
+{
+"butyrate_total": 28929.756314826547,
+"failed": false,
+"bh_gone_hour": 357,
+"ri_gone_hour": null,
+"inoculum_bh": 776.5396921840934,
+"inoculum_bt": 156.7705355678357,
+"inoculum_ri": 350.56185247189785,
+"pyruvate_reservoir": 21.819461083420805,
+"glucose_reservoir": 27.050415044434963,
+"trehalose_reservoir": 2.3076786803217586,
+"true_ri": 449527.9306383543
+}
+],
+[
+"hold_reference",
+6050,
+{
+"butyrate_total": 28757.646126907308,
+"failed": false,
+"bh_gone_hour": 357,
+"ri_gone_hour": null,
+"inoculum_bh": 614.3600264086188,
+"inoculum_bt": 171.851199986787,
+"inoculum_ri": 526.6918627816987,
+"pyruvate_reservoir": 22.35066355353241,
+"glucose_reservoir": 24.734310563277035,
+"trehalose_reservoir": 2.1659065579784516,
+"true_ri": 435661.39701420604
+}
+],
+[
+"hold_reference",
+6063,
+{
+"butyrate_total": 29378.129322107787,
+"failed": false,
+"bh_gone_hour": 305,
+"ri_gone_hour": null,
+"inoculum_bh": 134.9839214736975,
+"inoculum_bt": 117.44192619556415,
+"inoculum_ri": 636.428111010214,
+"pyruvate_reservoir": 22.01929079777464,
+"glucose_reservoir": 26.782946073378476,
+"trehalose_reservoir": 2.1124799749552503,
+"true_ri": 449132.7582778116
+}
+],
+[
+"hold_reference",
+6076,
+{
+"butyrate_total": 30387.885762553768,
+"failed": false,
+"bh_gone_hour": 306,
+"ri_gone_hour": null,
+"inoculum_bh": 338.2756964061795,
+"inoculum_bt": 621.1528582508107,
+"inoculum_ri": 445.94371482250176,
+"pyruvate_reservoir": 22.921782863263324,
+"glucose_reservoir": 31.440348587495745,
+"trehalose_reservoir": 1.7343166619715022,
+"true_ri": 489227.75956925796
+}
+],
+[
+"hold_reference",
+6089,
+{
+"butyrate_total": 30180.15048907236,
+"failed": false,
+"bh_gone_hour": 303,
+"ri_gone_hour": null,
+"inoculum_bh": 275.02356214135773,
+"inoculum_bt": 178.61356132170488,
+"inoculum_ri": 276.2732161800038,
+"pyruvate_reservoir": 22.396190788281007,
+"glucose_reservoir": 31.09258572855436,
+"trehalose_reservoir": 1.8246699570712264,
+"true_ri": 482617.03635867167
+}
+],
+[
+"hold_complete_wc",
+6002,
+{
+"butyrate_total": 23952.920205510312,
+"failed": false,
+"bh_gone_hour": 444,
+"ri_gone_hour": null,
+"inoculum_bh": 254.19936499526193,
+"inoculum_bt": 512.5746283736491,
+"inoculum_ri": 537.4721973479915,
+"pyruvate_reservoir": 25.896094233774267,
+"glucose_reservoir": 25.42682676552463,
+"trehalose_reservoir": 1.7363213980868997,
+"true_ri": 345846.86451342975
+}
+],
+[
+"hold_complete_wc",
+6015,
+{
+"butyrate_total": 24446.166500548563,
+"failed": false,
+"bh_gone_hour": 512,
+"ri_gone_hour": null,
+"inoculum_bh": 150.5747818853169,
+"inoculum_bt": 489.5825750062681,
+"inoculum_ri": 277.01606845366194,
+"pyruvate_reservoir": 26.459553103012762,
+"glucose_reservoir": 27.23607166515639,
+"trehalose_reservoir": 2.4359084898119634,
+"true_ri": 361521.4465303441
+}
+],
+[
+"hold_complete_wc",
+6028,
+{
+"butyrate_total": 24876.85613329487,
+"failed": false,
+"bh_gone_hour": 570,
+"ri_gone_hour": null,
+"inoculum_bh": 214.4962431379278,
+"inoculum_bt": 177.34986606002448,
+"inoculum_ri": 141.03599928420425,
+"pyruvate_reservoir": 28.70907268275468,
+"glucose_reservoir": 25.747260579519285,
+"trehalose_reservoir": 2.267363156994643,
+"true_ri": 364443.69811339455
+}
+],
+[
+"hold_complete_wc",
+6041,
+{
+"butyrate_total": 25036.797888684545,
+"failed": false,
+"bh_gone_hour": 541,
+"ri_gone_hour": null,
+"inoculum_bh": 658.3110215530983,
+"inoculum_bt": 474.6492227191002,
+"inoculum_ri": 264.9551945548657,
+"pyruvate_reservoir": 29.12534469999475,
+"glucose_reservoir": 25.96616124712434,
+"trehalose_reservoir": 1.8553883858301208,
+"true_ri": 368135.8421441443
+}
+],
+[
+"hold_complete_wc",
+6054,
+{
+"butyrate_total": 21895.000697753243,
+"failed": false,
+"bh_gone_hour": 470,
+"ri_gone_hour": null,
+"inoculum_bh": 365.38996384034533,
+"inoculum_bt": 260.6175912835848,
+"inoculum_ri": 123.53266522910644,
+"pyruvate_reservoir": 22.45701863972165,
+"glucose_reservoir": 27.20101151701659,
+"trehalose_reservoir": 2.2142381617119042,
+"true_ri": 331646.3709853033
+}
+],
+[
+"hold_complete_wc",
+6067,
+{
+"butyrate_total": 21449.71982765032,
+"failed": false,
+"bh_gone_hour": 708,
+"ri_gone_hour": null,
+"inoculum_bh": 167.83633741707058,
+"inoculum_bt": 212.24630900657115,
+"inoculum_ri": 102.78659064466945,
+"pyruvate_reservoir": 27.364138805427352,
+"glucose_reservoir": 21.94048523524295,
+"trehalose_reservoir": 2.4255731363127992,
+"true_ri": 328060.45044791914
+}
+],
+[
+"hold_complete_wc",
+6080,
+{
+"butyrate_total": 25153.4191364923,
+"failed": false,
+"bh_gone_hour": 456,
+"ri_gone_hour": null,
+"inoculum_bh": 145.74773501409547,
+"inoculum_bt": 194.0037899661128,
+"inoculum_ri": 114.48677524651198,
+"pyruvate_reservoir": 27.644212650873968,
+"glucose_reservoir": 28.050804936736718,
+"trehalose_reservoir": 1.7883992948288,
+"true_ri": 374113.1186831319
+}
+],
+[
+"hold_complete_wc",
+6093,
+{
+"butyrate_total": 25249.280540670985,
+"failed": false,
+"bh_gone_hour": 436,
+"ri_gone_hour": null,
+"inoculum_bh": 682.8016423672661,
+"inoculum_bt": 875.360393879535,
+"inoculum_ri": 709.796588326391,
+"pyruvate_reservoir": 25.660134314138084,
+"glucose_reservoir": 30.663442031482255,
+"trehalose_reservoir": 2.0205800441282893,
+"true_ri": 376935.37976695393
+}
+],
+[
+"hold_three_species",
+6006,
+{
+"butyrate_total": 23466.057531279963,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 627.0211132457277,
+"inoculum_bt": 168.971979954147,
+"inoculum_ri": 259.83601054419194,
+"pyruvate_reservoir": 28.83672739632584,
+"glucose_reservoir": 23.327261461378246,
+"trehalose_reservoir": 1.6566329568009153,
+"true_ri": 485181.15749405586
+}
+],
+[
+"hold_three_species",
+6019,
+{
+"butyrate_total": 23323.78801571404,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 624.0640076485803,
+"inoculum_bt": 165.92979385090587,
+"inoculum_ri": 226.15676645535947,
+"pyruvate_reservoir": 27.95809985020975,
+"glucose_reservoir": 22.88324939442685,
+"trehalose_reservoir": 1.7827224831745556,
+"true_ri": 482468.88988406776
+}
+],
+[
+"hold_three_species",
+6032,
+{
+"butyrate_total": 3577.6728706833233,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2308,
+"inoculum_bh": 170.73433655473465,
+"inoculum_bt": 360.43882239651697,
+"inoculum_ri": 309.91372085233667,
+"pyruvate_reservoir": 20.186919173134203,
+"glucose_reservoir": 22.67381104541871,
+"trehalose_reservoir": 2.425763214677961,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6045,
+{
+"butyrate_total": 22968.861389197307,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 334.9541006324545,
+"inoculum_bt": 426.91789576433916,
+"inoculum_ri": 103.27750282634318,
+"pyruvate_reservoir": 26.916068303172125,
+"glucose_reservoir": 29.398745942492216,
+"trehalose_reservoir": 1.9715610305480924,
+"true_ri": 478598.30250897596
+}
+],
+[
+"hold_three_species",
+6058,
+{
+"butyrate_total": 3827.814576291408,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2325,
+"inoculum_bh": 277.1245531296979,
+"inoculum_bt": 191.75689683085653,
+"inoculum_ri": 317.1118269999136,
+"pyruvate_reservoir": 20.645819499162474,
+"glucose_reservoir": 21.984179964529126,
+"trehalose_reservoir": 1.9702185874089675,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6071,
+{
+"butyrate_total": 22822.811742768274,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 479.3273195030842,
+"inoculum_bt": 701.3303889040981,
+"inoculum_ri": 111.88436268407062,
+"pyruvate_reservoir": 29.19497544773154,
+"glucose_reservoir": 23.733557930541036,
+"trehalose_reservoir": 2.0080603568676194,
+"true_ri": 477981.12272579607
+}
+],
+[
+"hold_three_species",
+6084,
+{
+"butyrate_total": 23095.163081474573,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 166.333555798589,
+"inoculum_bt": 468.1520651100947,
+"inoculum_ri": 403.3776021083065,
+"pyruvate_reservoir": 25.618287897491484,
+"glucose_reservoir": 30.86641409536091,
+"trehalose_reservoir": 2.14313790306307,
+"true_ri": 475026.2306322095
+}
+],
+[
+"hold_three_species",
+6097,
+{
+"butyrate_total": 22866.933165774994,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 463.3654493907621,
+"inoculum_bt": 143.45164884771674,
+"inoculum_ri": 119.97411080151856,
+"pyruvate_reservoir": 25.070199550536955,
+"glucose_reservoir": 26.549795929658792,
+"trehalose_reservoir": 2.193340021204774,
+"true_ri": 473861.46955627913
+}
+],
+[
+"hold_no_trehalose",
+6010,
+{
+"butyrate_total": 219.80580554550048,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 336,
+"inoculum_bh": 142.10318329342945,
+"inoculum_bt": 236.94800713770204,
+"inoculum_ri": 297.46322324520725,
+"pyruvate_reservoir": 23.107440925214707,
+"glucose_reservoir": 31.740481862722095,
+"trehalose_reservoir": 2.139170639803881,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6012,
+{
+"butyrate_total": 28664.099781537323,
+"failed": false,
+"bh_gone_hour": 369,
+"ri_gone_hour": null,
+"inoculum_bh": 705.7466756140717,
+"inoculum_bt": 498.6016712926232,
+"inoculum_ri": 565.0815622394177,
+"pyruvate_reservoir": 21.858551081334404,
+"glucose_reservoir": 26.74836650200205,
+"trehalose_reservoir": 2.442991929196533,
+"true_ri": 447593.87407503964
+}
+],
+[
+"hold_reference",
+6025,
+{
+"butyrate_total": 28584.455244899014,
+"failed": false,
+"bh_gone_hour": 421,
+"ri_gone_hour": null,
+"inoculum_bh": 259.77153634896166,
+"inoculum_bt": 577.655655343778,
+"inoculum_ri": 195.37696619541882,
+"pyruvate_reservoir": 25.049373824909978,
+"glucose_reservoir": 24.91971400156492,
+"trehalose_reservoir": 2.3835215440312534,
+"true_ri": 454100.7238372876
+}
+],
+[
+"hold_reference",
+6038,
+{
+"butyrate_total": 30750.07423087113,
+"failed": false,
+"bh_gone_hour": 325,
+"ri_gone_hour": null,
+"inoculum_bh": 109.1080264360691,
+"inoculum_bt": 268.8095478328607,
+"inoculum_ri": 643.4406918946025,
+"pyruvate_reservoir": 23.555419490701603,
+"glucose_reservoir": 29.236451072365934,
+"trehalose_reservoir": 2.3946142458316326,
+"true_ri": 478729.4170789015
+}
+],
+[
+"hold_reference",
+6051,
+{
+"butyrate_total": 27451.78310030384,
+"failed": false,
+"bh_gone_hour": 317,
+"ri_gone_hour": null,
+"inoculum_bh": 127.91579782818299,
+"inoculum_bt": 337.1621773095849,
+"inoculum_ri": 224.6942250898066,
+"pyruvate_reservoir": 20.188728877327854,
+"glucose_reservoir": 28.000048775432298,
+"trehalose_reservoir": 2.1988012605554617,
+"true_ri": 441749.75467092474
+}
+],
+[
+"hold_reference",
+6064,
+{
+"butyrate_total": 28518.35376323422,
+"failed": false,
+"bh_gone_hour": 324,
+"ri_gone_hour": null,
+"inoculum_bh": 513.4229094551597,
+"inoculum_bt": 318.0088004960544,
+"inoculum_ri": 253.85790484026123,
+"pyruvate_reservoir": 21.347067453906476,
+"glucose_reservoir": 28.440878375821796,
+"trehalose_reservoir": 1.851609869772862,
+"true_ri": 455547.224798534
+}
+],
+[
+"hold_reference",
+6077,
+{
+"butyrate_total": 28174.905375755385,
+"failed": false,
+"bh_gone_hour": 394,
+"ri_gone_hour": null,
+"inoculum_bh": 238.75715778320577,
+"inoculum_bt": 415.62203923046735,
+"inoculum_ri": 531.4211847346862,
+"pyruvate_reservoir": 25.1666382947299,
+"glucose_reservoir": 21.797501613583353,
+"trehalose_reservoir": 2.0175450414144733,
+"true_ri": 426635.3864650264
+}
+],
+[
+"hold_reference",
+6090,
+{
+"butyrate_total": 25412.84848587941,
+"failed": false,
+"bh_gone_hour": 426,
+"ri_gone_hour": null,
+"inoculum_bh": 428.6074562120071,
+"inoculum_bt": 606.0220852976976,
+"inoculum_ri": 230.30534330913412,
+"pyruvate_reservoir": 21.14613144748792,
+"glucose_reservoir": 21.597743351489758,
+"trehalose_reservoir": 2.422509637844613,
+"true_ri": 400338.9589803632
+}
+],
+[
+"hold_complete_wc",
+6003,
+{
+"butyrate_total": 20099.05113742943,
+"failed": false,
+"bh_gone_hour": 533,
+"ri_gone_hour": null,
+"inoculum_bh": 179.58338123387014,
+"inoculum_bt": 324.2026005064689,
+"inoculum_ri": 148.7240916988914,
+"pyruvate_reservoir": 22.818583556746958,
+"glucose_reservoir": 22.820211254216787,
+"trehalose_reservoir": 2.123214753493977,
+"true_ri": 298804.2095919391
+}
+],
+[
+"hold_complete_wc",
+6016,
+{
+"butyrate_total": 23940.705817612787,
+"failed": false,
+"bh_gone_hour": 467,
+"ri_gone_hour": null,
+"inoculum_bh": 415.38167826041655,
+"inoculum_bt": 583.3793418991655,
+"inoculum_ri": 567.8497413786124,
+"pyruvate_reservoir": 25.034600756518174,
+"glucose_reservoir": 26.91301435571655,
+"trehalose_reservoir": 2.110168447100717,
+"true_ri": 349869.0294126771
+}
+],
+[
+"hold_complete_wc",
+6029,
+{
+"butyrate_total": 21182.76082988385,
+"failed": false,
+"bh_gone_hour": 336,
+"ri_gone_hour": null,
+"inoculum_bh": 325.56070605675745,
+"inoculum_bt": 431.691067962543,
+"inoculum_ri": 827.5323535902227,
+"pyruvate_reservoir": 20.075439459550385,
+"glucose_reservoir": 29.51785343934774,
+"trehalose_reservoir": 1.654843388093098,
+"true_ri": 322830.245169542
+}
+],
+[
+"hold_complete_wc",
+6042,
+{
+"butyrate_total": 20406.42816774414,
+"failed": false,
+"bh_gone_hour": 425,
+"ri_gone_hour": null,
+"inoculum_bh": 853.3152674401919,
+"inoculum_bt": 280.7742792773424,
+"inoculum_ri": 235.44948838559327,
+"pyruvate_reservoir": 20.148232580976657,
+"glucose_reservoir": 27.018530877711218,
+"trehalose_reservoir": 1.9704397576762755,
+"true_ri": 309221.59892429516
+}
+],
+[
+"hold_complete_wc",
+6055,
+{
+"butyrate_total": 17588.19167840154,
+"failed": false,
+"bh_gone_hour": 558,
+"ri_gone_hour": null,
+"inoculum_bh": 206.0776419318054,
+"inoculum_bt": 688.3719648642048,
+"inoculum_ri": 132.87132581767955,
+"pyruvate_reservoir": 20.40287658650234,
+"glucose_reservoir": 22.311474284018193,
+"trehalose_reservoir": 2.244167728476943,
+"true_ri": 269460.67553483706
+}
+],
+[
+"hold_complete_wc",
+6068,
+{
+"butyrate_total": 24654.13866721194,
+"failed": false,
+"bh_gone_hour": 545,
+"ri_gone_hour": null,
+"inoculum_bh": 589.8895593871802,
+"inoculum_bt": 432.10992744747267,
+"inoculum_ri": 750.4089059636848,
+"pyruvate_reservoir": 26.989163457793964,
+"glucose_reservoir": 24.979987986319404,
+"trehalose_reservoir": 2.3313387380673154,
+"true_ri": 349489.9876320995
+}
+],
+[
+"hold_complete_wc",
+6081,
+{
+"butyrate_total": 25545.7172671197,
+"failed": false,
+"bh_gone_hour": 465,
+"ri_gone_hour": null,
+"inoculum_bh": 105.43741888461253,
+"inoculum_bt": 689.6530897227383,
+"inoculum_ri": 103.76415155189561,
+"pyruvate_reservoir": 28.235469051568767,
+"glucose_reservoir": 30.5043047635187,
+"trehalose_reservoir": 1.9239280562154377,
+"true_ri": 393054.2474695288
+}
+],
+[
+"hold_complete_wc",
+6094,
+{
+"butyrate_total": 25634.101883245814,
+"failed": false,
+"bh_gone_hour": 477,
+"ri_gone_hour": null,
+"inoculum_bh": 591.6852523113902,
+"inoculum_bt": 844.0887816445457,
+"inoculum_ri": 268.90827128131707,
+"pyruvate_reservoir": 27.707948636576646,
+"glucose_reservoir": 29.92056152084773,
+"trehalose_reservoir": 1.892679127206109,
+"true_ri": 386268.47093507805
+}
+],
+[
+"hold_three_species",
+6007,
+{
+"butyrate_total": 22926.151539802046,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 854.7462632081151,
+"inoculum_bt": 119.21675256935697,
+"inoculum_ri": 531.9466035715271,
+"pyruvate_reservoir": 26.03598504850299,
+"glucose_reservoir": 26.463172925076048,
+"trehalose_reservoir": 2.448585725780837,
+"true_ri": 469804.99717310525
+}
+],
+[
+"hold_three_species",
+6020,
+{
+"butyrate_total": 23377.860720596625,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 792.4300397985352,
+"inoculum_bt": 148.3340036011391,
+"inoculum_ri": 403.13112220116625,
+"pyruvate_reservoir": 27.00746393719809,
+"glucose_reservoir": 26.794336336891494,
+"trehalose_reservoir": 1.8216831520974712,
+"true_ri": 481396.9514770901
+}
+],
+[
+"hold_three_species",
+6033,
+{
+"butyrate_total": 23506.772456887367,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 189.49146703912356,
+"inoculum_bt": 178.22936778411773,
+"inoculum_ri": 887.5854992516231,
+"pyruvate_reservoir": 24.147683192675537,
+"glucose_reservoir": 22.2441930301399,
+"trehalose_reservoir": 1.7336556499236044,
+"true_ri": 480080.3903007691
+}
+],
+[
+"hold_three_species",
+6046,
+{
+"butyrate_total": 22855.131866775824,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 399.00245012325166,
+"inoculum_bt": 273.0615057798897,
+"inoculum_ri": 115.57239018848817,
+"pyruvate_reservoir": 23.535572949382594,
+"glucose_reservoir": 26.519043497142835,
+"trehalose_reservoir": 2.023570043545457,
+"true_ri": 474606.7811733535
+}
+],
+[
+"hold_three_species",
+6059,
+{
+"butyrate_total": 23167.623511788694,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 116.7417572183502,
+"inoculum_bt": 137.29711955050564,
+"inoculum_ri": 261.1127687524568,
+"pyruvate_reservoir": 24.328329349427758,
+"glucose_reservoir": 28.993760945639778,
+"trehalose_reservoir": 2.0364162445251157,
+"true_ri": 475696.3761053611
+}
+],
+[
+"hold_three_species",
+6072,
+{
+"butyrate_total": 3554.3909764963537,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 2298,
+"inoculum_bh": 391.71688363637435,
+"inoculum_bt": 322.69949280725325,
+"inoculum_ri": 236.42544647746035,
+"pyruvate_reservoir": 20.990514631229694,
+"glucose_reservoir": 22.105493384017766,
+"trehalose_reservoir": 1.832169522629746,
+"true_ri": 0.0
+}
+],
+[
+"hold_three_species",
+6085,
+{
+"butyrate_total": 22892.608652082734,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 500.0809096611644,
+"inoculum_bt": 687.7129875963259,
+"inoculum_ri": 373.03183638667844,
+"pyruvate_reservoir": 28.61777729793659,
+"glucose_reservoir": 24.80059237698235,
+"trehalose_reservoir": 2.2449474314143285,
+"true_ri": 473244.8057878612
+}
+],
+[
+"hold_three_species",
+6098,
+{
+"butyrate_total": 5291.627227313824,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 368.3085640835686,
+"inoculum_bt": 129.37054801771782,
+"inoculum_ri": 141.64342653606013,
+"pyruvate_reservoir": 21.70807523373665,
+"glucose_reservoir": 31.849115154121602,
+"trehalose_reservoir": 1.683579104577374,
+"true_ri": 0.00018045408478393156
+}
+],
+[
+"hold_no_trehalose",
+6011,
+{
+"butyrate_total": 404.34526233957894,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 346,
+"inoculum_bh": 121.33915591303419,
+"inoculum_bt": 127.2344367196578,
+"inoculum_ri": 454.0263064987597,
+"pyruvate_reservoir": 22.097747670757457,
+"glucose_reservoir": 31.70343863296674,
+"trehalose_reservoir": 2.1628775768405375,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6013,
+{
+"butyrate_total": 28983.834307643006,
+"failed": false,
+"bh_gone_hour": 310,
+"ri_gone_hour": null,
+"inoculum_bh": 724.1481637484743,
+"inoculum_bt": 570.1056199929693,
+"inoculum_ri": 678.6870775803388,
+"pyruvate_reservoir": 21.11909763095736,
+"glucose_reservoir": 29.85224396502556,
+"trehalose_reservoir": 1.8615222574472763,
+"true_ri": 463121.7198846234
+}
+],
+[
+"hold_reference",
+6026,
+{
+"butyrate_total": 300.8020623904025,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 298,
+"inoculum_bh": 215.2678831392176,
+"inoculum_bt": 391.1562324349399,
+"inoculum_ri": 321.00414510566156,
+"pyruvate_reservoir": 27.19121762951262,
+"glucose_reservoir": 24.433284692328524,
+"trehalose_reservoir": 1.6798293774235773,
+"true_ri": 0.0
+}
+],
+[
+"hold_reference",
+6039,
+{
+"butyrate_total": 26499.315310419333,
+"failed": false,
+"bh_gone_hour": 328,
+"ri_gone_hour": null,
+"inoculum_bh": 192.90172353703568,
+"inoculum_bt": 397.5780013368787,
+"inoculum_ri": 364.10627077262757,
+"pyruvate_reservoir": 20.75744443051698,
+"glucose_reservoir": 22.95700066078948,
+"trehalose_reservoir": 1.7802327256572412,
+"true_ri": 408859.21902464906
+}
+],
+[
+"hold_reference",
+6052,
+{
+"butyrate_total": 28383.821270689008,
+"failed": false,
+"bh_gone_hour": 353,
+"ri_gone_hour": null,
+"inoculum_bh": 179.4537914263094,
+"inoculum_bt": 429.0695006743991,
+"inoculum_ri": 614.0540478635462,
+"pyruvate_reservoir": 21.97716162773645,
+"glucose_reservoir": 25.221673936511806,
+"trehalose_reservoir": 2.4443742869198455,
+"true_ri": 436784.6379573602
+}
+],
+[
+"hold_reference",
+6065,
+{
+"butyrate_total": 29064.332438070505,
+"failed": false,
+"bh_gone_hour": 399,
+"ri_gone_hour": null,
+"inoculum_bh": 317.8861396934457,
+"inoculum_bt": 259.10486711290326,
+"inoculum_ri": 509.54755094243876,
+"pyruvate_reservoir": 24.99301734664774,
+"glucose_reservoir": 22.966530405773064,
+"trehalose_reservoir": 2.256763095927022,
+"true_ri": 436618.09857967845
+}
+],
+[
+"hold_reference",
+6078,
+{
+"butyrate_total": 30943.457191014717,
+"failed": false,
+"bh_gone_hour": 393,
+"ri_gone_hour": null,
+"inoculum_bh": 333.1303695140582,
+"inoculum_bt": 107.30290548829268,
+"inoculum_ri": 311.7160881316344,
+"pyruvate_reservoir": 28.264091133724335,
+"glucose_reservoir": 24.629174965615476,
+"trehalose_reservoir": 1.9836398232845842,
+"true_ri": 465996.50620107853
+}
+],
+[
+"hold_reference",
+6091,
+{
+"butyrate_total": 77.96010258414674,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 250,
+"inoculum_bh": 357.20165784001466,
+"inoculum_bt": 754.0041878363598,
+"inoculum_ri": 239.9758260693221,
+"pyruvate_reservoir": 28.27204405798063,
+"glucose_reservoir": 21.4041856230755,
+"trehalose_reservoir": 1.6625614535095647,
+"true_ri": 0.0
+}
+],
+[
+"hold_complete_wc",
+6004,
+{
+"butyrate_total": 19369.75159435214,
+"failed": false,
+"bh_gone_hour": 577,
+"ri_gone_hour": null,
+"inoculum_bh": 874.1964307132399,
+"inoculum_bt": 476.607113134239,
+"inoculum_ri": 218.36797097468227,
+"pyruvate_reservoir": 21.717678863333727,
+"glucose_reservoir": 22.768131160043506,
+"trehalose_reservoir": 2.286467286411984,
+"true_ri": 287282.2734068846
+}
+],
+[
+"hold_complete_wc",
+6017,
+{
+"butyrate_total": 21542.786034672907,
+"failed": false,
+"bh_gone_hour": 360,
+"ri_gone_hour": null,
+"inoculum_bh": 142.95553269200332,
+"inoculum_bt": 116.8028643726197,
+"inoculum_ri": 370.53676861292587,
+"pyruvate_reservoir": 21.398873012457823,
+"glucose_reservoir": 25.96497857322706,
+"trehalose_reservoir": 1.6663643685322644,
+"true_ri": 313849.6274170689
+}
+],
+[
+"hold_complete_wc",
+6030,
+{
+"butyrate_total": 22192.03278028037,
+"failed": false,
+"bh_gone_hour": 313,
+"ri_gone_hour": null,
+"inoculum_bh": 125.28651262918002,
+"inoculum_bt": 108.97519425632255,
+"inoculum_ri": 559.3334688194145,
+"pyruvate_reservoir": 20.692295133085565,
+"glucose_reservoir": 31.732883092481906,
+"trehalose_reservoir": 1.7448734369300574,
+"true_ri": 340134.7952175364
+}
+],
+[
+"hold_complete_wc",
+6043,
+{
+"butyrate_total": 22730.699385662923,
+"failed": false,
+"bh_gone_hour": 536,
+"ri_gone_hour": null,
+"inoculum_bh": 259.61031683992,
+"inoculum_bt": 151.93966826164976,
+"inoculum_ri": 126.77311109694809,
+"pyruvate_reservoir": 26.338802775786622,
+"glucose_reservoir": 23.275501022681606,
+"trehalose_reservoir": 1.8733089671622052,
+"true_ri": 332740.0916786735
+}
+],
+[
+"hold_complete_wc",
+6056,
+{
+"butyrate_total": 22141.037305451006,
+"failed": false,
+"bh_gone_hour": 679,
+"ri_gone_hour": null,
+"inoculum_bh": 166.89589722298908,
+"inoculum_bt": 772.1388997451631,
+"inoculum_ri": 459.9142942979464,
+"pyruvate_reservoir": 29.065501439592847,
+"glucose_reservoir": 21.53802146565583,
+"trehalose_reservoir": 2.168236688961189,
+"true_ri": 333809.7153802205
+}
+],
+[
+"hold_complete_wc",
+6069,
+{
+"butyrate_total": 24677.2351876727,
+"failed": false,
+"bh_gone_hour": 528,
+"ri_gone_hour": null,
+"inoculum_bh": 854.3059314529531,
+"inoculum_bt": 355.35915987892236,
+"inoculum_ri": 141.7559021393036,
+"pyruvate_reservoir": 27.925803868119583,
+"glucose_reservoir": 26.955474906254533,
+"trehalose_reservoir": 1.8572210432629914,
+"true_ri": 368528.5464428656
+}
+],
+[
+"hold_complete_wc",
+6082,
+{
+"butyrate_total": 22512.381780129344,
+"failed": false,
+"bh_gone_hour": 421,
+"ri_gone_hour": null,
+"inoculum_bh": 698.9212093966519,
+"inoculum_bt": 260.8906222788018,
+"inoculum_ri": 122.69426415186723,
+"pyruvate_reservoir": 22.98248043824198,
+"glucose_reservoir": 28.210406711285472,
+"trehalose_reservoir": 1.6457094919620516,
+"true_ri": 342071.43982608337
+}
+],
+[
+"hold_complete_wc",
+6095,
+{
+"butyrate_total": 24240.875342687177,
+"failed": false,
+"bh_gone_hour": 351,
+"ri_gone_hour": null,
+"inoculum_bh": 148.7667070096178,
+"inoculum_bt": 501.33442678824866,
+"inoculum_ri": 641.4565094628848,
+"pyruvate_reservoir": 23.81724765027094,
+"glucose_reservoir": 30.97236671924022,
+"trehalose_reservoir": 1.685099026230442,
+"true_ri": 364442.0017987435
+}
+],
+[
+"hold_three_species",
+6008,
+{
+"butyrate_total": 23382.996464254946,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 158.33059033436234,
+"inoculum_bt": 152.5079027292377,
+"inoculum_ri": 152.52327332565383,
+"pyruvate_reservoir": 29.245686467502637,
+"glucose_reservoir": 27.77084706493705,
+"trehalose_reservoir": 1.7743264138411285,
+"true_ri": 482829.9107920018
+}
+],
+[
+"hold_three_species",
+6021,
+{
+"butyrate_total": 22939.47470183403,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 271.0151528810852,
+"inoculum_bt": 282.9513265039096,
+"inoculum_ri": 112.30520443971173,
+"pyruvate_reservoir": 23.195670956738205,
+"glucose_reservoir": 29.655526036592935,
+"trehalose_reservoir": 1.819049217174839,
+"true_ri": 476020.50534151605
+}
+],
+[
+"hold_three_species",
+6034,
+{
+"butyrate_total": 23097.372354613362,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 181.27969585675243,
+"inoculum_bt": 285.458433422953,
+"inoculum_ri": 292.3152392330673,
+"pyruvate_reservoir": 25.930336834870065,
+"glucose_reservoir": 32.00357474362333,
+"trehalose_reservoir": 2.1282607655998853,
+"true_ri": 475428.9898469014
+}
+],
+[
+"hold_three_species",
+6047,
+{
+"butyrate_total": 23301.56786157307,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 357.49270149187,
+"inoculum_bt": 184.62550577445063,
+"inoculum_ri": 377.9701636369639,
+"pyruvate_reservoir": 28.84082529789731,
+"glucose_reservoir": 30.910368070287234,
+"trehalose_reservoir": 1.954937941322195,
+"true_ri": 479121.33286460605
+}
+],
+[
+"hold_three_species",
+6060,
+{
+"butyrate_total": 23356.763483928786,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 140.98051705686098,
+"inoculum_bt": 127.61569011048057,
+"inoculum_ri": 135.08416625494883,
+"pyruvate_reservoir": 28.56391642193538,
+"glucose_reservoir": 30.731105172355853,
+"trehalose_reservoir": 1.8019639702350867,
+"true_ri": 482208.8733488865
+}
+],
+[
+"hold_three_species",
+6073,
+{
+"butyrate_total": 22974.404490614867,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 841.6005487141406,
+"inoculum_bt": 113.41535748650067,
+"inoculum_ri": 429.2503450705643,
+"pyruvate_reservoir": 27.890569197389794,
+"glucose_reservoir": 31.525597348480886,
+"trehalose_reservoir": 2.330606260849489,
+"true_ri": 471749.8324633762
+}
+],
+[
+"hold_three_species",
+6086,
+{
+"butyrate_total": 11473.325860094135,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 145.02319339663856,
+"inoculum_bt": 689.6962912867679,
+"inoculum_ri": 156.1507126218001,
+"pyruvate_reservoir": 22.261398583866864,
+"glucose_reservoir": 27.791350929768186,
+"trehalose_reservoir": 1.8023392001638578,
+"true_ri": 0.49084034705888524
+}
+],
+[
+"hold_three_species",
+6099,
+{
+"butyrate_total": 5590.491701780177,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": null,
+"inoculum_bh": 715.5394029637426,
+"inoculum_bt": 125.51844090813604,
+"inoculum_ri": 585.2919102407773,
+"pyruvate_reservoir": 21.43911358516287,
+"glucose_reservoir": 32.01768974134866,
+"trehalose_reservoir": 1.6480644756025737,
+"true_ri": 0.0002194267456813594
+}
+],
+[
+"hold_no_trehalose",
+6012,
+{
+"butyrate_total": 191.0356765080532,
+"failed": false,
+"bh_gone_hour": null,
+"ri_gone_hour": 277,
+"inoculum_bh": 705.7466756140717,
+"inoculum_bt": 498.6016712926232,
+"inoculum_ri": 565.0815622394177,
+"pyruvate_reservoir": 21.858551081334404,
+"glucose_reservoir": 26.74836650200205,
+"trehalose_reservoir": 2.442991929196533,
+"true_ri": 0.0
+}
+]
+]

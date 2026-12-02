@@ -1,0 +1,37 @@
+{
+ "opus": {
+  "calls": 45,
+  "input_tokens": 7549876,
+  "cached_tokens": 3250927,
+  "output_tokens": 526997,
+  "dollars": 28.385921399999997
+ },
+ "claude-sonnet-5-5": {
+  "calls": 38,
+  "input_tokens": 73858185,
+  "cached_tokens": 69768642,
+  "output_tokens": 399511,
+  "dollars": 19.1510602
+ },
+ "gemini-4-hydrogen": {
+  "calls": 64,
+  "input_tokens": 639619982,
+  "cached_tokens": 617029738,
+  "output_tokens": 6857471,
+  "dollars": 131.59362885000002
+ },
+ "gemini-4-neon": {
+  "calls": 63,
+  "input_tokens": 456835817,
+  "cached_tokens": 438970404,
+  "output_tokens": 5929392,
+  "dollars": 208.38267959999993
+ },
+ "gemini-4-carbon": {
+  "calls": 3,
+  "input_tokens": 17112494,
+  "cached_tokens": 16262322,
+  "output_tokens": 232569,
+  "dollars": 73.10135600000001
+ }
+}

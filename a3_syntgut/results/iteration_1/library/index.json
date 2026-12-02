@@ -1,0 +1,158 @@
+{
+ "bh_extinction_tracker": {
+  "description": "Tracks log10 of the Bh population below the share panel's detection limit by dead-reckoning growth minus dilution each hour from pH, trehalose and pyruvate panels and the three pump rates, and re-anchors that estimate whenever a fresh share sample arrives with a conservative Poisson upper bound on a share reading of zero (a zero out of ~10000 counted cells still allows ~5-8 cells/uL, not none). It returns the estimate and a boolean that is true only when the share reads exactly zero and the estimate has fallen below the caller's log cut, so a controller can decide when suppression of Bh may be dropped without trusting a bare zero reading. Use it whenever an organism must be driven to extinction before switching to a productive but unprotected feed; it needs ph, panel_trehalose, panel_pyruvate, the pump readings, share_bh and share_age in the observation, and a mutable memory dict carried across steps.",
+  "attempt": 2,
+  "subgoal": "guard_start",
+  "effect": {
+   "episodes": 80,
+   "score": 32643.826,
+   "score_without": 30513.692,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "establishment_feed_ramp": {
+  "description": "Scales a list of feed flows down by a fixed factor while the butyrate panel is still missing or below a threshold, that is while the slow-growing producer has not yet established, and passes the flows through untouched afterwards. It keeps a high steady-state feed setting from washing out the producer in episodes that start from a small inoculum, which is the failure mode that limits how hard the start-up feed can be pushed. Use it as the last step before clamping start-up flows; it needs panel_butyrate in the observation and the flows to apply it to.",
+  "attempt": 2,
+  "subgoal": "guard_start",
+  "effect": {
+   "episodes": 80,
+   "score": 32643.826,
+   "score_without": 32622.229,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "trehalose_floor_share": {
+  "description": "Returns the fraction of total feed to send through a scarce component's pump so that the component's residual in the reactor sits just above a floor, by learning the unknown reservoir concentration from panel residual divided by the share last dosed (clamped, EMA-smoothed, faster when the residual is running low, weakest guess when the panel is missing). Use it when a feed component must be kept present but not wasted, because every mL spent on it is taken from the carbon feeds: a fixed conservative share either overdoses strong reservoirs or starves weak ones. It needs panel_trehalose and panel_age in the observation and a mutable memory dict carried across steps; pass update=False during start-up so the first transient panel does not bias the estimate, and reset=<value> after a disturbance.",
+  "attempt": 8,
+  "subgoal": "clear_bh",
+  "effect": {
+   "episodes": 80,
+   "score": 32532.414,
+   "score_without": 32459.243,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "reservoir_strength_tracker": {
+  "description": "Estimates the unknown concentrations of the pyruvate and glucose feed reservoirs by carbon balance on each fresh panel: the carbon fed through one pump reappears as residual substrate plus its product (pyruvate as panel_pyruvate + 1.396*panel_butyrate, glucose as panel_glucose + 4.55*(panel_lactate - base)), scaled by total flow over that pump's flow, clamped and EMA-smoothed. Use it whenever flows must be split for the reservoirs the episode actually got rather than the nominal ones, since the split that maximises product shifts with reservoir strength. It needs panel_pyruvate, panel_glucose, panel_lactate, panel_butyrate, panel_age and the three pump readings, plus a memory dict carried across steps; pass update=False until the producer is established and a smaller alpha once in steady production.",
+  "attempt": 8,
+  "subgoal": "clear_bh",
+  "effect": {
+   "episodes": 80,
+   "score": 32532.414,
+   "score_without": 32419.137,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "assay_paced_taper": {
+  "description": "Takes one multiplicative step down a flow that is being withdrawn, but only on a fresh assay and only while the reactor reads settled, so the taper is paced by the measurement cadence instead of the clock and never moves blind; it snaps the flow to its final value once the next step would be small and the measured residual of the component is already low, and in cautious mode (after a disturbance) it shrinks the step sharply while the residual is near the level at which the competitor switched. Use it to retire a protective or suppressing feed gradually, where going straight to the target lets a hidden organism bloom before any sample can show it. It is stateless: pass the current flow, the observation, and the new_assay/settled flags from an alarm or sampling check, and use its return as the new flow.",
+  "attempt": 5,
+  "subgoal": "clear_bh",
+  "effect": {
+   "episodes": 80,
+   "score": 30881.255,
+   "score_without": 21228.15,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "producer_establishment_latch": {
+  "description": "Reports, as a one-way latch held in memory, whether the slow-growing producer has established, by accepting the first evidence of any kind: product (panel_butyrate) above a threshold, the producer's share of cells above a threshold, or an assay-age backstop so a missing signal cannot hang the start-up forever; once set it never clears, so a dip in a reading cannot throw the reactor back into start-up. Use it to gate a one-time switch from a start-up feed composition to the steady one, where going straight to steady settings from hour zero both acidifies the reactor with the fast competitor and starves the producer of the substrate it needs to take hold. It needs panel_butyrate, share_ri and panel_age in the observation and a mutable memory dict carried across steps; it only decides when to switch, not what the two settings are.",
+  "attempt": 3,
+  "subgoal": "guard_start",
+  "effect": {
+   "episodes": 80,
+   "score": 30537.215,
+   "score_without": 29145.006,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "acid_batch_inactivation_gate": {
+  "description": "Dead-reckons, from the measured pH alone, the log10 of the competitor population that an unfed acid batch is still inactivating (Hill law rate/(1+(pH/pH_half)^hill) per hour, applied only while the pH reads below a cut), and returns a flag that opens only when the batch substrate is gone, a fresh sample is in hand and that estimate has fallen past a log cut. Use it to decide when a pH-crash batch may be ended and a max-dilution flush started: flushing while the competitor is still metabolically active lets it regrow on the flush feed and it is then never cleared, while the share panel is far too coarse and too slow to see the last decades of the decline. It needs only a (smoothed) pH number each step, a mutable memory dict carried across steps, and the caller's depletion and fresh-sample flags; unlike bh_extinction_tracker it models acid inactivation during zero flow rather than growth minus dilution, and it never re-anchors on a share reading.",
+  "attempt": 13,
+  "subgoal": "peak_harvest",
+  "effect": {
+   "episodes": 80,
+   "score": 67255.203,
+   "score_without": 25816.25,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "reservoir_tilted_residual_control": {
+  "description": "Regulates two feed pumps so that the measured residuals of their substrates sit at floors that are tilted linearly by the estimated reservoir strengths, taking one gain-limited, rate-capped step per fresh panel on an EMA of the panel readings and clamping the pair to its own bounds and to a joint total-flow cap. Use it in steady production when the flow split that maximises product shifts with the episode's unknown reservoir concentrations: holding the nominal flows overfeeds strong reservoirs and starves weak ones, whereas holding the residuals tracks the optimum. It needs panel_pyruvate, panel_glucose and panel_age in the observation, the two reservoir estimates (e.g. from reservoir_strength_tracker), the current flows and a memory dict carried across steps; it also returns the two smoothed residuals so a caller's fallback branch can reuse them, and pass update=False to freeze the flows while a disturbance is being handled.",
+  "attempt": 13,
+  "subgoal": "peak_harvest",
+  "effect": {
+   "episodes": 80,
+   "score": 67255.203,
+   "score_without": 66684.386,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "batch_regrowth_gate": {
+  "description": "Reports, as a one-way latch, when a zero-flow (batch) regrowth hold after a hard washout has recovered enough biomass to resume feeding: it opens on the first evidence of restarted fermentation, a smoothed pH that has fallen back below a cut, or a fresh panel whose product has risen past a floor. Use it after a max-dilution flush or any event that leaves the culture at a small fraction of capacity, where returning straight to the steady feed dilutes faster than the thin culture grows, drives the reactor to fresh-medium pH and leaves a panel-paced controller trimming and then slowly re-ramping its pumps for hundreds of hours. It needs a smoothed pH number (an EMA the caller already keeps), panel_butyrate and panel_age in the observation and a mutable memory dict carried across steps; it decides only when to resume, not what the feed is.",
+  "attempt": 16,
+  "subgoal": "ramp_rate",
+  "effect": {
+   "episodes": 80,
+   "score": 66520.122,
+   "score_without": 60002.122,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "acid_batch_substrate_load": {
+  "description": "Returns the pump rates for the short charging window that must precede a zero-flow (pH-crash) kill batch, and a flag that says when the batch may begin: one chosen pump at full rate and every other pump at zero, for a fixed number of hours counted from the fresh assay on which the charge began. Use it before stopping all flow to inactivate an acid-sensitive competitor: a batch entered straight from the suppression feed has only the washout residuals to ferment, the pH does not fall far enough and the competitor survives, while charging with the competitor's own substrates at the same time feeds the organism the batch is meant to kill. It needs panel_age (or another assay-age field) in the observation and must be entered on a fresh assay, and it decides only the charge, not when the batch ends.",
+  "attempt": 14,
+  "subgoal": "peak_harvest",
+  "effect": {
+   "episodes": 80,
+   "score": 65051.226,
+   "score_without": 22799.549,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "extinction_flush": {
+  "description": "Runs every pump at its maximum rate for a measured number of hours and reports when that washout is finished, holding one chosen pump at zero for the first hour; it is the maximum-dilution flush that must follow a zero-flow acid kill batch to carry the inactivated competitor past extinction. Use it between ending an acid batch and the batch-regrowth hold: a short or absent flush leaves survivors that regrow on the next feed and are then never cleared, while the hold must not be stretched much further because the producer's own survival margin through a full-rate flush is only a few hours. It needs nothing but a mutable memory dict carried across steps and the number of hours to hold (about one assay interval, ~26 h, for a 15 mL reactor at 6 mL/h per pump); delete its key to start a new flush.",
+  "attempt": 17,
+  "subgoal": "ramp_rate",
+  "effect": {
+   "episodes": 80,
+   "score": 63775.373,
+   "score_without": 14679.288,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "competitor_acid_preload": {
+  "description": "Runs the three-stage charge that must precede a zero-flow (pH-crash) kill batch when the acid-sensitive competitor is still the dominant organism: a short full-rate pulse of the competitor's own substrate, so the competitor itself ferments it into a heavy succinate/acetate acid load; then an unfed hold that lets the competitor exhaust that substrate and the base-medium sugars; then a moderate pulse of the producer's substrate that carries the residual competitor substrate out of the reactor while leaving the accumulated acids behind, ending exactly on the next fresh assay so the batch starts with a fresh panel. It drives the batch pH from about 5.2 down to 4.6-4.9, which speeds the pH-dependent inactivation of the competitor by roughly a third and so cuts tens of hours off the dead, unproductive batch; use it in place of a single-pump charge (as in acid_batch_substrate_load) when the competitor is still present and the batch end is paced by a pH-driven inactivation gate. It needs panel_age (or another assay-age field) in the observation, must be entered at the start of the episode on a fresh assay, and returns (flows, done); it decides only the charge, not when the batch ends.",
+  "attempt": 25,
+  "subgoal": "mid_rate",
+  "effect": {
+   "episodes": 80,
+   "score": 69328.286,
+   "score_without": 4284.113,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "uptake_proxy_flow_push": {
+  "description": "Climbs the total feed rate toward the carbon appetite that the culture actually shows, instead of holding a flow or a residual setpoint: on each fresh panel it forms an uptake proxy from carbon disappearance (pump rate times estimated reservoir strength minus total flow times the smoothed residual, for each of the two substrates, each normalised by its reservoir strength), steps the total flow toward gain*proxy with a damping and a rise cap, and -- this is the part that has to be measured -- retreats by a fixed step and then holds one whole panel whenever the proxy falls while the flow was being raised, which is the first sign that the push has gone past the culture's capacity and into washout. It also trims the pyruvate/glucose split slowly from the imbalance of the two normalised residuals. Use it in steady production when the flow that maximises product depends on the episode's unknown reservoir concentrations; it needs panel_pyruvate, panel_glucose, panel_butyrate, panel_age and the three pump readings in the observation, the two reservoir estimates (e.g. from reservoir_strength_tracker), the current total flow and split, and a memory dict carried across steps. Unlike reservoir_tilted_residual_control it needs no residual floors or tilt coefficients, since it follows the measured uptake itself.",
+  "attempt": 25,
+  "subgoal": "mid_rate",
+  "effect": {
+   "episodes": 80,
+   "score": 69328.286,
+   "score_without": 68620.926,
+   "failed": 0,
+   "failed_without": 0
+  }
+ }
+}

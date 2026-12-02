@@ -1,0 +1,1872 @@
+{
+ "goal": "Feed a reactor of 15 mL with three species of gut bacteria through three pumps, the pyruvate pump, the glucose pump and the trehalose pump, so that the community makes as much butyrate as possible in 2400 hours. The score of an episode is butyrate_total (umol): the butyrate that the community made over its 2400 decisions. An episode fails only when it does not run to the end of its 2400 decisions. A program with no failed episode ranks above every program with one, whatever their scores. The goal is the highest mean score over the evaluation episodes with no failed episode.",
+ "description": "The task three_pump of microbesGYM's environment a3_syntgut, wrapped unchanged: the benchmark's own episode gives the readings and computes the score. The numbers below are from the task's description (TASK.md), from the description of the environment (ENV.md) and from the nominal model of the task, which the benchmark hands to every controller.\n\nTHE REACTOR. A reactor of 15 mL at 37 C, perfectly mixed, without oxygen, in which three species of human gut bacteria grow on a fed medium. Three pumps feed it from three reservoirs, and liquid leaves at the sum of the three feeds, so the volume stays 15 mL. Everything in the liquid leaves with the effluent: cells, living or dead, and every metabolite. The feeds carry no cells. The dilution rate is D = (F_P + F_G + F_T) / 15 mL per hour, with the three flows in mL/h. Blautia hydrogenotrophica (Bh) grows on trehalose and pyruvate, or on glucose with glutamate and on pyruvate, and makes lactate and acetate. Bacteroides thetaiotaomicron (Bt) grows on pyruvate, glucose and mannose and makes acetate, lactate, succinate and formate; every reservoir holds mannose, so Bt persists in every feed. Roseburia intestinalis (Ri) grows on pyruvate and glucose, and on lactate and acetate, and makes butyrate: it is the only species that makes butyrate, and it dies quickly when glucose and pyruvate run out.\n\nTHE MEDIUM. Concentrations in mM. The liquid at hour 0 is complete WC medium: trehalose 0.6845, pyruvate 8.137, glucose 8.918, glutamate 1, lactate 0.2723, acetate 1.991, mannose 1, succinate 0.4450, formate 0.6998, butyrate 0.003717. Each reservoir holds WC medium without trehalose, pyruvate and glucose, and three times the WC concentration of one of them: the pyruvate reservoir 24.41 mM pyruvate, the glucose reservoir 26.75 mM glucose, the trehalose reservoir 2.054 mM trehalose (nominal values; see WHAT DIFFERS BETWEEN EPISODES). Every reservoir holds the other seven metabolites at their WC concentrations, so every pump brings glutamate, mannose, acetate, lactate, succinate and formate, and every pump dilutes.\n\nTHE STATES. The cells of each species are in one of four states: two active modes, each with its own diet, an inactive state and a dead state. Bh: xa (trehalose, pyruvate), xb (glucose with glutamate, pyruvate), xc inactive, xd dead. Bt: xe (pyruvate, glucose), xf (mannose), xg inactive, xh dead. Ri: xi (pyruvate, glucose), xj (lactate, acetate), xk inactive, xl dead. The living cells of a species are its two active modes and its inactive state. Inactive and dead cells neither grow nor use substrates. Populations are counted in U = 1e5 cells/uL; this text gives cells in cells/uL where it says so. At hour 0 each species has its inoculum, nominally 300 cells/uL, in its first active mode (xa, xe, xi), and nothing else is alive.\n\nTHE EQUATIONS. For metabolite k with the net rate R_k of the cells: ds_k/dt = R_k + (F_P s_k^P + F_G s_k^G + F_T s_k^T) / V - D s_k, with s^P, s^G and s^T the concentrations of the three reservoirs. For population i: dx_i/dt = growth_i + transfers in - transfers out - D x_i. Each active mode grows through its feeding channels. Channel c of mode i grows at q_c = x_i * mu_i * phi_i(pH) * the product over its substrates of s / (K + s), in U/h, and uses its substrates and makes its products in fixed proportions to q_c (mM per U grown). The channels of a mode add up, so a mode with two saturated channels grows at up to 2 * mu_i * phi_i. There is no maintenance term. The factor of pH is phi_i(p) = exp[(alpha_i - 1) * (ln(p / p_i) - (p - p_i) / p_i)], which is 1 at the optimum p_i of the mode and smaller at any other pH; it multiplies growth, uptake and products of every channel of the mode. Modes (mu in 1/h, optimum pH, alpha): xa 0.1928, 6.818, 46.27; xb 0.9781, 6.540, 62.52; xe 0.9215, 7.508, 59.82; xf 1.1965, 6.984, 71.82; xi 0.7060, 7.768, 39.53; xj 0.01535, 7.624, 20.00. pH = 6.6369 - 0.0491 * acetate - 0.0972 * succinate - 0.0436 * butyrate, with the concentrations in mM, kept between 3 and 10; the pH of fresh medium is 6.4957. pH is not a state: it follows the three acids at once.\n\nTHE FEEDING CHANNELS (mode: limited by with its K in mM; consumed per U grown; produced per U grown). 1, xa: trehalose (K 0.2876); trehalose 1.2418; lactate 3. 2, xa: pyruvate (K 2.392); pyruvate 1; acetate 1.870. 3, xb: glucose (K 0.1040) and glutamate (K 1.270) together; glucose 3.764 and glutamate 0.5; acetate 3. 4, xb: pyruvate (K 0.5); pyruvate 10; acetate 5. 5, xe: pyruvate (K 10.0); pyruvate 2.901; lactate 1.718, acetate 0.2603, formate 0.6159. 6, xe: glucose (K 0.3530); glucose 1.027; acetate 0.9966, succinate 0.6253. 7, xf: mannose (K 0.1060); mannose 0.4040; acetate 0.8532, succinate 2.0255. 8, xi: pyruvate (K 0.5475); pyruvate 2.784; acetate 0.3051, butyrate 1.9948. 9, xi: glucose (K 6.865); glucose 1.759; lactate 0.3774, acetate 0.7277, and no butyrate to speak of. 10, xj: lactate (K 9.999); lactate 1.960; butyrate 2.988. 11, xj: acetate (K 0.2756); acetate 0.8534; no butyrate to speak of. So butyrate is made by Ri on pyruvate (channel 8) and by Ri in its lactate mode on lactate (channel 10); nothing uses butyrate.\n\nTHE TRANSFERS. Cells move between the states of one species at rate constant * gate * population. A gate is 1, a Hill function, or a product of two: H+(z; L, n) = z^n / (L^n + z^n) rises from 0 to 1 as z passes the threshold L, and H-(z; L, n) = L^n / (L^n + z^n) falls from 1 to 0. Thresholds in mM, or in pH units. Bh: xa to xb at 0.02509 per hour * H-(trehalose; 4.57e-8, 1), so only when trehalose is practically gone; xb to xa at 1.5 * H+(trehalose; 0.21, 50), a sharp switch back at 0.21 mM trehalose; xa to xc at 1e-5; xb to xc at 0.2960 * H-(min(glucose, glutamate); 0.000129, 2.906); xc to dead at 0.03556. Bt: xe to xf at 1.4959 * H-(glucose; 0.00992, 1.0007) * H+(mannose; 0.5099, 1.0022); xe to xg at 0.9576 * H-(glucose; 0.00651, 1.460) * H-(pH; 5.5, 10); xf to xg at 0.07654 * H-(mannose; 7.16e-7, 30) * H-(pH; 5.5, 10); xg to dead at 0.004457; xf to xe at 1e-4 * H+(glucose; 0.5, 10). Ri: xi to xj at 0.02195 * H+(lactate + acetate; 2.331, 30); xi straight to dead at 2 per hour * H-(glucose + pyruvate; 0.003491, 1.112), so active Ri dies within hours when glucose and pyruvate together are scarce; xj to xk at 0.01; xk to dead at 1e-5; xj to xi at 0.1 * H+(glucose + pyruvate; 8, 50), a sharp switch at 8 mM. No transfer leaves an inactive state except toward the dead state.\n\nTHE EXTINCTION RULE. One cell in the reactor is 6.667e-10 U, which is 6.667e-5 cells/uL. At every whole hour a species whose living cells are fewer than one cell in the reactor is removed: its living populations are set to 0 and stay 0 for the rest of the episode. There is no immigration and no reinoculation, so a mistake can be final. Without this rule a population of far less than one cell would grow back.\n\nTHE CHALLENGE. Make as much butyrate as possible in 2400 h. The pumps pull against each other, and the best setting changes with time and differs from one episode to the next. More flow brings more carbon and washes cells out. Trehalose keeps Bh away from Ri's food: while Bh is alive, trehalose holds it in its trehalose mode, where it grows slowly and dies out in time; without trehalose Bh switches to its glucose mode, takes glucose and pyruvate from Ri, and Ri dies out. Once Bh is gone, the trehalose pump only dilutes. No program is told the inoculum or the strengths of its reservoirs, or the hour: it has to find out from its sensors, while the episode runs, what its own reactor is and what it needs now.\n\nACTION: a list of three floats, [pyruvate_pump, glucose_pump, trehalose_pump], the flows that the program asks for, in mL/h, each from 0 to 6. 6 mL/h through 15 mL is a dilution rate of 0.4 per hour for one pump and 1.2 per hour for all three; all three at 0 leave the reactor as a batch. A pump takes its new value at the start of the decision, without a delay, and holds it to the next decision. It can change by any amount from one decision to the next. The effluent is no actuator: it always equals the sum of the three pumps. An action outside these limits is rejected and ends the episode as a failure of the program, so a program cuts its values to the limits itself. One decision every hour.\n\nWHAT DIFFERS BETWEEN EPISODES. The seed draws six values that then stay the same for the whole episode, and the errors of the sensors. The inoculum of each of the three species at hour 0, each from 100 to 900 cells/uL, uniform in the logarithm (nominal 300). The pyruvate of the pyruvate reservoir (19.53 to 29.29 mM, uniform, nominal 24.41), the glucose of the glucose reservoir (21.40 to 32.10 mM, nominal 26.75) and the trehalose of the trehalose reservoir (1.643 to 2.464 mM, nominal 2.054): each reservoir varies in its own carbon source by up to 20 % either way, and the rest of its medium stays as it is. The liquid at hour 0 is complete WC medium in every episode. None of the six is observed.\n\nOBSERVABLES. ph: the pH of the liquid, read at every decision, with a random error of standard deviation 0.02. THE PANEL: panel_trehalose, panel_pyruvate, panel_glucose, panel_lactate, panel_acetate, panel_succinate, panel_formate and panel_butyrate, the concentrations in mM of eight metabolites from one sample of the liquid. A sample is taken at hour 0, then every 24 h to hour 336, then every 48 h to hour 2400 (58 samples). Its result arrives at once, at the hour of the sample, and the program keeps reading it until the next sample. Each value is the true value times exp(e), with e drawn anew for every value from a normal distribution with mean -0.005 and standard deviation 0.10, so the error is about 10 % of the value and the mean of a reading is the true value. A value below 0.02 mM after the error is reported as below the limit, without a number: the key is then None. Butyrate at hour 0 is 0.0037 mM, so panel_butyrate is None until the sample of hour 24 at the earliest. panel_age is the number of decisions (hours) since the newest sample of the panel was taken: 0 at the decision at which a result arrives, up to 23 during the first 336 h and up to 47 afterwards. THE COMPOSITION: share_bh, share_bt and share_ri, the share of each species among the living cells, from a count of 10,000 cells drawn at random from the living cells of the three species (dead cells are not counted). A sample is taken every 96 h from hour 96 to hour 2400 (25 samples), and its result arrives at once. The three shares of one sample add up to 1. A species with a share of 0.0001 is seen about once in 10,000 cells and often not at all, so a share of 0 does not say that a species is gone. share_age is the number of decisions since the newest count; it is None, and the three shares are None, before hour 96. If the living cells of all three species together are fewer than 100 cells/mL, the count detects nothing: the three shares are then None while share_age is a number. pyruvate_pump, glucose_pump and trehalose_pump are the flows at which the three pumps stand now, in mL/h: those that the program asked for at its last decision, and at the first decision 1.087, 0.889 and 0.274, the values that they have before it. Glutamate and mannose are never measured. Not observed: the hour, the number of decisions, the seed, the total biomass, the modes of a species, the dead cells, the values drawn for the episode and every true value.\n\nWHAT THE AGES TELL. The task gives a controller no clock. The task's description says that the schedule of the panel lets every controller tell the first 336 h from the rest by the interval between two results, as a laboratory can: a panel_age above 23 can only occur after hour 336. A program may read that from the observation. It may not count (see the rules).\n\nTRUE VALUES OF TRAINING EPISODES, FOR YOU AND NEVER FOR A PROGRAM. Every episode of this loop is a training episode, and the benchmark lets those who design a controller see in training what stands behind the sensors, as long as the controller reads only its sensors. So the summaries and the tables of episodes also show the values named in hidden. No program receives them: the observation of a program holds the observables above and nothing else, and a program that reads one of these keys fails at its first decision. Use them to understand what a reactor did and why, and then write a program that works out what it needs from its own readings. At every decision, the state in which the decision is taken: true_butyrate_made (the butyrate that the community made in the last decision, umol, which is what the score adds up; no value at the first decision), true_bh, true_bt and true_ri (the living cells of each species, cells/uL; exactly 0 once the species has died out), true_bh_glucose_mode (the cells of Bh in its glucose mode xb, cells/uL, the mode in which it takes glucose and pyruvate), true_bh_inactive (xc), true_bt_mannose_mode (xf), true_ri_lactate_mode (xj, the slow mode of Ri that makes butyrate from lactate), true_ri_inactive (xk), and the true concentrations in mM of all ten metabolites: true_trehalose, true_pyruvate, true_glucose, true_glutamate, true_lactate, true_acetate, true_mannose, true_succinate, true_formate and true_butyrate. Once per episode, in its final values and in the tables: inoculum_bh, inoculum_bt and inoculum_ri (cells/uL at hour 0), pyruvate_reservoir, glucose_reservoir and trehalose_reservoir (the strength of each reservoir in its own carbon source, mM), and bh_gone_hour and ri_gone_hour (the hour at which Bh and Ri had died out, None for a species that was alive at the end).\n\nEPISODE. 2400 decisions (2400 h, 100 days). Every episode starts from complete WC medium with the drawn inoculum of each species in its first active mode. Every decision is scored, and there is no run-out. Nothing ends an episode early: a reactor whose Ri has died out stays in the episode to the end and makes no more butyrate.\n\nSCORE AND EPISODE RECORD. These keys are None at every step and are filled in only in the observation that ends the episode, which no program acts on. butyrate_total = the score, umol: the butyrate that the community made in the 2400 h, the sum over the decisions of the butyrate made in each. The butyrate made in a decision is the integral over the hour of V times the rate at which the cells make butyrate, computed from the true state. The butyrate that the feeds bring in is not counted, and no cost is subtracted for the medium or the pumping. failed = True only if the episode did not run all 2400 decisions, because the engine could not compute one or because the program failed; the task has no other failure. A reactor that lost Ri is not a failed episode: it is an episode with a very low score. REWARD of a step: the butyrate made in that decision, umol; a program never sees it. The same amount follows from a balance that a laboratory can compute from the panel and the pumps, which a program may use to judge how much its reactor makes: between two samples of the panel, the butyrate made is about the sum over the hours of the total flow times (butyrate - 0.003717 mM), with the butyrate interpolated between the two samples, plus 15 mL times the change of the butyrate. The concentration of butyrate alone is no measure of what is made: it is highest at low flows, where little is made.\n\nWHAT THE MODEL DOES AT CONSTANT SETTINGS. From the description of the environment: the nominal reactor (inoculum 300 cells/uL each, nominal reservoirs), flows (pyruvate, glucose, trehalose) in mL/h held for 2400 h, butyrate made in umol, and the share of Ri among the living cells at the end. (1.087, 0.889, 0.274), called the reference setting: 29,892, Ri 0.687; Bh dies out at hour 359. (0.8, 0.8, 0.8): 23,446, Ri 0.610. (0.205, 0.205, 0.205): 5,844, Ri 0.329. (0.195, 0.195, 0.195): 591, Ri dies out. (0.975, 0, 0.06): 23,071, Ri 0.660. (1.087, 0.889, 0), no trehalose: 150, Ri dies out. The reference setting to hour 480, then (1.087, 0.889, 0): 31,602. The reference setting to hour 480, then (1.275, 0.975, 0): 32,037. The reference setting with no trehalose in hours 48 to 96 only: 351, Ri dies out. No trehalose to hour 96, then (1.087, 0.889, 1.096) for 120 h, then the reference setting: 26,511, so a strong trehalose feed can bring Bh back to its trehalose mode in time.\n\nWHAT THE TASK'S OWN TRIAL EPISODES SHOW. These numbers are from the task's description. Four settings were held for whole episodes of the train seeds 6001 to 6004; score in umol, and in brackets the hour at which Bh died out. Reference (1.087, 0.889, 0.274): 29,023 (413), 30,113 (349), 26,829 (392), 26,418 (418). (0.8, 0.8, 0.8): 23,099 (552), 23,953 (444), 20,099 (533), 19,370 (577). (0.975, 0, 0.06): 23,000, 23,426, 22,674, and 4,822 with Ri lost on seed 6004. No trehalose (1.087, 0.889, 0): 119, 176, 65 and 68, Ri lost on every seed, between hour 249 and hour 270. The four seeds drew, as inoculum of Bh, Bt, Ri in cells/uL and as pyruvate, glucose, trehalose reservoir in multiples of the nominal: 6001: 233, 129, 163 and 1.068, 0.879, 1.069; 6002: 254, 513, 537 and 1.061, 0.950, 0.846; 6003: 180, 324, 149 and 0.935, 0.853, 1.034; 6004: 874, 477, 218 and 0.890, 0.851, 1.113. The baseline of this setup plays the same four settings on the seeds 6001 to 6020. What can be seen: (1) The draws matter: at the reference setting the score ranges from 26,418 to 30,113, and Bh dies out between hour 349 and hour 418. (2) A setting that works on most episodes can lose Ri on one: (0.975, 0, 0.06) feeds little trehalose, and on seed 6004, with the largest inoculum of Bh, Bh is not held in its trehalose mode and Ri is lost. (3) The composition does not show when Bh is gone. On the seeds 6001 and 6004 at the reference setting the count found Bh 3 and 1 times in 10,000 cells at hour 96 and never after, while Bh still had 1.4 and 3.7 cells/uL at hour 192 and 0.02 and 0.05 cells/uL at hour 288, and died out at hour 413 and 418. (4) Stopping the trehalose pump too early is far worse than too late. On the nominal reactor, the reference setting to hour h and then the trehalose pump off makes 750 umol for h = 96, 1,996 for h = 192 and 3,398 for h = 288, because the few Bh left switch to glucose and take over, and Ri dies out. For h = 336 it makes 31,731, and Bh dies out at hour 356; for h = 480 31,602, for h = 720 31,387; held to the end 29,892. A program that stops the trehalose pump when the composition first shows no Bh, near hour 192, loses almost everything. (5) After a change of setting the reactor needs about two days to settle. These trials held every value fixed, or changed it once at a fixed hour, and say nothing about a program that reads its sensors.\n\nWHAT A PROGRAM DECIDES, AND WHAT IT MAY LEAVE TO THE SEARCH. Everything between the readings and the three flows is the program's choice: which readings it uses, how it combines them over time in its memory, how it brings the reactor through its start, how it holds Bh away from Ri's food and how it tells from its readings that Bh is gone, when and how far it then moves each pump, and how it tells what its own reactor is (its reservoirs are stronger or weaker than nominal, and what the pumps bring shows in the panel and the pH). It may probe: change a flow, read what the pH and the panel do, and act on that. The three pumps need not move together. Nothing here says which of this is right, and the settings above are those of pumps that were held fixed: they are no limits and no targets for a program that reads its sensors. The numbers that the strategy does not fix, such as a flow, a setpoint, a gain, a threshold or the size of a step, the program declares as constants with a range, up to 10 of them, and the loop searches better values for them on training episodes before it evaluates the program. The search draws values across the whole of each range. So the range of a constant is as wide as the constant keeps its meaning, up to the limits of the pump where it is a flow. So a coding agent decides the form of the control, and the search decides the numbers. One thing the search cannot repair: a reactor that loses Ri scores almost nothing, so one lost reactor in a hundred costs about 1 % of the mean score, more than most refinements gain.\n\nRULES FOR A PROGRAM. The benchmark gives a controller no clock, and a program is a controller. The rules of this setup say what that means, and an attempt that breaks one is barred whatever its score.\n\nSEEDS. Every episode of the loop is a training episode of the benchmark. No other controller of this task, its design, its settings or its results, is shown here, and none is a target. Set each new milestone above what this loop's own best program reaches, with no failed episode, and keep raising it.",
+ "environment": "a3_syntgut:ThreePump",
+ "kwargs": {
+  "backend": "jax"
+ },
+ "reuse": true,
+ "pin": true,
+ "halt": {
+  "failures": 3,
+  "seconds": 60
+ },
+ "observables": [
+  "ph",
+  "panel_trehalose",
+  "panel_pyruvate",
+  "panel_glucose",
+  "panel_lactate",
+  "panel_acetate",
+  "panel_succinate",
+  "panel_formate",
+  "panel_butyrate",
+  "share_bh",
+  "share_bt",
+  "share_ri",
+  "panel_age",
+  "share_age",
+  "pyruvate_pump",
+  "glucose_pump",
+  "trehalose_pump",
+  "butyrate_total",
+  "failed"
+ ],
+ "hidden": [
+  "true_butyrate_made",
+  "true_bh",
+  "true_bt",
+  "true_ri",
+  "true_bh_glucose_mode",
+  "true_bh_inactive",
+  "true_bt_mannose_mode",
+  "true_ri_lactate_mode",
+  "true_ri_inactive",
+  "true_trehalose",
+  "true_pyruvate",
+  "true_glucose",
+  "true_glutamate",
+  "true_lactate",
+  "true_acetate",
+  "true_mannose",
+  "true_succinate",
+  "true_formate",
+  "true_butyrate",
+  "inoculum_bh",
+  "inoculum_bt",
+  "inoculum_ri",
+  "pyruvate_reservoir",
+  "glucose_reservoir",
+  "trehalose_reservoir",
+  "bh_gone_hour",
+  "ri_gone_hour"
+ ],
+ "step_deadline": null,
+ "timeout": 900,
+ "baseline": {
+  "conditions": {
+   "hold_no_trehalose": "programs/hold_no_trehalose",
+   "hold_three_species": "programs/hold_three_species",
+   "hold_complete_wc": "programs/hold_complete_wc",
+   "hold_reference": "programs/hold_reference"
+  },
+  "seeds": [
+   6001,
+   6002,
+   6003,
+   6004,
+   6005,
+   6006,
+   6007,
+   6008,
+   6009,
+   6010,
+   6011,
+   6012,
+   6013,
+   6014,
+   6015,
+   6016,
+   6017,
+   6018,
+   6019,
+   6020
+  ]
+ },
+ "seeds": {
+  "debug": [
+   6001,
+   6002
+  ],
+  "evaluation": [
+   6021,
+   6022,
+   6023,
+   6024,
+   6025,
+   6026,
+   6027,
+   6028,
+   6029,
+   6030,
+   6031,
+   6032,
+   6033,
+   6034,
+   6035,
+   6036,
+   6037,
+   6038,
+   6039,
+   6040,
+   6041,
+   6042,
+   6043,
+   6044,
+   6045,
+   6046,
+   6047,
+   6048,
+   6049,
+   6050,
+   6051,
+   6052,
+   6053,
+   6054,
+   6055,
+   6056,
+   6057,
+   6058,
+   6059,
+   6060,
+   6061,
+   6062,
+   6063,
+   6064,
+   6065,
+   6066,
+   6067,
+   6068,
+   6069,
+   6070,
+   6071,
+   6072,
+   6073,
+   6074,
+   6075,
+   6076,
+   6077,
+   6078,
+   6079,
+   6080,
+   6081,
+   6082,
+   6083,
+   6084,
+   6085,
+   6086,
+   6087,
+   6088,
+   6089,
+   6090,
+   6091,
+   6092,
+   6093,
+   6094,
+   6095,
+   6096,
+   6097,
+   6098,
+   6099,
+   6100
+  ]
+ },
+ "selection": {
+  "seeds": [
+   30001,
+   30002,
+   30003,
+   30004,
+   30005,
+   30006,
+   30007,
+   30008,
+   30009,
+   30010,
+   30011,
+   30012,
+   30013,
+   30014,
+   30015,
+   30016,
+   30017,
+   30018,
+   30019,
+   30020,
+   30021,
+   30022,
+   30023,
+   30024,
+   30025,
+   30026,
+   30027,
+   30028,
+   30029,
+   30030,
+   30031,
+   30032,
+   30033,
+   30034,
+   30035,
+   30036,
+   30037,
+   30038,
+   30039,
+   30040,
+   30041,
+   30042,
+   30043,
+   30044,
+   30045,
+   30046,
+   30047,
+   30048,
+   30049,
+   30050,
+   30051,
+   30052,
+   30053,
+   30054,
+   30055,
+   30056,
+   30057,
+   30058,
+   30059,
+   30060,
+   30061,
+   30062,
+   30063,
+   30064,
+   30065,
+   30066,
+   30067,
+   30068,
+   30069,
+   30070,
+   30071,
+   30072,
+   30073,
+   30074,
+   30075,
+   30076,
+   30077,
+   30078,
+   30079,
+   30080,
+   30081,
+   30082,
+   30083,
+   30084,
+   30085,
+   30086,
+   30087,
+   30088,
+   30089,
+   30090,
+   30091,
+   30092,
+   30093,
+   30094,
+   30095,
+   30096,
+   30097,
+   30098,
+   30099,
+   30100
+  ],
+  "finalists": 4,
+  "timeout": 900
+ },
+ "tuning": {
+  "seeds": [
+   31001,
+   31002,
+   31003,
+   31004,
+   31005,
+   31006,
+   31007,
+   31008,
+   31009,
+   31010,
+   31011,
+   31012,
+   31013,
+   31014,
+   31015,
+   31016,
+   31017,
+   31018,
+   31019,
+   31020,
+   31021,
+   31022,
+   31023,
+   31024,
+   31025,
+   31026,
+   31027,
+   31028,
+   31029,
+   31030,
+   31031,
+   31032
+  ],
+  "candidates": 16,
+  "generations": 4,
+  "generation_seeds": 8,
+  "full_generations": 1,
+  "constants": 10,
+  "lanes": 16,
+  "best": 2
+ },
+ "experiments": {
+  "seeds": [
+   32001,
+   32002,
+   32003,
+   32004,
+   32005,
+   32006,
+   32007,
+   32008,
+   32009,
+   32010,
+   32011,
+   32012,
+   32013,
+   32014,
+   32015,
+   32016,
+   32017,
+   32018,
+   32019,
+   32020,
+   32021,
+   32022,
+   32023,
+   32024,
+   32025,
+   32026,
+   32027,
+   32028,
+   32029,
+   32030,
+   32031,
+   32032
+  ],
+  "episodes": 96,
+  "each": 16,
+  "lanes": 16,
+  "revision": 48
+ },
+ "phases": [
+  0,
+  24,
+  48,
+  96,
+  144,
+  192,
+  240,
+  288,
+  336,
+  384,
+  432,
+  480,
+  600,
+  720,
+  960,
+  1440,
+  2400
+ ],
+ "revise": 2,
+ "together": true,
+ "writers": 2,
+ "independent": true,
+ "start": "mix",
+ "pairs": true,
+ "curate": {
+  "most": 3
+ },
+ "pass_rate": 1.0,
+ "score": "butyrate_total",
+ "failure": "failed",
+ "rules": [
+  {
+   "name": "no_clock",
+   "text": "The program keeps no clock of its own. It does not count its calls of act, the decisions, the hours, the days or the results of the panel or of the composition that have arrived, and it does not add up time or ages, in its memory or anywhere else. Nothing that it does may depend on a value that only tells how far the episode has run, because the task gives a controller no clock: with the length of an episode, a count would tell how many decisions are left. What it reads in one observation is allowed, also where it tells something about the time: panel_age and share_age as they are, that share_age is None, and that a panel_age above 23 occurs only after hour 336, which the task says every controller can tell. What a program keeps from one decision to the next is about the reactor, for example earlier readings, averages and trends of them, an estimate of a population or of a reservoir that it works out from its own readings, or the sum of its control errors, or about what it has done, for example the flows it asked for or a flag that a phase of its own has ended. A list of the last readings with a fixed largest length is allowed. A list or a number that grows with every decision or with every sample whatever the reactor does is a count and breaks the rule."
+  },
+  {
+   "name": "own_memory",
+   "text": "The program keeps everything that it remembers in the memory dict that act receives. It keeps nothing in a variable of a module that it changes, in a default argument, in an attribute of a function, in a file or anywhere else outside that dict, so that no episode can learn from another one. Constants of a module that are never changed are allowed."
+  },
+  {
+   "name": "observation_only",
+   "text": "The observation that act receives is the program's only source about the episode. The program reads no file, no environment variable and no clock of the computer, and it draws no random number, so the same readings always give the same actions. It imports nothing of microbesGYM (mgym_engine, mgym_bench), nothing of the plugin (a3_syntgut, bridge) and nothing of soft_control_loop except what a skill of the library needs, and it simulates no model of the reactor with a solver."
+  }
+ ],
+ "budgets": {
+  "dollars": 460.0,
+  "attempts": 40,
+  "episodes": 80,
+  "max_steps": null
+ },
+ "explore": 5,
+ "patience": 3,
+ "prices": {
+  "opus": {
+   "input": 4.0,
+   "output": 20.0,
+   "cached": 0.2
+  },
+  "claude-sonnet-5-5": {
+   "input": 2.0,
+   "output": 10.0,
+   "cached": 0.1
+  },
+  "gemini-4-neon": {
+   "input": 3.0,
+   "output": 15.0,
+   "cached": 0.15
+  },
+  "gemini-4-hydrogen": {
+   "input": 1.5,
+   "output": 7.5,
+   "cached": 0.075
+  },
+  "gemini-4-carbon": {
+   "input": 4.0,
+   "output": 20.0
+  }
+ },
+ "roles": {
+  "coordinator": {
+   "backend": "claude",
+   "model": "opus",
+   "effort": "high",
+   "timeout": 1500
+  },
+  "coders": [
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 36,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 36,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 36,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 36,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 36,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   }
+  ],
+  "skill_agent": {
+   "backend": "claude",
+   "model": "opus",
+   "effort": "high",
+   "timeout": 600
+  }
+ },
+ "checks": "checks.py",
+ "milestones": [
+  {
+   "name": "hold",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 25637.4. This is what the reference setting, 1.087, 0.889 and 0.274 mL/h held for the whole episode (hold_reference), scored on the evaluation seeds, with no failed episode, so the mark asks for a program that does at least as well. The batch check check_hold in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_25750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 25750. The batch check check_reach_25750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_26000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 26000. The batch check check_reach_26000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_26250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 26250. The batch check check_reach_26250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_26500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 26500. The batch check check_reach_26500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_26750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 26750. The batch check check_reach_26750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_27000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 27000. The batch check check_reach_27000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_27250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 27250. The batch check check_reach_27250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_27500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 27500. The batch check check_reach_27500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_27750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 27750. The batch check check_reach_27750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_28000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 28000. The batch check check_reach_28000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_28250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 28250. The batch check check_reach_28250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_28500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 28500. The batch check check_reach_28500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_28750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 28750. The batch check check_reach_28750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_29000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 29000. The batch check check_reach_29000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_29250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 29250. The batch check check_reach_29250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_29500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 29500. The batch check check_reach_29500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_29750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 29750. The batch check check_reach_29750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_30000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 30000. The batch check check_reach_30000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_30250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 30250. The batch check check_reach_30250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_30500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 30500. The batch check check_reach_30500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_30750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 30750. The batch check check_reach_30750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_31000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 31000. The batch check check_reach_31000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_31250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 31250. The batch check check_reach_31250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_31500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 31500. The batch check check_reach_31500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_31750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 31750. The batch check check_reach_31750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_32000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 32000. The batch check check_reach_32000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_32250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 32250. The batch check check_reach_32250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_32500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 32500. The batch check check_reach_32500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_32750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 32750. The batch check check_reach_32750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_33000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 33000. The batch check check_reach_33000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_33250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 33250. The batch check check_reach_33250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_33500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 33500. The batch check check_reach_33500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_33750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 33750. The batch check check_reach_33750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_34000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 34000. The batch check check_reach_34000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_34250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 34250. The batch check check_reach_34250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_34500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 34500. The batch check check_reach_34500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_34750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 34750. The batch check check_reach_34750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_35000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 35000. The batch check check_reach_35000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_35250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 35250. The batch check check_reach_35250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_35500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 35500. The batch check check_reach_35500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_35750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 35750. The batch check check_reach_35750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_36000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 36000. The batch check check_reach_36000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_36250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 36250. The batch check check_reach_36250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_36500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 36500. The batch check check_reach_36500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_36750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 36750. The batch check check_reach_36750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_37000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 37000. The batch check check_reach_37000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_37250",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 37250. The batch check check_reach_37250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_37500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 37500. The batch check check_reach_37500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_37750",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 37750. The batch check check_reach_37750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_38000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 38000. The batch check check_reach_38000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_60000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 60000. The batch check check_reach_60000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_62500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 62500. The batch check check_reach_62500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_65000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 65000. The batch check check_reach_65000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_67500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 67500. The batch check check_reach_67500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_70000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 70000. The batch check check_reach_70000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_72500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 72500. The batch check check_reach_72500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_75000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 75000. The batch check check_reach_75000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_77500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 77500. The batch check check_reach_77500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_80000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 80000. The batch check check_reach_80000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_82500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 82500. The batch check check_reach_82500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_85000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 85000. The batch check check_reach_85000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_87500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 87500. The batch check check_reach_87500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_90000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 90000. The batch check check_reach_90000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_92500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 92500. The batch check check_reach_92500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_95000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 95000. The batch check check_reach_95000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_97500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 97500. The batch check check_reach_97500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_100000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 100000. The batch check check_reach_100000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_102500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 102500. The batch check check_reach_102500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_105000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 105000. The batch check check_reach_105000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_107500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 107500. The batch check check_reach_107500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_110000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 110000. The batch check check_reach_110000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_112500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 112500. The batch check check_reach_112500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_115000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 115000. The batch check check_reach_115000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_117500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 117500. The batch check check_reach_117500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_120000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 120000. The batch check check_reach_120000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_122500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 122500. The batch check check_reach_122500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_125000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 125000. The batch check check_reach_125000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_127500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 127500. The batch check check_reach_127500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_130000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 130000. The batch check check_reach_130000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_132500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 132500. The batch check check_reach_132500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_135000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 135000. The batch check check_reach_135000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_137500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 137500. The batch check check_reach_137500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_140000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 140000. The batch check check_reach_140000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_142500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 142500. The batch check check_reach_142500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_145000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 145000. The batch check check_reach_145000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_147500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 147500. The batch check check_reach_147500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_150000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 150000. The batch check check_reach_150000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_152500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 152500. The batch check check_reach_152500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_155000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 155000. The batch check check_reach_155000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_157500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 157500. The batch check check_reach_157500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_160000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 160000. The batch check check_reach_160000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_162500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 162500. The batch check check_reach_162500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_165000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 165000. The batch check check_reach_165000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_167500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 167500. The batch check check_reach_167500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_170000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 170000. The batch check check_reach_170000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_172500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 172500. The batch check check_reach_172500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_175000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 175000. The batch check check_reach_175000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_177500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 177500. The batch check check_reach_177500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_180000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 180000. The batch check check_reach_180000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_182500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 182500. The batch check check_reach_182500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_185000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 185000. The batch check check_reach_185000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_187500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 187500. The batch check check_reach_187500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_190000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 190000. The batch check check_reach_190000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_192500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 192500. The batch check check_reach_192500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_195000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 195000. The batch check check_reach_195000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_197500",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 197500. The batch check check_reach_197500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_200000",
+   "description": "No evaluation episode failed, and the mean score (butyrate_total, umol) over the evaluation episodes is at least 200000. The batch check check_reach_200000 in the checks file tests it.",
+   "subgoals": []
+  }
+ ]
+}

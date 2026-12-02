@@ -1,0 +1,1026 @@
+{
+ "task": {
+  "id": "a3_syntgut/three_pump",
+  "sha256": "0e536eab0032ce74a86c412891ada11fd6dde0a6fcb243679012efc8056703b0"
+ },
+ "microbesgym": {
+  "commit": "43491a58d070ca1868eedc6633b2f796da0f30ba",
+  "differs_from_commit": false
+ },
+ "split": "training",
+ "seeds": [
+  6001,
+  6002,
+  6003,
+  6004,
+  6005,
+  6006,
+  6007,
+  6008,
+  6009,
+  6010,
+  6011,
+  6012,
+  6013,
+  6014,
+  6015,
+  6016,
+  6017,
+  6018,
+  6019,
+  6020,
+  6021,
+  6022,
+  6023,
+  6024,
+  6025,
+  6026,
+  6027,
+  6028,
+  6029,
+  6030,
+  6031,
+  6032,
+  6033,
+  6034,
+  6035,
+  6036,
+  6037,
+  6038,
+  6039,
+  6040,
+  6041,
+  6042,
+  6043,
+  6044,
+  6045,
+  6046,
+  6047,
+  6048,
+  6049,
+  6050,
+  6051,
+  6052,
+  6053,
+  6054,
+  6055,
+  6056,
+  6057,
+  6058,
+  6059,
+  6060,
+  6061,
+  6062,
+  6063,
+  6064,
+  6065,
+  6066,
+  6067,
+  6068,
+  6069,
+  6070,
+  6071,
+  6072,
+  6073,
+  6074,
+  6075,
+  6076,
+  6077,
+  6078,
+  6079,
+  6080,
+  6081,
+  6082,
+  6083,
+  6084,
+  6085,
+  6086,
+  6087,
+  6088,
+  6089,
+  6090,
+  6091,
+  6092,
+  6093,
+  6094,
+  6095,
+  6096,
+  6097,
+  6098,
+  6099,
+  6100
+ ],
+ "backend": "jax",
+ "played": {
+  "kind": "program",
+  "path": "runs/run_1/attempts/026",
+  "sha256": "2b42a17c2cab3a4e7739aa125f3f1b096a27c1a03a966b3c5c6e54138409a98c"
+ },
+ "episodes": [
+  {
+   "seed": 6001,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69714.72497625291
+   }
+  },
+  {
+   "seed": 6002,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70514.028514059
+   }
+  },
+  {
+   "seed": 6003,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 66385.36862947856
+   }
+  },
+  {
+   "seed": 6004,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 64377.8113969016
+   }
+  },
+  {
+   "seed": 6005,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71761.74331074463
+   }
+  },
+  {
+   "seed": 6006,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71570.16138273776
+   }
+  },
+  {
+   "seed": 6007,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71167.7476943996
+   }
+  },
+  {
+   "seed": 6008,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 73635.0092572556
+   }
+  },
+  {
+   "seed": 6009,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68678.74365589982
+   }
+  },
+  {
+   "seed": 6010,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70691.91495461694
+   }
+  },
+  {
+   "seed": 6011,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69617.42614847375
+   }
+  },
+  {
+   "seed": 6012,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 67342.65512512467
+   }
+  },
+  {
+   "seed": 6013,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 67726.47578236209
+   }
+  },
+  {
+   "seed": 6014,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71119.14008092434
+   }
+  },
+  {
+   "seed": 6015,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71673.31637596076
+   }
+  },
+  {
+   "seed": 6016,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70501.88572253891
+   }
+  },
+  {
+   "seed": 6017,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 65749.27031266247
+   }
+  },
+  {
+   "seed": 6018,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71375.72801536978
+   }
+  },
+  {
+   "seed": 6019,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70748.05515051448
+   }
+  },
+  {
+   "seed": 6020,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 72020.47776929796
+   }
+  },
+  {
+   "seed": 6021,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69857.68705214074
+   }
+  },
+  {
+   "seed": 6022,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69045.30634935986
+   }
+  },
+  {
+   "seed": 6023,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71345.72536974945
+   }
+  },
+  {
+   "seed": 6024,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69065.67229903702
+   }
+  },
+  {
+   "seed": 6025,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69526.21294138124
+   }
+  },
+  {
+   "seed": 6026,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70997.26126243554
+   }
+  },
+  {
+   "seed": 6027,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 62704.83313470687
+   }
+  },
+  {
+   "seed": 6028,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 72545.49810865671
+   }
+  },
+  {
+   "seed": 6029,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 66308.09186273746
+   }
+  },
+  {
+   "seed": 6030,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68069.55066471528
+   }
+  },
+  {
+   "seed": 6031,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 66526.69533136321
+   }
+  },
+  {
+   "seed": 6032,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 63113.21453421544
+   }
+  },
+  {
+   "seed": 6033,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 66803.66542299959
+   }
+  },
+  {
+   "seed": 6034,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 73916.37947391903
+   }
+  },
+  {
+   "seed": 6035,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69773.58334126855
+   }
+  },
+  {
+   "seed": 6036,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 64011.86578620441
+   }
+  },
+  {
+   "seed": 6037,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 67378.27672457228
+   }
+  },
+  {
+   "seed": 6038,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70228.79545911314
+   }
+  },
+  {
+   "seed": 6039,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 64127.202241721425
+   }
+  },
+  {
+   "seed": 6040,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69104.79163221963
+   }
+  },
+  {
+   "seed": 6041,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 72867.56181608504
+   }
+  },
+  {
+   "seed": 6042,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 65322.87633083525
+   }
+  },
+  {
+   "seed": 6043,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69796.169130999
+   }
+  },
+  {
+   "seed": 6044,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 66257.58170545976
+   }
+  },
+  {
+   "seed": 6045,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 72808.5837221648
+   }
+  },
+  {
+   "seed": 6046,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68891.58295180177
+   }
+  },
+  {
+   "seed": 6047,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 74679.80795740843
+   }
+  },
+  {
+   "seed": 6048,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 65535.66426472998
+   }
+  },
+  {
+   "seed": 6049,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69084.92215573581
+   }
+  },
+  {
+   "seed": 6050,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 66233.64121339115
+   }
+  },
+  {
+   "seed": 6051,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 65817.68832925124
+   }
+  },
+  {
+   "seed": 6052,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 66826.36803185924
+   }
+  },
+  {
+   "seed": 6053,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68644.21375953205
+   }
+  },
+  {
+   "seed": 6054,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68127.34595239534
+   }
+  },
+  {
+   "seed": 6055,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 62386.86140751553
+   }
+  },
+  {
+   "seed": 6056,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70723.73455540705
+   }
+  },
+  {
+   "seed": 6057,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69885.64523722733
+   }
+  },
+  {
+   "seed": 6058,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 63429.10964631186
+   }
+  },
+  {
+   "seed": 6059,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70813.26173986755
+   }
+  },
+  {
+   "seed": 6060,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 75307.75128096112
+   }
+  },
+  {
+   "seed": 6061,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71072.9140863812
+   }
+  },
+  {
+   "seed": 6062,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 67430.57210848501
+   }
+  },
+  {
+   "seed": 6063,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 66848.69747532379
+   }
+  },
+  {
+   "seed": 6064,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 67397.90243728906
+   }
+  },
+  {
+   "seed": 6065,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68584.98841079253
+   }
+  },
+  {
+   "seed": 6066,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 73888.275521365
+   }
+  },
+  {
+   "seed": 6067,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69840.9778846315
+   }
+  },
+  {
+   "seed": 6068,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71176.19313123365
+   }
+  },
+  {
+   "seed": 6069,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 72575.75775913669
+   }
+  },
+  {
+   "seed": 6070,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 64671.4355143501
+   }
+  },
+  {
+   "seed": 6071,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71767.45253504685
+   }
+  },
+  {
+   "seed": 6072,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 63866.85497998058
+   }
+  },
+  {
+   "seed": 6073,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 74449.87883621336
+   }
+  },
+  {
+   "seed": 6074,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68468.183122361
+   }
+  },
+  {
+   "seed": 6075,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70394.71829264364
+   }
+  },
+  {
+   "seed": 6076,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70365.43060193208
+   }
+  },
+  {
+   "seed": 6077,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68149.74022592446
+   }
+  },
+  {
+   "seed": 6078,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71877.88988406808
+   }
+  },
+  {
+   "seed": 6079,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 65723.32981320593
+   }
+  },
+  {
+   "seed": 6080,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 72806.53968981741
+   }
+  },
+  {
+   "seed": 6081,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 74043.16371598131
+   }
+  },
+  {
+   "seed": 6082,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69077.03623527272
+   }
+  },
+  {
+   "seed": 6083,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70787.79333861632
+   }
+  },
+  {
+   "seed": 6084,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 72534.22670435552
+   }
+  },
+  {
+   "seed": 6085,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 72029.04932824564
+   }
+  },
+  {
+   "seed": 6086,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68091.28799735587
+   }
+  },
+  {
+   "seed": 6087,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71236.31008069053
+   }
+  },
+  {
+   "seed": 6088,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70766.84096770083
+   }
+  },
+  {
+   "seed": 6089,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69730.46009420449
+   }
+  },
+  {
+   "seed": 6090,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 63688.51761198359
+   }
+  },
+  {
+   "seed": 6091,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70045.00935425445
+   }
+  },
+  {
+   "seed": 6092,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 64566.75097908611
+   }
+  },
+  {
+   "seed": 6093,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 72495.77210735012
+   }
+  },
+  {
+   "seed": 6094,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 73595.14000778118
+   }
+  },
+  {
+   "seed": 6095,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 71088.30047963452
+   }
+  },
+  {
+   "seed": 6096,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 73820.75158546431
+   }
+  },
+  {
+   "seed": 6097,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 70335.68638219466
+   }
+  },
+  {
+   "seed": 6098,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69222.60202277476
+   }
+  },
+  {
+   "seed": 6099,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 69057.01325834994
+   }
+  },
+  {
+   "seed": 6100,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 2400,
+   "metrics": {
+    "butyrate_total": 68590.309099307
+   }
+  }
+ ],
+ "mean": {
+  "butyrate_total": 69304.22118097817
+ },
+ "failed": 0,
+ "seconds": 227.1
+}
