@@ -1,0 +1,1834 @@
+{
+ "task": {
+  "id": "a4_moncks/coexist",
+  "sha256": "7533793067d9d26c172e285cc27a82022a7b76c592ce3078f41f83f0a06d517f"
+ },
+ "microbesgym": {
+  "commit": "43491a58d070ca1868eedc6633b2f796da0f30ba",
+  "differs_from_commit": false
+ },
+ "split": "training",
+ "seeds": [
+  6001,
+  6002,
+  6003,
+  6004,
+  6005,
+  6006,
+  6007,
+  6008,
+  6009,
+  6010,
+  6011,
+  6012,
+  6013,
+  6014,
+  6015,
+  6016,
+  6017,
+  6018,
+  6019,
+  6020,
+  6021,
+  6022,
+  6023,
+  6024,
+  6025,
+  6026,
+  6027,
+  6028,
+  6029,
+  6030,
+  6031,
+  6032,
+  6033,
+  6034,
+  6035,
+  6036,
+  6037,
+  6038,
+  6039,
+  6040,
+  6041,
+  6042,
+  6043,
+  6044,
+  6045,
+  6046,
+  6047,
+  6048,
+  6049,
+  6050,
+  6051,
+  6052,
+  6053,
+  6054,
+  6055,
+  6056,
+  6057,
+  6058,
+  6059,
+  6060,
+  6061,
+  6062,
+  6063,
+  6064,
+  6065,
+  6066,
+  6067,
+  6068,
+  6069,
+  6070,
+  6071,
+  6072,
+  6073,
+  6074,
+  6075,
+  6076,
+  6077,
+  6078,
+  6079,
+  6080,
+  6081,
+  6082,
+  6083,
+  6084,
+  6085,
+  6086,
+  6087,
+  6088,
+  6089,
+  6090,
+  6091,
+  6092,
+  6093,
+  6094,
+  6095,
+  6096,
+  6097,
+  6098,
+  6099,
+  6100
+ ],
+ "backend": "jax",
+ "played": {
+  "kind": "program",
+  "path": "runs/run_1/attempts/029",
+  "sha256": "5acacd4f6a0f8bc88ac2d3280a208bd8d7e5ad82ef7811b8ab73326f0cbf59b4"
+ },
+ "episodes": [
+  {
+   "seed": 6001,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2693464694636265,
+    "harvest": 0.2693464694636265,
+    "harvest_ecoli": 0.21967696352582133,
+    "harvest_yeast": 0.04966950593780512,
+    "lowest_ecoli": 1.1204558251261847,
+    "lowest_yeast": 0.4134988103410697,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6002,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26950963668568506,
+    "harvest": 0.26950963668568506,
+    "harvest_ecoli": 0.21903931944372623,
+    "harvest_yeast": 0.05047031724195879,
+    "lowest_ecoli": 1.5848878319145032,
+    "lowest_yeast": 0.4045243370859677,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000033
+   }
+  },
+  {
+   "seed": 6003,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2684527757301686,
+    "harvest": 0.2684527757301686,
+    "harvest_ecoli": 0.2222304061412783,
+    "harvest_yeast": 0.04622236958889036,
+    "lowest_ecoli": 1.423840588192459,
+    "lowest_yeast": 0.40327527680701647,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000023
+   }
+  },
+  {
+   "seed": 6004,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27809927047719185,
+    "harvest": 0.27809927047719185,
+    "harvest_ecoli": 0.2324588506519421,
+    "harvest_yeast": 0.04564041982524974,
+    "lowest_ecoli": 2.6983820084523686,
+    "lowest_yeast": 0.3679855840382464,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000023
+   }
+  },
+  {
+   "seed": 6005,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26663007007611106,
+    "harvest": 0.26663007007611106,
+    "harvest_ecoli": 0.22568487097294812,
+    "harvest_yeast": 0.04094519910316293,
+    "lowest_ecoli": 2.0983446638888306,
+    "lowest_yeast": 0.33697527905859515,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000012
+   }
+  },
+  {
+   "seed": 6006,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2744117711250871,
+    "harvest": 0.2744117711250871,
+    "harvest_ecoli": 0.22116072797233852,
+    "harvest_yeast": 0.05325104315274857,
+    "lowest_ecoli": 1.3356651475539623,
+    "lowest_yeast": 0.46913519587798386,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6007,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2773252801022492,
+    "harvest": 0.2773252801022492,
+    "harvest_ecoli": 0.22183628945338327,
+    "harvest_yeast": 0.05548899064886594,
+    "lowest_ecoli": 2.3686559494917963,
+    "lowest_yeast": 0.40979233865879083,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6008,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2619452418923056,
+    "harvest": 0.2619452418923056,
+    "harvest_ecoli": 0.21832119012895904,
+    "harvest_yeast": 0.04362405176334655,
+    "lowest_ecoli": 1.2516710975967205,
+    "lowest_yeast": 0.334254923455216,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6009,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.268005005781498,
+    "harvest": 0.268005005781498,
+    "harvest_ecoli": 0.22396045349246696,
+    "harvest_yeast": 0.044044552289031064,
+    "lowest_ecoli": 1.7867188753186558,
+    "lowest_yeast": 0.3842847410551454,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000001
+   }
+  },
+  {
+   "seed": 6010,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.24036623878693555,
+    "harvest": 0.24036623878693555,
+    "harvest_ecoli": 0.2033108814438998,
+    "harvest_yeast": 0.037055357343035736,
+    "lowest_ecoli": 1.163474246050968,
+    "lowest_yeast": 0.27853026959279287,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 8.916122670854868
+   }
+  },
+  {
+   "seed": 6011,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26313247355571145,
+    "harvest": 0.26313247355571145,
+    "harvest_ecoli": 0.21874983754513472,
+    "harvest_yeast": 0.04438263601057676,
+    "lowest_ecoli": 0.9848945010926465,
+    "lowest_yeast": 0.26776441233016357,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000009
+   }
+  },
+  {
+   "seed": 6012,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27601390402096093,
+    "harvest": 0.27601390402096093,
+    "harvest_ecoli": 0.2304085468071022,
+    "harvest_yeast": 0.045605357213858694,
+    "lowest_ecoli": 2.377594461511752,
+    "lowest_yeast": 0.31504599945528017,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000025
+   }
+  },
+  {
+   "seed": 6013,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2596365831977999,
+    "harvest": 0.2596365831977999,
+    "harvest_ecoli": 0.21958050570187485,
+    "harvest_yeast": 0.0400560774959251,
+    "lowest_ecoli": 2.459174022072366,
+    "lowest_yeast": 0.26531330069339487,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.166211467697249
+   }
+  },
+  {
+   "seed": 6014,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2680614039991108,
+    "harvest": 0.2680614039991108,
+    "harvest_ecoli": 0.2260846671251754,
+    "harvest_yeast": 0.04197673687393547,
+    "lowest_ecoli": 2.13391789269557,
+    "lowest_yeast": 0.35123156559272944,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000007
+   }
+  },
+  {
+   "seed": 6015,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26321002381220227,
+    "harvest": 0.26321002381220227,
+    "harvest_ecoli": 0.22016881145425923,
+    "harvest_yeast": 0.04304121235794303,
+    "lowest_ecoli": 1.229579792144882,
+    "lowest_yeast": 0.3245066924929849,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000017
+   }
+  },
+  {
+   "seed": 6016,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27103069049532214,
+    "harvest": 0.27103069049532214,
+    "harvest_ecoli": 0.22652590753878224,
+    "harvest_yeast": 0.04450478295653989,
+    "lowest_ecoli": 1.0649559231319476,
+    "lowest_yeast": 0.32007721022805274,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000035
+   }
+  },
+  {
+   "seed": 6017,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2690396660537665,
+    "harvest": 0.2690396660537665,
+    "harvest_ecoli": 0.21655544464579818,
+    "harvest_yeast": 0.0524842214079683,
+    "lowest_ecoli": 1.116676853975352,
+    "lowest_yeast": 0.398075345700082,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000002
+   }
+  },
+  {
+   "seed": 6018,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2621905028642711,
+    "harvest": 0.2621905028642711,
+    "harvest_ecoli": 0.22520620295414687,
+    "harvest_yeast": 0.03698429991012425,
+    "lowest_ecoli": 1.2910733027049162,
+    "lowest_yeast": 0.2646659203777784,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000037
+   }
+  },
+  {
+   "seed": 6019,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27445767240325225,
+    "harvest": 0.27445767240325225,
+    "harvest_ecoli": 0.220653366802428,
+    "harvest_yeast": 0.053804305600824304,
+    "lowest_ecoli": 2.30252047703158,
+    "lowest_yeast": 0.48328127847893937,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6020,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2748928892677295,
+    "harvest": 0.2748928892677295,
+    "harvest_ecoli": 0.22302930984299285,
+    "harvest_yeast": 0.05186357942473663,
+    "lowest_ecoli": 2.37910574929245,
+    "lowest_yeast": 0.3872966911263168,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000021
+   }
+  },
+  {
+   "seed": 6021,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2314064332624272,
+    "harvest": 0.2314064332624272,
+    "harvest_ecoli": 0.1996378754626771,
+    "harvest_yeast": 0.0317685577997501,
+    "lowest_ecoli": 1.796806216005248,
+    "lowest_yeast": 0.26848659928539553,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 8.523360766889493
+   }
+  },
+  {
+   "seed": 6022,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2368592156149933,
+    "harvest": 0.2368592156149933,
+    "harvest_ecoli": 0.2014788696164152,
+    "harvest_yeast": 0.0353803459985781,
+    "lowest_ecoli": 1.0621944514623571,
+    "lowest_yeast": 0.2725755739137251,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 8.800465979211097
+   }
+  },
+  {
+   "seed": 6023,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2613836206438515,
+    "harvest": 0.2613836206438515,
+    "harvest_ecoli": 0.21494818198379034,
+    "harvest_yeast": 0.046435438660061196,
+    "lowest_ecoli": 0.9069743476732418,
+    "lowest_yeast": 0.3326938253791796,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000003
+   }
+  },
+  {
+   "seed": 6024,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27070216708084327,
+    "harvest": 0.27070216708084327,
+    "harvest_ecoli": 0.22479932111498102,
+    "harvest_yeast": 0.04590284596586225,
+    "lowest_ecoli": 2.048574918860899,
+    "lowest_yeast": 0.3890076860624448,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000016
+   }
+  },
+  {
+   "seed": 6025,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26654087823848527,
+    "harvest": 0.26654087823848527,
+    "harvest_ecoli": 0.22397576662686677,
+    "harvest_yeast": 0.042565111611618536,
+    "lowest_ecoli": 1.719912131822587,
+    "lowest_yeast": 0.3498227576991206,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000016
+   }
+  },
+  {
+   "seed": 6026,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26767198222624966,
+    "harvest": 0.26767198222624966,
+    "harvest_ecoli": 0.21773911988957323,
+    "harvest_yeast": 0.049932862336676445,
+    "lowest_ecoli": 1.494883111857127,
+    "lowest_yeast": 0.4210362478425853,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000023
+   }
+  },
+  {
+   "seed": 6027,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26897123506791903,
+    "harvest": 0.26897123506791903,
+    "harvest_ecoli": 0.2213469545452647,
+    "harvest_yeast": 0.0476242805226543,
+    "lowest_ecoli": 1.2272287342119133,
+    "lowest_yeast": 0.39512300350196067,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000002
+   }
+  },
+  {
+   "seed": 6028,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2649445102515555,
+    "harvest": 0.2649445102515555,
+    "harvest_ecoli": 0.21866289083361262,
+    "harvest_yeast": 0.046281619417942885,
+    "lowest_ecoli": 1.4950303466188934,
+    "lowest_yeast": 0.3823837168096748,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000025
+   }
+  },
+  {
+   "seed": 6029,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2696355272289456,
+    "harvest": 0.2696355272289456,
+    "harvest_ecoli": 0.22653020997333148,
+    "harvest_yeast": 0.04310531725561412,
+    "lowest_ecoli": 1.7831352575736532,
+    "lowest_yeast": 0.26895255037787263,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.599993282442398
+   }
+  },
+  {
+   "seed": 6030,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26347415996162177,
+    "harvest": 0.26347415996162177,
+    "harvest_ecoli": 0.21810338888291098,
+    "harvest_yeast": 0.04537077107871082,
+    "lowest_ecoli": 0.9893332712766676,
+    "lowest_yeast": 0.26933433352003183,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.599442808879475
+   }
+  },
+  {
+   "seed": 6031,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2794740376002339,
+    "harvest": 0.2794740376002339,
+    "harvest_ecoli": 0.212561313758443,
+    "harvest_yeast": 0.0669127238417909,
+    "lowest_ecoli": 1.771068435216442,
+    "lowest_yeast": 0.5971477510460237,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6032,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2711380914381146,
+    "harvest": 0.2711380914381146,
+    "harvest_ecoli": 0.2207462633003389,
+    "harvest_yeast": 0.050391828137775735,
+    "lowest_ecoli": 1.334805262772876,
+    "lowest_yeast": 0.4303933443329113,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000025
+   }
+  },
+  {
+   "seed": 6033,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2750110342336163,
+    "harvest": 0.2750110342336163,
+    "harvest_ecoli": 0.20906768290868477,
+    "harvest_yeast": 0.06594335132493152,
+    "lowest_ecoli": 1.2544370947783645,
+    "lowest_yeast": 0.59438959897312,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6034,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2437261647225553,
+    "harvest": 0.2437261647225553,
+    "harvest_ecoli": 0.2068918014865253,
+    "harvest_yeast": 0.036834363236029954,
+    "lowest_ecoli": 1.3694969950871307,
+    "lowest_yeast": 0.25481997144452295,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.06055536700464
+   }
+  },
+  {
+   "seed": 6035,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2693430965862619,
+    "harvest": 0.2693430965862619,
+    "harvest_ecoli": 0.21401310496350565,
+    "harvest_yeast": 0.05532999162275625,
+    "lowest_ecoli": 1.2375768342436866,
+    "lowest_yeast": 0.45396183250321787,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000033
+   }
+  },
+  {
+   "seed": 6036,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27533851250520075,
+    "harvest": 0.27533851250520075,
+    "harvest_ecoli": 0.2257457609587156,
+    "harvest_yeast": 0.0495927515464852,
+    "lowest_ecoli": 1.9546515927785624,
+    "lowest_yeast": 0.4272868751018663,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000032
+   }
+  },
+  {
+   "seed": 6037,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27649052929981943,
+    "harvest": 0.27649052929981943,
+    "harvest_ecoli": 0.22912071008196166,
+    "harvest_yeast": 0.047369819217857746,
+    "lowest_ecoli": 2.4452209892727454,
+    "lowest_yeast": 0.3213278526665378,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000016
+   }
+  },
+  {
+   "seed": 6038,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26401022071986346,
+    "harvest": 0.26401022071986346,
+    "harvest_ecoli": 0.216034425329837,
+    "harvest_yeast": 0.047975795390026436,
+    "lowest_ecoli": 0.9195046546578703,
+    "lowest_yeast": 0.3278356777134562,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000012
+   }
+  },
+  {
+   "seed": 6039,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27212926820035305,
+    "harvest": 0.27212926820035305,
+    "harvest_ecoli": 0.22124047128254568,
+    "harvest_yeast": 0.050888796917807344,
+    "lowest_ecoli": 1.3900577671059593,
+    "lowest_yeast": 0.41189063349399513,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000023
+   }
+  },
+  {
+   "seed": 6040,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27808396197155266,
+    "harvest": 0.27808396197155266,
+    "harvest_ecoli": 0.21800456338664642,
+    "harvest_yeast": 0.06007939858490621,
+    "lowest_ecoli": 2.0137251562894782,
+    "lowest_yeast": 0.49725853690103383,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000003
+   }
+  },
+  {
+   "seed": 6041,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.270575699018181,
+    "harvest": 0.270575699018181,
+    "harvest_ecoli": 0.22546647846833995,
+    "harvest_yeast": 0.04510922054984103,
+    "lowest_ecoli": 2.4013476845783472,
+    "lowest_yeast": 0.3565305543790543,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6042,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2706824763070765,
+    "harvest": 0.2706824763070765,
+    "harvest_ecoli": 0.2304029934208234,
+    "harvest_yeast": 0.04027948288625308,
+    "lowest_ecoli": 2.644830830948525,
+    "lowest_yeast": 0.27816632364037774,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.448470434068449
+   }
+  },
+  {
+   "seed": 6043,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2690036561732267,
+    "harvest": 0.2690036561732267,
+    "harvest_ecoli": 0.22058404615752236,
+    "harvest_yeast": 0.048419610015704356,
+    "lowest_ecoli": 1.6787201552404334,
+    "lowest_yeast": 0.4262960610721983,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000002
+   }
+  },
+  {
+   "seed": 6044,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2716264865869569,
+    "harvest": 0.2716264865869569,
+    "harvest_ecoli": 0.22033487019794765,
+    "harvest_yeast": 0.0512916163890092,
+    "lowest_ecoli": 1.3895571793124724,
+    "lowest_yeast": 0.3693015964596235,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000035
+   }
+  },
+  {
+   "seed": 6045,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2330601985543171,
+    "harvest": 0.2330601985543171,
+    "harvest_ecoli": 0.20176280315319062,
+    "harvest_yeast": 0.031297395401126436,
+    "lowest_ecoli": 1.9824547192173956,
+    "lowest_yeast": 0.27595069425694496,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 8.595274153435572
+   }
+  },
+  {
+   "seed": 6046,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2687155870383857,
+    "harvest": 0.2687155870383857,
+    "harvest_ecoli": 0.23167157292777046,
+    "harvest_yeast": 0.03704401411061527,
+    "lowest_ecoli": 1.8255568159373916,
+    "lowest_yeast": 0.2614970658040928,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000012
+   }
+  },
+  {
+   "seed": 6047,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26569720104469396,
+    "harvest": 0.26569720104469396,
+    "harvest_ecoli": 0.2215869173765121,
+    "harvest_yeast": 0.04411028366818186,
+    "lowest_ecoli": 1.80668968618648,
+    "lowest_yeast": 0.2859840449722235,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000023
+   }
+  },
+  {
+   "seed": 6048,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27111662223381583,
+    "harvest": 0.27111662223381583,
+    "harvest_ecoli": 0.2164258339425335,
+    "harvest_yeast": 0.054690788291282315,
+    "lowest_ecoli": 1.1478764941127562,
+    "lowest_yeast": 0.3623895950371319,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000035
+   }
+  },
+  {
+   "seed": 6049,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26388941674167493,
+    "harvest": 0.26388941674167493,
+    "harvest_ecoli": 0.21672037922193704,
+    "harvest_yeast": 0.04716903751973789,
+    "lowest_ecoli": 0.916263210539704,
+    "lowest_yeast": 0.377736322865372,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6050,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27830217937071766,
+    "harvest": 0.27830217937071766,
+    "harvest_ecoli": 0.22362363096922158,
+    "harvest_yeast": 0.054678548401496045,
+    "lowest_ecoli": 2.175742144313303,
+    "lowest_yeast": 0.41825381005491025,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000032
+   }
+  },
+  {
+   "seed": 6051,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26087992354187073,
+    "harvest": 0.26087992354187073,
+    "harvest_ecoli": 0.22164413131109323,
+    "harvest_yeast": 0.03923579223077751,
+    "lowest_ecoli": 1.13217018849152,
+    "lowest_yeast": 0.2759981598403129,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.50999698625076
+   }
+  },
+  {
+   "seed": 6052,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2699791303586206,
+    "harvest": 0.2699791303586206,
+    "harvest_ecoli": 0.21914620811513746,
+    "harvest_yeast": 0.05083292224348312,
+    "lowest_ecoli": 1.31147123276169,
+    "lowest_yeast": 0.393233688548902,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6053,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.23602123693499982,
+    "harvest": 0.23602123693499982,
+    "harvest_ecoli": 0.2014919943678165,
+    "harvest_yeast": 0.03452924256718331,
+    "lowest_ecoli": 1.1458382901195954,
+    "lowest_yeast": 0.2663829388627907,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 8.775562084718947
+   }
+  },
+  {
+   "seed": 6054,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26250849679433264,
+    "harvest": 0.26250849679433264,
+    "harvest_ecoli": 0.2256292823823804,
+    "harvest_yeast": 0.03687921441195221,
+    "lowest_ecoli": 2.0125304897587712,
+    "lowest_yeast": 0.2672391562502599,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.453126794526222
+   }
+  },
+  {
+   "seed": 6055,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26969314288377483,
+    "harvest": 0.26969314288377483,
+    "harvest_ecoli": 0.22800238850334287,
+    "harvest_yeast": 0.04169075438043197,
+    "lowest_ecoli": 1.595766576178213,
+    "lowest_yeast": 0.34697337298080166,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000002
+   }
+  },
+  {
+   "seed": 6056,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2681529269619065,
+    "harvest": 0.2681529269619065,
+    "harvest_ecoli": 0.21118424918252873,
+    "harvest_yeast": 0.05696867777937775,
+    "lowest_ecoli": 1.2906674146643557,
+    "lowest_yeast": 0.5729350103558807,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000035
+   }
+  },
+  {
+   "seed": 6057,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2721180198434642,
+    "harvest": 0.2721180198434642,
+    "harvest_ecoli": 0.23069262823837963,
+    "harvest_yeast": 0.04142539160508453,
+    "lowest_ecoli": 2.6406793405108844,
+    "lowest_yeast": 0.3488205316909844,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000002
+   }
+  },
+  {
+   "seed": 6058,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27530317822538736,
+    "harvest": 0.27530317822538736,
+    "harvest_ecoli": 0.22116508650832217,
+    "harvest_yeast": 0.05413809171706518,
+    "lowest_ecoli": 1.6737960061628825,
+    "lowest_yeast": 0.47394858688950375,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000025
+   }
+  },
+  {
+   "seed": 6059,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2618548994087058,
+    "harvest": 0.2618548994087058,
+    "harvest_ecoli": 0.2163931110653294,
+    "harvest_yeast": 0.04546178834337638,
+    "lowest_ecoli": 0.9827049129062354,
+    "lowest_yeast": 0.3283982749947149,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000023
+   }
+  },
+  {
+   "seed": 6060,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.25667920754175455,
+    "harvest": 0.25667920754175455,
+    "harvest_ecoli": 0.21809632049350444,
+    "harvest_yeast": 0.03858288704825014,
+    "lowest_ecoli": 1.1675524727708047,
+    "lowest_yeast": 0.267599093145705,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.559939585462654
+   }
+  },
+  {
+   "seed": 6061,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.21090470304253087,
+    "harvest": 0.21090470304253087,
+    "harvest_ecoli": 0.17967783494025588,
+    "harvest_yeast": 0.03122686810227499,
+    "lowest_ecoli": 1.9989404994255466,
+    "lowest_yeast": 0.27518320714845895,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 7.774078122509302
+   }
+  },
+  {
+   "seed": 6062,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27278467273006823,
+    "harvest": 0.27278467273006823,
+    "harvest_ecoli": 0.23522655970429357,
+    "harvest_yeast": 0.03755811302577469,
+    "lowest_ecoli": 2.7710378064833425,
+    "lowest_yeast": 0.26378772925789673,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000033
+   }
+  },
+  {
+   "seed": 6063,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2696057934616092,
+    "harvest": 0.2696057934616092,
+    "harvest_ecoli": 0.21370273586121527,
+    "harvest_yeast": 0.05590305760039396,
+    "lowest_ecoli": 1.0015647012587903,
+    "lowest_yeast": 0.41272677365351085,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000026
+   }
+  },
+  {
+   "seed": 6064,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26633996916192965,
+    "harvest": 0.26633996916192965,
+    "harvest_ecoli": 0.22763962930199932,
+    "harvest_yeast": 0.03870033985993032,
+    "lowest_ecoli": 2.199700643720302,
+    "lowest_yeast": 0.2614577798590939,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.456962220119397
+   }
+  },
+  {
+   "seed": 6065,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27437447069588633,
+    "harvest": 0.27437447069588633,
+    "harvest_ecoli": 0.21728655197225666,
+    "harvest_yeast": 0.05708791872362966,
+    "lowest_ecoli": 1.6949827918037734,
+    "lowest_yeast": 0.499719736743926,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000032
+   }
+  },
+  {
+   "seed": 6066,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2592868755822596,
+    "harvest": 0.2592868755822596,
+    "harvest_ecoli": 0.22228193056551301,
+    "harvest_yeast": 0.037004945016746615,
+    "lowest_ecoli": 1.564095581111994,
+    "lowest_yeast": 0.27207283671368365,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6067,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2665349458350796,
+    "harvest": 0.2665349458350796,
+    "harvest_ecoli": 0.217584438643686,
+    "harvest_yeast": 0.048950507191393544,
+    "lowest_ecoli": 1.3526898863569876,
+    "lowest_yeast": 0.45111467916105397,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6068,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2746510031734994,
+    "harvest": 0.2746510031734994,
+    "harvest_ecoli": 0.2207849714765442,
+    "harvest_yeast": 0.053866031696955204,
+    "lowest_ecoli": 2.201354543970679,
+    "lowest_yeast": 0.43620617877369317,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6069,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2698589560714748,
+    "harvest": 0.2698589560714748,
+    "harvest_ecoli": 0.23060375020100649,
+    "harvest_yeast": 0.03925520587046831,
+    "lowest_ecoli": 2.6851623923839205,
+    "lowest_yeast": 0.2954878320276708,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000016
+   }
+  },
+  {
+   "seed": 6070,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2779270555627306,
+    "harvest": 0.2779270555627306,
+    "harvest_ecoli": 0.23199127900756475,
+    "harvest_yeast": 0.04593577655516587,
+    "lowest_ecoli": 2.6975400661397573,
+    "lowest_yeast": 0.3721357270820136,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000002
+   }
+  },
+  {
+   "seed": 6071,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26792435920473173,
+    "harvest": 0.26792435920473173,
+    "harvest_ecoli": 0.22739653786581085,
+    "harvest_yeast": 0.0405278213389209,
+    "lowest_ecoli": 2.2824155522516887,
+    "lowest_yeast": 0.348041065238183,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000014
+   }
+  },
+  {
+   "seed": 6072,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27581038656430085,
+    "harvest": 0.27581038656430085,
+    "harvest_ecoli": 0.2265850532902678,
+    "harvest_yeast": 0.04922533327403302,
+    "lowest_ecoli": 1.9767021176904904,
+    "lowest_yeast": 0.40700426485674146,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000025
+   }
+  },
+  {
+   "seed": 6073,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2697050497488193,
+    "harvest": 0.2697050497488193,
+    "harvest_ecoli": 0.2241789474666702,
+    "harvest_yeast": 0.045526102282149164,
+    "lowest_ecoli": 2.3936589933928385,
+    "lowest_yeast": 0.2812562126246027,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6074,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2723087517847481,
+    "harvest": 0.2723087517847481,
+    "harvest_ecoli": 0.21650648245089488,
+    "harvest_yeast": 0.05580226933385318,
+    "lowest_ecoli": 1.4858460581181276,
+    "lowest_yeast": 0.4688360236201907,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000032
+   }
+  },
+  {
+   "seed": 6075,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26710034029003926,
+    "harvest": 0.26710034029003926,
+    "harvest_ecoli": 0.22030212115953776,
+    "harvest_yeast": 0.046798219130501514,
+    "lowest_ecoli": 1.4573737441721646,
+    "lowest_yeast": 0.3625493895595551,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000002
+   }
+  },
+  {
+   "seed": 6076,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2350683189347031,
+    "harvest": 0.2350683189347031,
+    "harvest_ecoli": 0.19998854657026016,
+    "harvest_yeast": 0.03507977236444292,
+    "lowest_ecoli": 1.881612375261928,
+    "lowest_yeast": 0.26885562581969197,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 8.582127423663007
+   }
+  },
+  {
+   "seed": 6077,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2727257971015069,
+    "harvest": 0.2727257971015069,
+    "harvest_ecoli": 0.21685177110522913,
+    "harvest_yeast": 0.05587402599627773,
+    "lowest_ecoli": 1.0555360724427973,
+    "lowest_yeast": 0.5137623741760902,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000039
+   }
+  },
+  {
+   "seed": 6078,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27112470835633057,
+    "harvest": 0.27112470835633057,
+    "harvest_ecoli": 0.2145994890058404,
+    "harvest_yeast": 0.056525219350490166,
+    "lowest_ecoli": 1.7347698402138338,
+    "lowest_yeast": 0.48357194591017866,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6079,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2732202105786562,
+    "harvest": 0.2732202105786562,
+    "harvest_ecoli": 0.23057993134369023,
+    "harvest_yeast": 0.042640279234965967,
+    "lowest_ecoli": 2.271539861863193,
+    "lowest_yeast": 0.3397322942104013,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000002
+   }
+  },
+  {
+   "seed": 6080,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2594294605454087,
+    "harvest": 0.2594294605454087,
+    "harvest_ecoli": 0.2229635086397537,
+    "harvest_yeast": 0.036465951905655034,
+    "lowest_ecoli": 0.7453556706572878,
+    "lowest_yeast": 0.27255442368785193,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000032
+   }
+  },
+  {
+   "seed": 6081,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2368491041037268,
+    "harvest": 0.2368491041037268,
+    "harvest_ecoli": 0.20572262878090014,
+    "harvest_yeast": 0.031126475322826704,
+    "lowest_ecoli": 1.0339980788498124,
+    "lowest_yeast": 0.25210380298909035,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.03411895181771
+   }
+  },
+  {
+   "seed": 6082,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2503707345231099,
+    "harvest": 0.2503707345231099,
+    "harvest_ecoli": 0.21608153325818732,
+    "harvest_yeast": 0.03428920126492255,
+    "lowest_ecoli": 2.5680986649525543,
+    "lowest_yeast": 0.2601584454629542,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 8.931548987130661
+   }
+  },
+  {
+   "seed": 6083,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.265378584120646,
+    "harvest": 0.265378584120646,
+    "harvest_ecoli": 0.21636265455721024,
+    "harvest_yeast": 0.04901592956343574,
+    "lowest_ecoli": 1.103660059088663,
+    "lowest_yeast": 0.35409740780182125,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000023
+   }
+  },
+  {
+   "seed": 6084,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2527289695007611,
+    "harvest": 0.2527289695007611,
+    "harvest_ecoli": 0.21367773525187475,
+    "harvest_yeast": 0.03905123424888638,
+    "lowest_ecoli": 1.287207763642639,
+    "lowest_yeast": 0.2793795014478422,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.348800336583801
+   }
+  },
+  {
+   "seed": 6085,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27004339482194756,
+    "harvest": 0.27004339482194756,
+    "harvest_ecoli": 0.22286087571550192,
+    "harvest_yeast": 0.04718251910644564,
+    "lowest_ecoli": 2.1930841134449084,
+    "lowest_yeast": 0.39992078625812877,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000001
+   }
+  },
+  {
+   "seed": 6086,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2568009025504694,
+    "harvest": 0.2568009025504694,
+    "harvest_ecoli": 0.2215272774547462,
+    "harvest_yeast": 0.03527362509572317,
+    "lowest_ecoli": 1.2881699784773732,
+    "lowest_yeast": 0.25889308215175,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.436372349367964
+   }
+  },
+  {
+   "seed": 6087,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2620252279587401,
+    "harvest": 0.2620252279587401,
+    "harvest_ecoli": 0.22079536513592227,
+    "harvest_yeast": 0.0412298628228178,
+    "lowest_ecoli": 1.343415303636586,
+    "lowest_yeast": 0.2846043366328977,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000032
+   }
+  },
+  {
+   "seed": 6088,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2631008171963862,
+    "harvest": 0.2631008171963862,
+    "harvest_ecoli": 0.2288359805144792,
+    "harvest_yeast": 0.034264836681907045,
+    "lowest_ecoli": 2.20521426649201,
+    "lowest_yeast": 0.27113014054745166,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.528699906428145
+   }
+  },
+  {
+   "seed": 6089,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.24925715723385694,
+    "harvest": 0.24925715723385694,
+    "harvest_ecoli": 0.2111468339882585,
+    "harvest_yeast": 0.03811032324559847,
+    "lowest_ecoli": 1.6706741825166083,
+    "lowest_yeast": 0.2630981702752569,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.07646782569051
+   }
+  },
+  {
+   "seed": 6090,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27536904020514413,
+    "harvest": 0.27536904020514413,
+    "harvest_ecoli": 0.2297827607655295,
+    "harvest_yeast": 0.04558627943961464,
+    "lowest_ecoli": 1.4167244470676543,
+    "lowest_yeast": 0.378731487750651,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000028
+   }
+  },
+  {
+   "seed": 6091,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2706839038657962,
+    "harvest": 0.2706839038657962,
+    "harvest_ecoli": 0.21961335982972824,
+    "harvest_yeast": 0.05107054403606801,
+    "lowest_ecoli": 1.9526701798456592,
+    "lowest_yeast": 0.4853496241129722,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000016
+   }
+  },
+  {
+   "seed": 6092,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2801830541353632,
+    "harvest": 0.2801830541353632,
+    "harvest_ecoli": 0.22388653431553507,
+    "harvest_yeast": 0.056296519819828104,
+    "lowest_ecoli": 2.311108464903425,
+    "lowest_yeast": 0.4797150636937404,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000026
+   }
+  },
+  {
+   "seed": 6093,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2537873154174264,
+    "harvest": 0.2537873154174264,
+    "harvest_ecoli": 0.21479341905725066,
+    "harvest_yeast": 0.03899389636017575,
+    "lowest_ecoli": 2.3998936887776834,
+    "lowest_yeast": 0.27853014792545294,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.112558387384393
+   }
+  },
+  {
+   "seed": 6094,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2482960487636391,
+    "harvest": 0.2482960487636391,
+    "harvest_ecoli": 0.21308541198628497,
+    "harvest_yeast": 0.03521063677735412,
+    "lowest_ecoli": 2.3882073801579184,
+    "lowest_yeast": 0.2761917906208157,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.009123840902038
+   }
+  },
+  {
+   "seed": 6095,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2589224848708972,
+    "harvest": 0.2589224848708972,
+    "harvest_ecoli": 0.21779276613653453,
+    "harvest_yeast": 0.04112971873436265,
+    "lowest_ecoli": 1.189937044195196,
+    "lowest_yeast": 0.273084347781751,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.506992527555992
+   }
+  },
+  {
+   "seed": 6096,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.26616906482689084,
+    "harvest": 0.26616906482689084,
+    "harvest_ecoli": 0.22179818940275303,
+    "harvest_yeast": 0.044370875424137826,
+    "lowest_ecoli": 2.015295822917232,
+    "lowest_yeast": 0.3369520487927748,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000025
+   }
+  },
+  {
+   "seed": 6097,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.27022782116319793,
+    "harvest": 0.27022782116319793,
+    "harvest_ecoli": 0.22912338550255054,
+    "harvest_yeast": 0.04110443566064742,
+    "lowest_ecoli": 1.965934703833004,
+    "lowest_yeast": 0.2969241498900282,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.60000000000002
+   }
+  },
+  {
+   "seed": 6098,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.22379618190291714,
+    "harvest": 0.22379618190291714,
+    "harvest_ecoli": 0.19144746557181985,
+    "harvest_yeast": 0.03234871633109727,
+    "lowest_ecoli": 1.9769581486904175,
+    "lowest_yeast": 0.2640936130445424,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 8.186085020663162
+   }
+  },
+  {
+   "seed": 6099,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2547006870469624,
+    "harvest": 0.2547006870469624,
+    "harvest_ecoli": 0.21183492077571212,
+    "harvest_yeast": 0.04286576627125027,
+    "lowest_ecoli": 2.3081449646780268,
+    "lowest_yeast": 0.2725224003909778,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.00637471481778
+   }
+  },
+  {
+   "seed": 6100,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 1008,
+   "metrics": {
+    "coexist_harvest": 0.2730242728850644,
+    "harvest": 0.2730242728850644,
+    "harvest_ecoli": 0.22002794738492915,
+    "harvest_yeast": 0.0529963255001353,
+    "lowest_ecoli": 1.8726407070182005,
+    "lowest_yeast": 0.46589264987237694,
+    "hours_to_first_loss": 168.0,
+    "lost_a_species": 0.0,
+    "feed_used": 9.600000000000016
+   }
+  }
+ ],
+ "mean": {
+  "coexist_harvest": 0.2644635249772857,
+  "harvest": 0.2644635249772857,
+  "harvest_ecoli": 0.21924245271992718,
+  "harvest_yeast": 0.045221072257358504,
+  "lowest_ecoli": 1.712513397854224,
+  "lowest_yeast": 0.35516307520684776,
+  "hours_to_first_loss": 168.0,
+  "lost_a_species": 0.0,
+  "feed_used": 9.457988329960774
+ },
+ "failed": 0,
+ "seconds": 281.2
+}

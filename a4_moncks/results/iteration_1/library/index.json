@@ -1,0 +1,62 @@
+{
+ "yeast_guard_deficit": {
+  "description": "Gives early warning that the yeast is declining toward loss. It compares an estimate of yeast biomass with an exponential glide reference, yeast_floor * exp(k_eff * (168 - clock)), and returns a normalised deficit: 0 when yeast is on or above the path, and growing as yeast falls toward 0.25 gDW/L. Use it from hour 24 onward to stretch pauses, lower the pump rate and trim pulse volumes before yeast collapses late in the week. It needs a smoothed yeast estimate (gDW/L), a decay rate k_eff per hour (empirical or prior, about 0.002 to 0.0125), and the floor that yeast must hold at hour 168.",
+  "attempt": 4,
+  "subgoal": "open_day_one",
+  "effect": {
+   "episodes": 80,
+   "score": 0.258,
+   "score_without": 0.182,
+   "failed": 0,
+   "failed_without": 26
+  }
+ },
+ "safe_sprint_volume": {
+  "description": "Sets how much feed a final-hours harvest sprint can deliver without diluting yeast below a safe floor. It subtracts an error buffer from a conservative yeast estimate and allows a volume of (y_worst - floor) / (0.36 * y_worst) litres, capped at 1.35 L and the remaining reservoir. It returns 0 when there is no margin. Use it after about hour 161 to turn unused reservoir into harvest only on cultures with surplus yeast. It needs a conservative yeast estimate in gDW/L, such as the minimum of the current estimate and the trend.",
+  "attempt": 4,
+  "subgoal": "open_day_one",
+  "effect": {
+   "episodes": 80,
+   "score": 0.258,
+   "score_without": 0.256,
+   "failed": 0,
+   "failed_without": 1
+  }
+ },
+ "initial_carbon_pause": {
+  "description": "Sets how long to hold the feed pump off at hour 0, so that the carbon left from the batch phase is consumed first. The pause is gain * (ethanol / max(yeast, 0.35) + 0.35 * glucose / max(bacteria + yeast, 0.6)) hours, capped at `cap`. Feeding into residual ethanol washes it out before yeast can use it, and a long fixed pause starves depleted cultures. Use it once at the start of any pulse or continuous feed schedule. It needs the first ethanol and glucose samples (g/L), yeast and bacterial biomass estimates (gDW/L) from yeast_share and od600, a gain of about 3.8 to 4.6, and a cap such as one nominal pause between pulses.",
+  "attempt": 9,
+  "subgoal": "finish_week",
+  "effect": {
+   "episodes": 80,
+   "score": 0.258,
+   "score_without": 0.246,
+   "failed": 0,
+   "failed_without": 1
+  }
+ },
+ "ramp_primer_rate": {
+  "description": "Caps the feed pump rate during the first hour of each feed pulse with a three-step ramp primer: 0.03, then 0.06, then 0.10 L/h, 20 minutes each, before the main burst of about 0.20 L/h. Yeast's fast fermentative enzyme (e_y2) responds about 20 times faster than E. coli's (e_b2), so the primer wakes yeast glucose uptake before the burst arrives. In probes this raised end-of-week yeast by 4 to 9% on 8 of 8 seeds at equal total feed; longer ramps (1.67 h) were worse. Use it in any pulse-and-pause schedule for pulses of at least about 0.24 L. It needs the index of the current 10-minute control step within the pulse (0 at the start of the pulse) and the desired main pulse rate.",
+  "attempt": 20,
+  "subgoal": "dense_start_48",
+  "effect": {
+   "episodes": 80,
+   "score": 0.258,
+   "score_without": 0.247,
+   "failed": 0,
+   "failed_without": 3
+  }
+ },
+ "endgame_safe_const_rate": {
+  "description": "Picks the highest constant feed rate for the endgame (from switch to stop hour) at which forecast hour-168 yeast stays at or above a target floor. Yeast is predicted to decay at dy + (-0.00354 - 0.1896 r + 5.587 r^2) per hour for r in 0.022..0.070 L/h, with linear continuation above (fitted over 103 steady segments), plus a post-stop decay that allows for an ethanol bounce. The rate is found by bisection between 0.022 L/h and r_hi. Use it in place of feeding the reservoir out at the even rate, which dilutes thin late cultures; it needs a yeast estimate (gDW/L), the floor, a base yeast death-rate estimate dy (about 0.011-0.017/h), hours left to the stop and from the stop to 168, and the even rate r_hi.",
+  "attempt": 29,
+  "subgoal": "finish_with_margin",
+  "effect": {
+   "episodes": 80,
+   "score": 0.264,
+   "score_without": 0.219,
+   "failed": 0,
+   "failed_without": 15
+  }
+ }
+}

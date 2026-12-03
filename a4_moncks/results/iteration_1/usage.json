@@ -1,0 +1,58 @@
+{
+ "opus": {
+  "calls": 35,
+  "input_tokens": 8280507,
+  "cached_tokens": 5955727,
+  "output_tokens": 313201,
+  "dollars": 16.7542854
+ },
+ "claude-sonnet-5-5": {
+  "calls": 16,
+  "input_tokens": 23964914,
+  "cached_tokens": 22488479,
+  "output_tokens": 155250,
+  "dollars": 6.7542178999999996
+ },
+ "claude-opus-5-5": {
+  "calls": 3,
+  "input_tokens": 7836189,
+  "cached_tokens": 7414075,
+  "output_tokens": 55720,
+  "dollars": 4.285671
+ },
+ "gemini-4-neon": {
+  "calls": 47,
+  "input_tokens": 386037755,
+  "cached_tokens": 368914981,
+  "output_tokens": 4507233,
+  "dollars": 174.31406415
+ },
+ "gemini-4-hydrogen": {
+  "calls": 49,
+  "input_tokens": 445886635,
+  "cached_tokens": 428472084,
+  "output_tokens": 4630631,
+  "dollars": 92.98696530000001
+ },
+ "gemini-4-carbon": {
+  "calls": 9,
+  "input_tokens": 47833703,
+  "cached_tokens": 44766576,
+  "output_tokens": 787623,
+  "dollars": 207.08727199999998
+ },
+ "sonnet": {
+  "calls": 27,
+  "input_tokens": 13355742,
+  "cached_tokens": 11984148,
+  "output_tokens": 149486,
+  "dollars": 5.4364628
+ },
+ "haiku": {
+  "calls": 18,
+  "input_tokens": 10625946,
+  "cached_tokens": 9590133,
+  "output_tokens": 226665,
+  "dollars": 0.31281513
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "time": "2026-12-02T21:57:50",
+ "reason": "the attempts budget is spent",
+ "attempts": 30,
+ "dollars": 507.9318,
+ "top": {
+  "attempt": 29,
+  "mean": 0.2636324365992198,
+  "failed": 0
+ },
+ "selected": {
+  "attempt": 28,
+  "mean": 0.2594493014676334,
+  "evaluation_mean": 0.26090407446267655,
+  "endings": {
+   "truncated": 100
+  },
+  "failed": 0
+ },
+ "finalists": 18,
+ "barred": {},
+ "played": {
+  "baseline": {
+   "episodes": 80,
+   "seconds": 131.5
+  },
+  "experiment": {
+   "episodes": 13235,
+   "seconds": 86329.6
+  },
+  "debug": {
+   "episodes": 148,
+   "seconds": 770.1
+  },
+  "evaluation": {
+   "episodes": 7200,
+   "seconds": 9260.3
+  },
+  "tuning": {
+   "episodes": 38160,
+   "seconds": 22827.6
+  },
+  "trial": {
+   "episodes": 880,
+   "seconds": 576.2
+  },
+  "selection": {
+   "episodes": 1800,
+   "seconds": 1034.8
+  }
+ },
+ "met": [
+  "hold",
+  "reach_1850",
+  "reach_1875",
+  "reach_1900",
+  "reach_1925",
+  "reach_1950",
+  "reach_1975",
+  "reach_2000",
+  "reach_2025",
+  "reach_2050",
+  "reach_2075",
+  "reach_2100",
+  "reach_2125",
+  "reach_2150",
+  "reach_2175",
+  "reach_2200",
+  "reach_2225",
+  "reach_2250",
+  "reach_2275",
+  "reach_2300",
+  "reach_2325",
+  "reach_2350",
+  "reach_2375",
+  "reach_2400",
+  "reach_2425",
+  "reach_2450",
+  "reach_2475",
+  "reach_2500",
+  "reach_2525",
+  "reach_2550",
+  "reach_2575",
+  "reach_2600",
+  "reach_2625"
+ ],
+ "skills": {
+  "endgame_safe_const_rate": 0,
+  "initial_carbon_pause": 1120,
+  "ramp_primer_rate": 2715802,
+  "safe_sprint_volume": 7209,
+  "yeast_guard_deficit": 789988
+ },
+ "imported_by": {},
+ "package": {
+  "commit": "c1d8193",
+  "dirty": false
+ }
+}

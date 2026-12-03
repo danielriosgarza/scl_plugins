@@ -1,0 +1,25 @@
+[project]
+name = "a4-moncks-plugin"
+version = "0.1.0"
+description = "The task coexist of microbesGYM's environment a4_moncks as a soft_control_loop plugin."
+requires-python = ">=3.12"
+dependencies = [
+    "soft-control-loop>=0.7.0",
+    "mgym-engine",
+    "mgym-bench",
+]
+
+[tool.uv.sources]
+soft-control-loop = { path = "../../soft_control_loop", editable = true }
+mgym-engine = { path = "../../microbesGYM_v2/packages/mgym-engine", editable = true }
+mgym-bench = { path = "../../microbesGYM_v2/packages/mgym-bench", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "slow: plays whole episodes of 1008 decisions; deselect with -m 'not slow'",
+]

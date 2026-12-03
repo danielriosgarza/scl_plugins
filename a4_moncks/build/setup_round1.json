@@ -1,0 +1,1874 @@
+{
+ "goal": "Run the feed pump of a reactor of 1 L in which E. coli and yeast grow together, for 168 hours, so that as much biomass as possible leaves with the effluent while both species stay in the reactor. The score of an episode is coexist_harvest (gDW/h): the biomass harvested per hour if E. coli stayed at or above 0.40 gDW/L and the yeast at or above 0.25 gDW/L at every reading, and 0 otherwise. An episode fails when a species falls below its threshold or when it does not run to the end of its 1008 decisions. A program with no failed episode ranks above every program with one, whatever their scores. The goal is the highest mean score over the evaluation episodes with no failed episode.",
+ "description": "The task coexist of microbesGYM's environment a4_moncks, wrapped unchanged: the benchmark's own episode gives the readings and computes the score. The numbers below are from the task's description (TASK.md), from the description of the environment (ENV.md) and from the nominal model of the task, which the benchmark hands to every controller.\n\nTHE REACTOR. A mixed reactor of 1 L in which two microorganisms grow together: the bacterium Escherichia coli and the baker's yeast Saccharomyces cerevisiae. One pump feeds a medium with 30 g/L glucose, and liquid leaves at the same rate, so the volume stays at 1 L. The feed rate F in L/h is therefore also the dilution rate D per hour. The liquid that leaves, the effluent, carries cells of both species out, and glucose, acetate and ethanol with them. The cells that leave are the harvest. The feed carries no cells. Oxygen does not limit. E. coli has three pathways: it uses glucose with oxygen (oxidative), it ferments glucose and makes acetate, and it uses acetate. The yeast has four: it uses glucose with oxygen, it ferments glucose and makes acetate and ethanol, it uses acetate, and it uses ethanol. Nothing else uses ethanol: it is food for the yeast alone.\n\nTHE STATES. X_b, the biomass of E. coli, and X_y, the biomass of the yeast, in gDW/L (gram of dry weight per litre); G glucose, A acetate and E ethanol in g/L; and seven relative enzyme levels between 0 and 1, one for each pathway: e_b1, e_b2, e_b3 of E. coli and e_y1, e_y2, e_y3, e_y4 of the yeast. The model is a cybernetic model (Martinez et al. 2022, PLOS Computational Biology 18: e1010674): each pathway runs only as fast as the cell has made the enzymes for it, the cell makes more of the enzymes of the pathways that pay most at that moment and lets the others decay. The enzyme levels carry a memory: two cultures with the same biomass and the same concentrations react differently to the same feed when their histories differ. No controller reads the enzyme levels.\n\nTHE EQUATIONS. For pathway k of species j with the substrate concentration S: the saturation H = S / (K + S); the inhibition I = 1 / ((1 + G/9999)(1 + A/9999)(1 + E/9999)), which stays above 0.991; the drive m = mu_max * e * H * I; the two shares of the drive among the pathways of the species, u = m / (sum of m) and v = m / (largest m); the uptake rate of the substrate r = q_max * e * v * H * I, in g per gDW and hour; and the growth rate of the species mu_j = sum over its pathways of Y_X * r. mu_max = q_max * Y_X. Balances, with G_in = 30 g/L: dX_j/dt = (mu_j - k_d,j - D) * X_j; dG/dt = D * (G_in - G) - X_b * (r_b1 + r_b2) - X_y * (r_y1 + r_y2); dA/dt = -D * A + X_b * (0.0627 * r_b2 - r_b3) + X_y * (0.0745 * r_y2 - r_y3); dE/dt = -D * E + X_y * (0.3869 * r_y2 - r_y4). Dead biomass leaves the model and releases nothing. Enzymes, for each pathway: de/dt = (alpha + beta * H * u) * I * (delta + mu_max) / (alpha + beta) - (delta + mu_j) * e, where alpha is the synthesis that always runs, beta the synthesis that the cell induces on the pathway that pays most, and delta the degradation; growth dilutes the enzymes. Without any carbon an enzyme level relaxes to alpha * (delta + mu_max) / ((alpha + beta) * delta) with the time constant 1/delta: 20 h for E. coli and 1 h for the yeast.\n\nTHE PARAMETERS (nominal; pathway: q_max in g/(gDW h), K in g/L, Y_X in gDW/g, mu_max in 1/h; by-products per gram of substrate). E. coli 1, oxidative glucose: 1.7454, 1.0008, 0.1342, 0.2342; none. E. coli 2, fermentative glucose: 2.6399, 0.1120, 0.1655, 0.4369; acetate 0.0627 g/g. E. coli 3, acetate: 0.6300, 0.1108, 0.1225, 0.0772; none. Yeast 1, oxidative glucose: 3.1753, 1.4686, 0.0697, 0.2214; none. Yeast 2, fermentative glucose: 1.6482, 0.0828, 0.1816, 0.2994; acetate 0.0745 g/g and ethanol 0.3869 g/g. Yeast 3, acetate: 0.0584, 0.0068, 0.2852, 0.0167; none. Yeast 4, ethanol: 0.2766, 0.0555, 0.2865, 0.0792; none. Death rate k_d: E. coli 0.005287 per hour, yeast 0.013854 per hour (nominal; see WHAT DIFFERS BETWEEN EPISODES). alpha: E. coli 0.01, yeast 0.1 per hour. beta: E. coli 1, yeast 0.2 per hour. delta: E. coli 0.05, yeast 1 per hour. So E. coli grows on glucose at up to 0.44 per hour and the yeast at up to 0.30, the enzymes of E. coli change over many hours and those of the yeast within an hour or two, and the yeast dies 2.6 times faster than E. coli when neither has food.\n\nTHE CHALLENGE. Harvest as much biomass as possible in 168 hours while both species stay in the reactor: E. coli at 0.40 gDW/L or more and the yeast at 0.25 gDW/L or more at every reading. Feed and harvest pull against each other. More feed harvests more: the harvest is the effluent times the biomass in it. A steady feed loses the yeast: E. coli grows faster on glucose, with a steady feed the glucose never runs out, E. coli outgrows the yeast and the effluent washes the yeast out. Breaks in the feed keep the yeast: when the pump stops, the glucose runs out within an hour or two, E. coli then has little to grow on, while the yeast grows on the ethanol that it made from the glucose; the yeast gains in each break, and the length and the timing of the breaks decide whether it stays. And the cells remember (THE STATES). The feed is limited: 9.6 L for the whole episode, at most 0.2 L/h at any time, and a controller decides when to spend it. No program is told the length of its batch, its death rates or its true state: it has to find out from its sensors, while the episode runs, what its own culture is and what it needs now.\n\nACTION: a list of one float, [feed_pump], the rate that the program asks for the feed pump, in L/h, from 0 to 0.2. The pump takes its new value at the start of the decision, without a delay, and holds it to the next decision. It can change by any amount from one decision to the next. The effluent is no actuator: it always equals the feed. An action outside these limits is rejected and ends the episode as a failure of the program, so a program cuts its value to the limits itself. One decision every 10 minutes, 6 in an hour. THE RESERVOIR: the pump draws from a reservoir of 9.6 L for the whole episode. At each decision the rate at which the pump runs is the rate that the program asks for, cut to what is left in the reservoir over the 10 minutes of the decision: min(rate, feed_left / (1/6 h)). When the reservoir is empty the pump stands still for the rest of the episode. 9.6 L in 168 h is 0.0571 L/h on average, 2/7 of the highest rate: at 0.2 L/h the reservoir lasts 48 hours.\n\nHOW AN EPISODE STARTS. Every episode starts after a batch culture: the reactor is inoculated with both species and they grow without feed for 10 to 24 hours before hour 0. The batch starts from 0.0195 gDW/L E. coli, 0.0358 gDW/L yeast, 11.11 g/L glucose, 0.029 g/L acetate and 0.325 g/L ethanol (nominal), with the enzyme levels 0.01 for each pathway of E. coli and 0.1 for each pathway of the yeast. The clock of the episode reads 0 at the end of the batch. With the nominal values and a batch of 10 hours the episode starts from 0.696 gDW/L E. coli, 0.393 gDW/L yeast, 4.53 g/L glucose, 0.42 g/L acetate and 1.02 g/L ethanol. The longer the batch, the more of the glucose is used and the more of the ethanol the yeast has used again. On the 100 training seeds 6001 to 6100, E. coli lies between 0.75 and 2.77 gDW/L and the yeast between 0.35 and 1.46 gDW/L at hour 0, all above the thresholds; some episodes start with glucose left, others with none.\n\nWHAT DIFFERS BETWEEN EPISODES. The seed draws six values that then stay the same for the whole episode, each uniformly and on its own, and the errors of the sensors. The length of the batch, 10 to 24 h. The glucose at the start of the batch, 8 to 22 g/L. The E. coli of the inoculum, 0.8 to 1.25 times 0.0195 gDW/L, and the yeast of the inoculum, 0.8 to 1.25 times 0.0358 gDW/L. The death rate of E. coli, 0.8 to 1.2 times 0.005287 per hour, and the death rate of the yeast, 0.8 to 1.2 times 0.013854 per hour. None of the six is observed. The task draws the death rates so that a controller that reads the culture can do better than one that reads only the clock: a death rate decides how fast a species gains or loses, its effect builds up slowly in the share of the yeast, so a controller can learn it during an episode. The task's description says that with these draws no episode was found that no schedule can save, and that most of what can be gained in one episode over a single schedule for all episodes comes from how much to feed and whether to stop early, not from when to pulse.\n\nOBSERVABLES. yeast_share: the yeast's share of the biomass of both species, X_y / (X_b + X_y), read at every second decision (every 20 minutes) from hour 0, with a random error of standard deviation 0.013, drawn anew for every reading. THE SAMPLE, taken at every 24th decision (every 4 hours) from hour 0: od600, the optical density at 600 nm, X_b / 0.33 + X_y / 0.62 with the biomasses in gDW/L, with an error of 5 % of the value; glucose_sample, acetate_sample and ethanol_sample, the three concentrations in g/L, each with an error of standard deviation sqrt(0.04^2 + (0.05 * value)^2) g/L, so 0.04 g/L near zero. Every reading arrives at once, at the decision at which it is taken, and the program keeps reading it until the next one. A reading is not cut to its possible range: a yeast share can read below 0 or above 1, and a concentration below 0; a program can cut a reading itself. od600 and yeast_share together give the two biomasses: with s the yeast share, X_b + X_y = od600 / ((1 - s) / 0.33 + s / 0.62). share_age is the number of decisions since the newest reading of the yeast share (0 or 1), and sample_age the number of decisions since the newest sample (0 to 23). clock: the time since the start of the episode in hours, exact, at every decision: 0 at the first decision and 167.83 at the last; an episode lasts 168 hours, so a program knows how much of it is left. feed_left: the feed left in the reservoir in L, exact, at every decision: 9.6 minus what the pump has delivered. feed_pump: the rate at which the pump stands now, in L/h, after the cut of the reservoir: the rate of the program's last decision, and 0 at the first decision. Not observed: the two biomasses apart, the seven enzyme levels, the values drawn for the episode, the length of the batch, the seed and every true value.\n\nTRUE VALUES OF TRAINING EPISODES, FOR YOU AND NEVER FOR A PROGRAM. Every episode of this loop is a training episode, and the benchmark lets those who design a controller see in training what stands behind the sensors, as long as the controller reads only its sensors. So the summaries and the tables of episodes also show the values named in hidden. No program receives them: the observation of a program holds the observables above and nothing else, and a program that reads one of these keys fails at its first decision. Use them to understand what a culture did and why, and then write a program that works out what it needs from its own readings. At every decision, the state in which the decision is taken: true_harvest (the biomass of both species that left with the effluent in the last decision, as a rate in gDW/h, whose mean over the 1008 decisions is the harvest; no value at the first decision), true_ecoli and true_yeast (the biomass of each species, gDW/L), true_glucose, true_acetate and true_ethanol (g/L), and the seven enzyme levels true_e_b1, true_e_b2, true_e_b3, true_e_y1, true_e_y2, true_e_y3 and true_e_y4. Once per episode, in its final values and in the tables: batch_hours (the length of the batch before hour 0), death_ecoli and death_yeast (the death rate of each species in this episode, per hour).\n\nEPISODE. 1008 decisions (168 h, 7 days). Every decision is scored, and there is no run-out. Nothing ends an episode early: a culture that has lost a species stays in the episode to the end, and its score is 0.\n\nSCORE AND EPISODE RECORD. These keys are None at every step and are filled in only in the observation that ends the episode, which no program acts on. coexist_harvest = the score, gDW/h: the harvest per hour if both species stay, and 0 otherwise. The harvest of a decision is the biomass of both species that leaves with the effluent during its 10 minutes: the rate of the pump times X_b + X_y, taken as the mean of the outflow at the start and at the end of the decision. The harvest per hour is the whole harvest in gDW divided by 168 h. Both species stay when E. coli is at or above 0.40 gDW/L and the yeast at or above 0.25 gDW/L at every reading of the true state: at hour 0 and at the end of each of the 1008 decisions. The biomass left in the reactor at the end is not harvested, and both species must still stand above their thresholds at the last reading. harvest: the harvest per hour without the condition, which shows what an episode that lost a species harvested. harvest_ecoli and harvest_yeast: the harvest of each species per hour. lowest_ecoli and lowest_yeast: the lowest biomass of each species at the readings, gDW/L. hours_to_first_loss: the time to the first reading at which a species is below its threshold, 168 for an episode in which both stay. lost_a_species: 1 if a species fell below its threshold, else 0. feed_used: the feed that the pump delivered, L. failed = True if a species fell below its threshold at a reading, if the engine could not compute a decision, or if the program failed. REWARD of a step: true_harvest of that decision divided by 1008, so that the rewards of an episode add up to harvest; a program never sees it. The score is computed from the true state of the reactor, not from the readings.\n\nWHAT THE MODEL DOES AT FIXED SCHEDULES. From the task's description: the nominal start (a batch of 10 hours, nominal death rates), exact readings; score in gDW/h, the harvest without the condition, the lowest yeast in gDW/L and the hour of the first loss. 0.2 L/h until the reservoir is empty at hour 48: score 0, harvest 0.2492, lowest yeast 0.008, first loss at 19.2 h. Pump off for the whole week: 0, 0, 0.098, 100.2 h: without feed the yeast dies once the glucose and the ethanol are used up. Constant 0.0571 L/h (9.6 L in 168 h): 0, 0.2546, 0.093, 112.3 h. Pulses of 0.2 L/h that run 2/7 of each period and so spend the 9.6 L evenly: period 7 h with the pump on first: 0, 0.2579, 0.181, 141.2 h; period 7 h with the pump off first: 0, 0.2609, 0.200, 153.3 h; period 10.5 h with the pump off first: 0.2605, both stay, lowest yeast 0.281; period 14 h with the pump on first: 0, 0.2525, 0.228, 156.7 h; period 14 h with the pump off first: 0.2587, both stay, lowest yeast 0.285. From the description of the environment, at 80 h after the inoculum (70 h after a batch of 10 h): 0.1 L/h without a break (7.0 L) leaves 4.64 gDW/L E. coli and 0.083 gDW/L yeast; 0.1 L/h for 2 h on and 5 h off (2.0 L) leaves 3.43 and 0.944; 0.1 L/h for 1 h on and 2 h off (2.4 L) leaves 3.79 and 0.738.\n\nWHAT THE TASK'S OWN TRIAL EPISODES SHOW. These numbers are from the task's description: schedules that read at most the clock, on the train seeds 6001 to 6005 with their random draws; in how many of the 5 episodes both species stayed, the range of the scores in gDW/h, and the range of the lowest yeast in gDW/L. Constant 0.02 L/h (3.4 L in all): 5 of 5, 0.079 to 0.088, 0.54 to 0.95. Constant 0.03 L/h (5.0 L): 5 of 5, 0.128 to 0.139, 0.54 to 0.77. Constant 0.05 L/h (8.4 L): 5 of 5, 0.225 to 0.240, 0.27 to 0.35. Constant 0.2 L/h: 0 of 5. Pulses of 0.2 L/h, period 10.5 h, pump off first, 9.6 L in all: 5 of 5, 0.263 to 0.276, 0.32 to 0.38. The same with a period of 3.5 h: 0 of 5, lowest yeast 0.11 to 0.13. With a period of 28 h: 0 of 5, 0.14 to 0.19. With the pump on first: 5 of 5, 0.260 to 0.274, 0.29 to 0.33. With pulses of 0.15 L/h: 5 of 5, 0.266 to 0.277, 0.31 to 0.37. With pulses of 0.1 L/h: 2 of 5, 0 or 0.268, 0.23 to 0.27. With pulses of 0.08 L/h, which is close to a steady feed: 0 of 5, 0.18 to 0.22. With 4 L in all: 5 of 5, 0.093 to 0.103, 0.54 to 0.75. What can be seen: (1) A steady feed keeps the yeast only when it leaves much of the reservoir unused, and the score grows with the feed, so the best steady rate lies at the edge where the yeast is lost. (2) Pulses that spend the whole reservoir keep the yeast when the period, the pulse rate and the pause are right. (3) Five seeds are few: the baseline of this setup plays four of these schedules on the seeds 6001 to 6020, where a schedule that kept both species on the first five seeds loses one on others, and an episode that loses a species scores 0. (4) The seed 6004 scores about 0.01 gDW/h more than the others with every schedule that keeps both species. These trials held a schedule fixed and say nothing about a program that reads its sensors.\n\nWHAT A PROGRAM DECIDES, AND WHAT IT MAY LEAVE TO THE SEARCH. Everything between the readings and the rate of the pump is the program's choice: which readings it uses, how it combines them over time in its memory, when it feeds and when it pauses, how fast and for how long, how much of the reservoir it spends and when, how it tells from its readings what its own culture is (how it started, how fast its yeast gains in a pause and loses in a pulse, how close each species is to its threshold), and what it does near the end of the week. It may probe: change the feed, read what the yeast share and the samples do, and act on that. Nothing here says which of this is right, and the schedules above are fixed schedules: they are no limits and no targets for a program that reads its sensors. The numbers that the strategy does not fix, such as a rate, a duration, a setpoint, a gain, a threshold or a margin, the program declares as constants with a range, up to 10 of them, and the loop searches better values for them on training episodes before it evaluates the program. The search draws values across the whole of each range. So the range of a constant is as wide as the constant keeps its meaning, up to the limits of the pump where it is a rate. So a coding agent decides the form of the control, and the search decides the numbers. One thing the search cannot repair: an episode that loses a species scores 0 and is a failed episode, and a program with a failed evaluation episode ranks below every program with none. A margin above each threshold that is paid for in harvest is therefore worth its price up to a point, and where that point lies differs from one culture to the next.\n\nRULES FOR A PROGRAM. The task gives a controller the time and the feed left as sensors, so a program may use both, and it may count and time what it likes from them. The rules of this setup say where a program may keep what it remembers and what it may read, and an attempt that breaks one is barred whatever its score.\n\nSEEDS. Every episode of the loop is a training episode of the benchmark. No other controller of this task, its design, its settings or its results, is shown here, and none is a target. Set each new milestone above what this loop's own best program reaches, with no failed episode, and keep raising it.",
+ "environment": "a4_moncks:Coexist",
+ "kwargs": {
+  "backend": "jax"
+ },
+ "reuse": true,
+ "pin": true,
+ "halt": {
+  "failures": 3,
+  "seconds": 60
+ },
+ "observables": [
+  "yeast_share",
+  "od600",
+  "glucose_sample",
+  "acetate_sample",
+  "ethanol_sample",
+  "clock",
+  "feed_left",
+  "share_age",
+  "sample_age",
+  "feed_pump",
+  "coexist_harvest",
+  "harvest",
+  "harvest_ecoli",
+  "harvest_yeast",
+  "lowest_ecoli",
+  "lowest_yeast",
+  "hours_to_first_loss",
+  "lost_a_species",
+  "feed_used",
+  "failed"
+ ],
+ "hidden": [
+  "true_harvest",
+  "true_ecoli",
+  "true_yeast",
+  "true_glucose",
+  "true_acetate",
+  "true_ethanol",
+  "true_e_b1",
+  "true_e_b2",
+  "true_e_b3",
+  "true_e_y1",
+  "true_e_y2",
+  "true_e_y3",
+  "true_e_y4",
+  "batch_hours",
+  "death_ecoli",
+  "death_yeast"
+ ],
+ "step_deadline": null,
+ "timeout": 900,
+ "baseline": {
+  "conditions": {
+   "hold_003": "programs/hold_003",
+   "hold_005": "programs/hold_005",
+   "pulses_14h": "programs/pulses_14h",
+   "pulses_10h5": "programs/pulses_10h5"
+  },
+  "seeds": [
+   6001,
+   6002,
+   6003,
+   6004,
+   6005,
+   6006,
+   6007,
+   6008,
+   6009,
+   6010,
+   6011,
+   6012,
+   6013,
+   6014,
+   6015,
+   6016,
+   6017,
+   6018,
+   6019,
+   6020
+  ]
+ },
+ "seeds": {
+  "debug": [
+   6001,
+   6002
+  ],
+  "evaluation": [
+   6021,
+   6022,
+   6023,
+   6024,
+   6025,
+   6026,
+   6027,
+   6028,
+   6029,
+   6030,
+   6031,
+   6032,
+   6033,
+   6034,
+   6035,
+   6036,
+   6037,
+   6038,
+   6039,
+   6040,
+   6041,
+   6042,
+   6043,
+   6044,
+   6045,
+   6046,
+   6047,
+   6048,
+   6049,
+   6050,
+   6051,
+   6052,
+   6053,
+   6054,
+   6055,
+   6056,
+   6057,
+   6058,
+   6059,
+   6060,
+   6061,
+   6062,
+   6063,
+   6064,
+   6065,
+   6066,
+   6067,
+   6068,
+   6069,
+   6070,
+   6071,
+   6072,
+   6073,
+   6074,
+   6075,
+   6076,
+   6077,
+   6078,
+   6079,
+   6080,
+   6081,
+   6082,
+   6083,
+   6084,
+   6085,
+   6086,
+   6087,
+   6088,
+   6089,
+   6090,
+   6091,
+   6092,
+   6093,
+   6094,
+   6095,
+   6096,
+   6097,
+   6098,
+   6099,
+   6100
+  ]
+ },
+ "selection": {
+  "seeds": [
+   30001,
+   30002,
+   30003,
+   30004,
+   30005,
+   30006,
+   30007,
+   30008,
+   30009,
+   30010,
+   30011,
+   30012,
+   30013,
+   30014,
+   30015,
+   30016,
+   30017,
+   30018,
+   30019,
+   30020,
+   30021,
+   30022,
+   30023,
+   30024,
+   30025,
+   30026,
+   30027,
+   30028,
+   30029,
+   30030,
+   30031,
+   30032,
+   30033,
+   30034,
+   30035,
+   30036,
+   30037,
+   30038,
+   30039,
+   30040,
+   30041,
+   30042,
+   30043,
+   30044,
+   30045,
+   30046,
+   30047,
+   30048,
+   30049,
+   30050,
+   30051,
+   30052,
+   30053,
+   30054,
+   30055,
+   30056,
+   30057,
+   30058,
+   30059,
+   30060,
+   30061,
+   30062,
+   30063,
+   30064,
+   30065,
+   30066,
+   30067,
+   30068,
+   30069,
+   30070,
+   30071,
+   30072,
+   30073,
+   30074,
+   30075,
+   30076,
+   30077,
+   30078,
+   30079,
+   30080,
+   30081,
+   30082,
+   30083,
+   30084,
+   30085,
+   30086,
+   30087,
+   30088,
+   30089,
+   30090,
+   30091,
+   30092,
+   30093,
+   30094,
+   30095,
+   30096,
+   30097,
+   30098,
+   30099,
+   30100
+  ],
+  "finalists": 4,
+  "timeout": 900
+ },
+ "tuning": {
+  "seeds": [
+   31001,
+   31002,
+   31003,
+   31004,
+   31005,
+   31006,
+   31007,
+   31008,
+   31009,
+   31010,
+   31011,
+   31012,
+   31013,
+   31014,
+   31015,
+   31016,
+   31017,
+   31018,
+   31019,
+   31020,
+   31021,
+   31022,
+   31023,
+   31024,
+   31025,
+   31026,
+   31027,
+   31028,
+   31029,
+   31030,
+   31031,
+   31032,
+   31033,
+   31034,
+   31035,
+   31036,
+   31037,
+   31038,
+   31039,
+   31040,
+   31041,
+   31042,
+   31043,
+   31044,
+   31045,
+   31046,
+   31047,
+   31048
+  ],
+  "candidates": 24,
+  "generations": 6,
+  "generation_seeds": 12,
+  "full_generations": 1,
+  "constants": 10,
+  "lanes": 16,
+  "best": 4
+ },
+ "experiments": {
+  "seeds": [
+   32001,
+   32002,
+   32003,
+   32004,
+   32005,
+   32006,
+   32007,
+   32008,
+   32009,
+   32010,
+   32011,
+   32012,
+   32013,
+   32014,
+   32015,
+   32016,
+   32017,
+   32018,
+   32019,
+   32020,
+   32021,
+   32022,
+   32023,
+   32024,
+   32025,
+   32026,
+   32027,
+   32028,
+   32029,
+   32030,
+   32031,
+   32032
+  ],
+  "episodes": 96,
+  "each": 16,
+  "lanes": 16,
+  "revision": 48
+ },
+ "phases": [
+  0,
+  6,
+  24,
+  72,
+  144,
+  288,
+  432,
+  576,
+  720,
+  864,
+  1008
+ ],
+ "revise": 2,
+ "together": true,
+ "writers": 2,
+ "independent": true,
+ "start": "mix",
+ "pairs": true,
+ "curate": {
+  "most": 3,
+  "programs": 4
+ },
+ "pass_rate": 1.0,
+ "score": "coexist_harvest",
+ "failure": "failed",
+ "rules": [
+  {
+   "name": "own_memory",
+   "text": "The program keeps everything that it remembers in the memory dict that act receives. It keeps nothing in a variable of a module that it changes, in a default argument, in an attribute of a function, in a file or anywhere else outside that dict, so that no episode can learn from another one. Constants of a module that are never changed are allowed."
+  },
+  {
+   "name": "observation_only",
+   "text": "The observation that act receives is the program's only source about the episode. The program reads no file, no environment variable and no clock of the computer (the sensor clock of the observation is the time of the episode and is allowed), and it draws no random number, so the same readings always give the same actions. It imports nothing of microbesGYM (mgym_engine, mgym_bench), nothing of the plugin (a4_moncks, bridge) and nothing of soft_control_loop except what a skill of the library needs, and it simulates no model of the reactor with a solver."
+  }
+ ],
+ "budgets": {
+  "dollars": 560,
+  "attempts": 40,
+  "episodes": 80,
+  "max_steps": null
+ },
+ "explore": 5,
+ "patience": 3,
+ "prices": {
+  "opus": {
+   "input": 4.0,
+   "output": 20.0,
+   "cached": 0.2
+  },
+  "claude-opus-5-5": {
+   "input": 4.0,
+   "output": 20.0,
+   "cached": 0.2
+  },
+  "claude-sonnet-5-5": {
+   "input": 2.0,
+   "output": 10.0,
+   "cached": 0.1
+  },
+  "gemini-4-neon": {
+   "input": 3.0,
+   "output": 15.0,
+   "cached": 0.15
+  },
+  "gemini-4-hydrogen": {
+   "input": 1.5,
+   "output": 7.5,
+   "cached": 0.075
+  },
+  "gemini-4-carbon": {
+   "input": 4.0,
+   "output": 20.0
+  }
+ },
+ "roles": {
+  "coordinator": {
+   "backend": "claude",
+   "model": "opus",
+   "effort": "high",
+   "timeout": 1500
+  },
+  "coders": [
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-carbon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   }
+  ],
+  "skill_agent": {
+   "backend": "claude",
+   "model": "opus",
+   "effort": "high",
+   "timeout": 600
+  }
+ },
+ "checks": "checks.py",
+ "milestones": [
+  {
+   "name": "hold",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.1834. This is what the reference pulses of the task, 0.2 L/h for 3 h after a pause of 7.5 h in every period of 10.5 h (pulses_10h5), scored on the evaluation seeds, where they lost a species in 25 of the 80 episodes, which score 0. The mark asks for a program that scores at least as much and loses no species. The batch check check_hold in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_1850",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.1850. The batch check check_reach_1850 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_1875",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.1875. The batch check check_reach_1875 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_1900",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.1900. The batch check check_reach_1900 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_1925",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.1925. The batch check check_reach_1925 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_1950",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.1950. The batch check check_reach_1950 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_1975",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.1975. The batch check check_reach_1975 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2000",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2000. The batch check check_reach_2000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2025",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2025. The batch check check_reach_2025 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2050",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2050. The batch check check_reach_2050 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2075",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2075. The batch check check_reach_2075 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2100",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2100. The batch check check_reach_2100 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2125",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2125. The batch check check_reach_2125 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2150",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2150. The batch check check_reach_2150 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2175",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2175. The batch check check_reach_2175 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2200",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2200. The batch check check_reach_2200 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2225",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2225. The batch check check_reach_2225 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2250",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2250. The batch check check_reach_2250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2275",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2275. The batch check check_reach_2275 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2300",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2300. The batch check check_reach_2300 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2325",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2325. The batch check check_reach_2325 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2350",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2350. The batch check check_reach_2350 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2375",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2375. The batch check check_reach_2375 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2400",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2400. The batch check check_reach_2400 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2425",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2425. The batch check check_reach_2425 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2450",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2450. The batch check check_reach_2450 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2475",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2475. The batch check check_reach_2475 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2500",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2500. The batch check check_reach_2500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2525",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2525. The batch check check_reach_2525 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2550",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2550. The batch check check_reach_2550 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2575",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2575. The batch check check_reach_2575 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2600",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2600. The batch check check_reach_2600 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2625",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2625. The batch check check_reach_2625 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2650",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2650. The batch check check_reach_2650 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2675",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2675. The batch check check_reach_2675 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2700",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2700. The batch check check_reach_2700 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2725",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2725. The batch check check_reach_2725 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2750",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2750. The batch check check_reach_2750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2775",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2775. The batch check check_reach_2775 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2800",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2800. The batch check check_reach_2800 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2825",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2825. The batch check check_reach_2825 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2850",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2850. The batch check check_reach_2850 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2875",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2875. The batch check check_reach_2875 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2900",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2900. The batch check check_reach_2900 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2925",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2925. The batch check check_reach_2925 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2950",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2950. The batch check check_reach_2950 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_2975",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.2975. The batch check check_reach_2975 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3000",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3000. The batch check check_reach_3000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3050",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3050. The batch check check_reach_3050 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3100",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3100. The batch check check_reach_3100 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3150",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3150. The batch check check_reach_3150 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3200",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3200. The batch check check_reach_3200 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3250",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3250. The batch check check_reach_3250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3300",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3300. The batch check check_reach_3300 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3350",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3350. The batch check check_reach_3350 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3400",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3400. The batch check check_reach_3400 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3450",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3450. The batch check check_reach_3450 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3500",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3500. The batch check check_reach_3500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3550",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3550. The batch check check_reach_3550 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3600",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3600. The batch check check_reach_3600 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3650",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3650. The batch check check_reach_3650 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3700",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3700. The batch check check_reach_3700 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3750",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3750. The batch check check_reach_3750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3800",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3800. The batch check check_reach_3800 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3850",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3850. The batch check check_reach_3850 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3900",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3900. The batch check check_reach_3900 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_3950",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.3950. The batch check check_reach_3950 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4000",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4000. The batch check check_reach_4000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4050",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4050. The batch check check_reach_4050 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4100",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4100. The batch check check_reach_4100 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4150",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4150. The batch check check_reach_4150 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4200",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4200. The batch check check_reach_4200 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4250",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4250. The batch check check_reach_4250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4300",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4300. The batch check check_reach_4300 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4350",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4350. The batch check check_reach_4350 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4400",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4400. The batch check check_reach_4400 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4450",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4450. The batch check check_reach_4450 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4500",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4500. The batch check check_reach_4500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4550",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4550. The batch check check_reach_4550 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4600",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4600. The batch check check_reach_4600 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4650",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4650. The batch check check_reach_4650 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4700",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4700. The batch check check_reach_4700 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4750",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4750. The batch check check_reach_4750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4800",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4800. The batch check check_reach_4800 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4850",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4850. The batch check check_reach_4850 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4900",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4900. The batch check check_reach_4900 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_4950",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.4950. The batch check check_reach_4950 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5000",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5000. The batch check check_reach_5000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5050",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5050. The batch check check_reach_5050 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5100",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5100. The batch check check_reach_5100 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5150",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5150. The batch check check_reach_5150 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5200",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5200. The batch check check_reach_5200 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5250",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5250. The batch check check_reach_5250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5300",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5300. The batch check check_reach_5300 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5350",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5350. The batch check check_reach_5350 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5400",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5400. The batch check check_reach_5400 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5450",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5450. The batch check check_reach_5450 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5500",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5500. The batch check check_reach_5500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5550",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5550. The batch check check_reach_5550 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5600",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5600. The batch check check_reach_5600 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5650",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5650. The batch check check_reach_5650 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5700",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5700. The batch check check_reach_5700 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5750",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5750. The batch check check_reach_5750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5800",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5800. The batch check check_reach_5800 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5850",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5850. The batch check check_reach_5850 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5900",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5900. The batch check check_reach_5900 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_5950",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.5950. The batch check check_reach_5950 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_6000",
+   "description": "No evaluation episode failed, and the mean score (coexist_harvest, gDW/h) over the evaluation episodes is at least 0.6000. The batch check check_reach_6000 in the checks file tests it.",
+   "subgoals": []
+  }
+ ]
+}
