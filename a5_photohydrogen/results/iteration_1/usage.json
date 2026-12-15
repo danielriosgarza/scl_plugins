@@ -1,0 +1,51 @@
+{
+ "opus": {
+  "calls": 50,
+  "input_tokens": 30035853,
+  "cached_tokens": 25338633,
+  "output_tokens": 641463,
+  "dollars": 36.68586660000001
+ },
+ "haiku": {
+  "calls": 28,
+  "input_tokens": 34862874,
+  "cached_tokens": 32414753,
+  "output_tokens": 752402,
+  "dollars": 0.9451606300000002
+ },
+ "sonnet": {
+  "calls": 35,
+  "input_tokens": 18533684,
+  "cached_tokens": 16179402,
+  "output_tokens": 256521,
+  "dollars": 8.8917142
+ },
+ "gemini-4-carbon": {
+  "calls": 12,
+  "input_tokens": 84925642,
+  "cached_tokens": 80421871,
+  "output_tokens": 1317577,
+  "dollars": 128.4668592
+ },
+ "gemini-4-hydrogen": {
+  "calls": 40,
+  "input_tokens": 609077783,
+  "cached_tokens": 588331076,
+  "output_tokens": 5173254,
+  "dollars": 36.350329829999986
+ },
+ "gpt-6.3-astra": {
+  "calls": 18,
+  "input_tokens": 278224599,
+  "cached_tokens": 275477760,
+  "output_tokens": 620587,
+  "dollars": 156.98929600000002
+ },
+ "gemini-4-neon": {
+  "calls": 36,
+  "input_tokens": 485647685,
+  "cached_tokens": 466609793,
+  "output_tokens": 4733124,
+  "dollars": 72.81712294499998
+ }
+}

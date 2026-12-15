@@ -1,0 +1,1864 @@
+{
+ "goal": "Run a fed reactor of 100 mL with a culture of the alga Chlamydomonas reinhardtii and the bacterium Escherichia coli for 80 days, by setting a lamp, a medium pump, a glucose pump and the oxygen of the fresh gas every 4 hours, so that as much hydrogen as possible is collected at the daily harvests of the first 60 days and the reactor still works in the 20 days after them. The score of an episode is hydrogen (mL of hydrogen per litre of culture per day, the mean of the 60 scored harvests). An episode fails when the reactor does not last: the true pH is below 6.0 at the end of a decision of the last 20 days, or the last five harvests hold less than half of the score in the mean, or the episode does not run to the end of its 480 decisions. A program with no failed episode ranks above every program with one, whatever their scores. The goal is the highest mean score over the evaluation episodes with no failed episode.",
+ "description": "The task fed_reactor of microbesGYM's environment a5_photohydrogen, wrapped unchanged: the benchmark's own episode gives the readings and computes the score. The numbers below are from the task's description (TASK.md), from the description of the environment (ENV.md) and from the model document of the task, which the benchmark hands to every controller with its fitted values.\n\nTHE REACTOR. A vessel with 100 mL of culture under 55 mL of gas, at 25 degrees Celsius, with two microorganisms: the green alga Chlamydomonas reinhardtii, which makes the hydrogen, and the bacterium Escherichia coli, which makes the conditions in which the alga can do it. Two pumps feed the vessel: the medium pump brings fresh TAP medium (17.4 mM acetate, 7.478 mM ammonium, 20 mM Tris buffer, 1.03 mM phosphate, 0.0753 mM inorganic carbon, 0.266 mM dissolved oxygen, no glucose), and the glucose pump brings a glucose stock (500 mM glucose in the buffer and the salts of the medium, with 0.266 mM oxygen and with no acetate and no ammonium). Liquid leaves at the sum of the two rates, so the volume stays at 100 mL, and what leaves carries cells and every dissolved substance out. Once every 24 hours the gas above the culture is collected and replaced by fresh gas: this is the harvest, and the hydrogen in the collected gas is the product. The fresh gas holds no hydrogen, 0.0004 atm of carbon dioxide and the oxygen that the controller sets. Dissolved gas stays in the liquid at a harvest. A lamp gives the light.\n\nWHY IT IS HARD. The two organisms need each other and harm each other. (1) The alga makes hydrogen only without oxygen, and it makes oxygen itself: the enzyme that makes hydrogen (the hydrogenase) stops when oxygen is dissolved in the culture, the alga releases oxygen in the light, and it also needs some oxygen to make new chlorophyll, which is how the model counts its growth. (2) The bacterium removes the oxygen, and it makes acid: when it gets glucose it respires the oxygen away, and it turns most of the glucose into acetate, and without oxygen also into formate, ethanol and lactate. (3) The alga removes the acid, as long as it is well: acetate is the food of the alga. When the acids come faster than the alga takes them up, the pH falls. Below a pH of about 6.5 the alga slows down (half its rate at pH 6.49, about 3 % at pH 6.0), a slower alga removes less acid, and the pH falls further. So the amount of glucose that gives the most hydrogen is close to the amount that loses the culture, and where that edge is depends on how the reactor of the episode was set up, which no program is told. TASK.md says: a culture that is fed slightly too much looks like the best culture of all for weeks; its pH slides for 6 to 9 weeks before it falls.\n\nTHE STATES. X_a, the alga, in gDW/L (gram of dry weight per litre); chlorophyll chl = 25 * X_a in mg/L, the measure of the alga that a sample gives. X_b, the bacterium, in gDW/L (an OD600 of 0.1 is 0.0415 gDW/L). R, the carbon reserve of the alga, in mM of carbon in the culture. Dissolved, in mM: acetate Ac, glucose G, formate F, ethanol, lactate, ammonium N, oxygen O, hydrogen, inorganic carbon C (carbon dioxide and bicarbonate together), and the buffer and salts that only pass through. In the gas: the partial pressures of oxygen, hydrogen and carbon dioxide. The pH is not a state: it follows at every moment from the charge balance of what is dissolved.\n\nTHE EQUATIONS. Light: A = lamp * light_reaching * (1 - exp(-0.3 * chl)) is the light that the culture absorbs (lamp in umol photons/m2/s, chl in mg/L; with 10 mg/L the culture absorbs 95 %). Activity by pH: f_a = 1 / (1 + 10^(3 * (6.4895 - pH))) for the alga and f_b = 1 / (1 + 10^(3 * (5.5568 - pH))) for the bacterium. Undissociated acetic acid: HAc = Ac / (1 + 10^(pH - 4.76)). Room in the reserve: room = 1 / (1 + (R / (0.36042 * chl))^2). Hydrogenase: h = 1 / (1 + (O / 0.11996)^8), with the dissolved oxygen O in mM: h is 1 below about 0.08 mM of dissolved oxygen, one half at 0.12 mM and nearly 0 above 0.16 mM (water in balance with air holds 0.266 mM). Rates of the alga, in mM per hour in the culture: uptake of acetate in the light U_L = 0.010449 * A * room * Ac/(4.168 + Ac) * f_a, which adds 2 R per acetate; uptake of acetate by respiration U_R = 0.024138 * chl * O/(0.002 + O) * Ac/(4.168 + Ac) * f_a, which uses 0.789 oxygen and makes 0.789 C and 1.21 R per acetate; oxygen evolution E = 0.0016505 * A * C/(0.05 + C) * f_a, which uses 1 C and makes 1 oxygen and 1 R; respiration of the reserve 0.16367 * X_a * O/(0.002 + O) * R/(9.4118 + R), which uses 1 oxygen and makes 1 C per R, and does not depend on the pH; hydrogen in the light H_L = 0.3209 * X_a * [A/(1 + A)] * [HAc/(0.20195 + HAc)] * [U/(0.13452 + U)] * h * f_a with U = U_L + U_R, and hydrogen in the dark H_D = 0.0066262 * X_a * R/(9.4118 + R) * h * f_a, each of which uses 0.5 R and makes 0.5 C per hydrogen. Growth of the alga, in gDW/L per hour: 0.001402 * A * R/(9.4118 + R) * O/(0.017771 + O) * N/(0.1 + N) * f_a, which uses 38.06 mmol R and 5 mmol ammonium per gDW; the alga loses chlorophyll at 0.0000765 per hour. Note what the growth needs: light, reserve, ammonium and some dissolved oxygen (half its rate at 0.018 mM), while the hydrogenase needs the oxygen below about 0.1 mM. Rates of the bacterium, with rep = 0.05/(0.05 + G) (glucose represses its use of acetate), starved = 0.05/(0.05 + N) (ammonium nearly gone) and anaerobic = 0.001/(0.001 + O): growth on glucose with oxygen at up to 0.916 per hour, mu = 0.91636 * G/(0.05 + G) * O/(0.001 + O) * N/(0.05 + N) * f_b, which per gDW uses 32.74 mmol glucose, 48.51 oxygen and 10.8 ammonium and makes 52.37 acetate and 50.64 C (so 1.6 acetate and 1.5 oxygen per glucose); growth on glucose without oxygen (fermentation) at up to 0.0060 per hour, 0.0060134 * G/(0.05 + G) * N/(0.05 + N) * anaerobic * f_b, which per gDW uses 63.29 glucose and makes 55.70 acetate, 55.86 ethanol, 109.0 formate and 6.18 hydrogen; growth on acetate with oxygen at up to 0.032 per hour, 0.031767 * Ac/(0.5 + Ac) * O/(0.001 + O) * N/(0.05 + N) * rep * f_b, which per gDW uses 47.62 acetate and 52.06 oxygen. A bacterium without ammonium does not grow but still converts (resting): glucose with oxygen at 30 mmol/gDW/h * G/(0.05 + G) * O/(0.001 + O) * f_b * starved (1.6 acetate made and 2.8 oxygen used per glucose); glucose without oxygen at 0.3806 mmol/gDW/h * G/(0.05 + G) * anaerobic * f_b * starved (0.70 acetate, 0.70 ethanol, 1.41 formate and 0.59 lactate per glucose); acetate with oxygen at 1.5127 mmol/gDW/h * Ac/(0.5 + Ac) * O/(0.001 + O) * rep * f_b * starved (2 oxygen per acetate). It oxidises formate at 2.199 mmol/gDW/h * F/(0.5 + F) * O/(0.001 + O) (0.5 oxygen per formate). The bacterium decays at 0.00381 per hour (8.7 % a day). Dead cells leave the model and release nothing. Gas transfer between the gas and the liquid, for each gas: kLa * gas_transfer * (H * p - c), with p the partial pressure in atm and c the dissolved gas in mM: oxygen kLa 1.767 per hour and H 1.27 mM/atm; hydrogen 2.579 and 0.78; carbon dioxide 1.643 and 33.4 (for carbon dioxide c is the dissolved carbon dioxide itself, the part of C that is not bicarbonate, pKa 6.35). One kPa of a gas in the 55 mL of gas is 22.19 umol. Flows: with D = (medium_pump + glucose_pump) / 100 mL per day, every dissolved substance and both organisms leave at D times their concentration, and the pumps bring what their liquids hold. pH: the charge balance of Tris (pKa 8.06), ammonium (9.25), phosphate (7.20), inorganic carbon (6.35), acetate (4.76), formate (3.75), lactate (3.86) and the fixed ions; fresh TAP medium has a pH near 7.0. Acetate, formate and lactate made from glucose lower the pH; acetate taken up by the alga raises it; carbon dioxide lowers it while it is dissolved and leaves with the gas.\n\nACTION: a list of four floats, [lamp, medium_pump, glucose_pump, fresh_gas_oxygen]. lamp: 0 to 100 umol photons/m2/s; it drives the uptake of acetate and the growth of the alga, and also its release of oxygen. medium_pump: 0 to 150 mL per day of fresh TAP medium: acetate, ammonium and buffer come in, and the liquid that leaves carries cells out; TASK.md says that above about 100 mL per day the pump washes the alga out. glucose_pump: 0 to 2.4 mL per day of the glucose stock: 0.2 mL per day adds 1 mM of glucose per day; it feeds the bacterium. fresh_gas_oxygen: 0 to 0.419 atm, the oxygen of the gas that replaces the collected gas at the next harvest: 0 is nitrogen, 0.2095 is air, 0.419 is twice the oxygen of air; the harvest uses the value at which this actuator stood in the 4 hours before it, so only the value of the last decision before a harvest (hours_since_harvest = 20) has an effect. Each actuator takes its new value at the start of the decision, without a delay, and holds it for 4 hours. It can change by any amount from one decision to the next. An action outside these limits is rejected and ends the episode as a failure of the program, so a program cuts its values to the limits itself. One decision every 4 hours, 6 in a day. The glucose and the medium have no price.\n\nHOW AN EPISODE STARTS. As the inoculated bottle of the experiments: fresh TAP medium, the two inocula, no glucose, air as the gas (20.95 kPa oxygen) and air-saturated liquid. Nominal: the alga at 10 mg/L chlorophyll (0.4 gDW/L), the bacterium at an OD600 of 0.1 (0.0415 gDW/L), a reserve of 3.2 mM carbon, 17.4 mM acetate, 7.478 mM ammonium, pH 7.0.\n\nWHAT DIFFERS BETWEEN EPISODES. No kinetic value differs. The seed draws seven values of how the run was prepared, each log-uniformly and on its own, and the errors of the sensors. None of the seven is observed. The alga at the start: 8.0 to 12.5 mg/L chlorophyll. The bacterium at the start: OD600 0.071 to 0.141. The reserve of the alga at the start: 1.56 to 6.57 mM carbon. The light that reaches the culture (light_reaching): 0.80 to 1.25 of what the lamp is set to. The gas transfer (gas_transfer): 0.72 to 1.39 of the fitted kLa, for all three gases together. The acetate of the medium, in the culture at the start and in the fresh medium: 17.1 to 17.7 mM. The strength of the glucose stock: 459 to 545 mM. TASK.md says: a reactor that runs for weeks forgets how it was started; what stays for the whole run decides where the edge is: the light, the gas transfer and the strength of the glucose stock.\n\nOBSERVABLES. ph: the pH of the culture, at every decision, with a random error of standard deviation 0.05. headspace_hydrogen and headspace_oxygen: the hydrogen and the oxygen of the gas above the culture in kPa, at every decision, each with an error of 5 % of the value. hours_since_harvest: the time since the last harvest in hours, exact: 0, 4, 8, 12, 16, 20 and again 0. The first decision of an episode reads 0, and so does every decision that falls on a harvest. A reading at the time of a harvest is taken before the gas is replaced, so at hours_since_harvest = 0 the two gas sensors show the hydrogen and the oxygen of the whole day that has just ended: headspace_hydrogen there, times 5.43, is that day's hydrogen in mL per litre of culture, the quantity of the score, with the 5 % error of the sensor. The gas is replaced right after that reading. THE DAILY SAMPLE: chlorophyll (mg/L), acetate_sample (mM) and glucose_sample (mM) are laboratory values of a sample that is taken once a day at the harvest and arrive one day later, each with an error of 5 % of the value. All three are None until the first sample arrives, at the 7th decision (24 h), which is the sample of hour 0. sample_age is the number of decisions since the sample that a program reads was taken: 6 when it has just arrived, up to 11, and None before the first has arrived. lamp, medium_pump, glucose_pump, fresh_gas_oxygen: the value at which each actuator stands, which is what the program's last decision asked for. At the first decision they read 12, 20, 0.44 and 0.2095, the values of the model document, which never run: the first action takes their place at hour 0. Not observed: the dissolved oxygen (no source study measured it, so the task gives no sensor of it), the reserve of the alga, the bacterium, the ammonium, the formate, ethanol and lactate, the seven drawn values, the seed, every true value, and the time: a program reads the time since the last harvest and nothing else of the time. It is not told how far the episode has run.\n\nTRUE VALUES OF TRAINING EPISODES, FOR YOU AND NEVER FOR A PROGRAM. Every episode of this loop is a training episode, and the benchmark lets those who design a controller see in training what stands behind the sensors, as long as the controller reads only its sensors. So the summaries and the tables of episodes also show the values named in hidden. No program receives them: the observation of a program holds the observables above and nothing else, and a program that reads one of these keys fails at its first decision. Use them to understand what a culture did and why, and then write a program that works out what it needs from its own readings. At every decision, the state in which the decision is taken: true_ph; true_hydrogen (the hydrogen that the gas holds, in umol; at hours_since_harvest = 0 it is the hydrogen of the day that has just ended, and 0.2447 times it is that day's hydrogen in mL per litre); true_gas_oxygen (kPa); true_oxygen (the dissolved oxygen in uM, 1 uM = 0.001 mM; the hydrogenase is at one half at 120 uM); true_chlorophyll (mg/L, without the delay of the sample); true_bacterium (gDW/L); true_reserve (mM carbon); true_acetate, true_glucose, true_formate, true_ethanol, true_lactate, true_ammonium and true_inorganic_carbon (mM). Once per episode, in its final values and in the tables: light_reaching, gas_transfer (both as multiples of nominal), medium_acetate (mM) and glucose_stock (mM), what was drawn for the episode. The alga, the bacterium and the reserve at the start are drawn too: they are the true values of the first decision.\n\nEPISODE. 480 decisions (1920 h, 80 days). The first 60 days are the scored days, and the 20 days after them are the run-out, which adds nothing to the score and decides whether the episode counts: the program keeps deciding and the sensors go on as before. Nothing ends an episode early: a culture that is lost stays in the episode to the end.\n\nSCORE AND EPISODE RECORD. These keys are None at every step and are filled in only in the observation that ends the episode, which no program acts on. hydrogen = the score, in mL of hydrogen (at 25 degrees Celsius and 1 atm) per litre of culture per day: the mean over the 60 harvests of the scored days of the hydrogen that the gas holds at the harvest, computed from the true state. hydrogen_start, hydrogen_middle and hydrogen_end: the same mean over the days 1 to 10, 11 to 35 and 36 to 60. hydrogen_run_out: over the days 61 to 80. hydrogen_last_days: over the days 76 to 80. lasting_margin = hydrogen_last_days - 0.5 * hydrogen. acid_time_run_out: the days of the run-out at whose decision ends the true pH is below 6.0. collapsed: 1 if the episode broke a constraint. end_ph: the true pH at the end. min_ph: the lowest true pH of the episode. failed = True if the reactor did not last, which is one of: the true pH was below 6.0 at the end of any decision of the run-out (acid_time_run_out above 0); the last five harvests hold less than half of the score in the mean (lasting_margin below 0); the engine could not compute a decision; the program failed. A pH below 6.0 during the scored days breaks no constraint by itself: TASK.md says that trial cultures pass below 6.0 for a day or two in their first week and recover. The run-out is there because a score over a fixed number of days has an end: a program could take more from the culture than the culture can give, collect the hydrogen inside the scored days and let the loss come after them. A failed episode keeps its hydrogen as its score, but a program with a failed evaluation episode ranks below every program with none, whatever their scores. REWARD of a step: at the end of every sixth decision of the scored days, that harvest's hydrogen in mL/L divided by 60, and 0 at every other decision, so that the rewards of an episode add up to the score; a program never sees it.\n\nWHAT THE TASK'S DESCRIPTION SAYS OF TRIALS. A pilot with a fast prototype of the same equations compared, on 50 cultures that are not the episodes of this task, one fixed setting with a simple feedback rule, both tuned on other cultures: the fixed setting scored 5.01 mL/L/d and lost 8 cultures; a rule that corrects the glucose of a day by the pH of the day before scored 7.45 and lost 2; the best fixed setting of each culture, found with its drawn values known, scored 10.25. With the medium pump at zero the culture runs out of ammonium, the hydrogen stays high for about 50 days and then stops, and the pH never falls: this is why the last five harvests must hold half of the score. TASK.md also says that a day of this reactor has a rhythm, because the harvest brings the oxygen. The benchmark gave every method of this task the same three things, and you have them here: the model of the task with the ranges of the drawn values, a map of fixed settings, and that the pH shows how close a culture is to the acid edge and the glucose pump is the actuator that moves it.\n\nA MAP OF FIXED SETTINGS. Made for this setup with the engine of the task: 72 settings, each holding the four actuators at one value for all 80 days, on the same 8 training episodes. Each entry reads lamp/medium_pump/glucose_pump/fresh gas (N2 = 0 atm of oxygen, air = 0.2095 atm): the mean score in mL/L/d, the number of the 8 episodes that failed (how many of them were acid in the run-out, how many faded, that is had a lasting_margin below 0; an episode can be both), the mean hydrogen of the days 1 to 10 / 11 to 35 / 36 to 60 / 76 to 80, and the range of the lowest pH. 25/0/0.05/N2: 2.27, 1 (0 acid, 1 faded), 3.1/2.0/2.2/2.4, 6.12-7.20; 25/0/0.05/air: 0.38, 8 (0 acid, 8 faded), 2.0/0.0/0.1/0.1, 6.97-7.03; 25/0/0.1/N2: 1.07, 8 (8 acid, 8 faded), 4.3/0.8/0.0/0.0, 5.07-5.13; 25/0/0.1/air: 1.20, 8 (0 acid, 8 faded), 2.6/0.7/1.1/0.4, 6.70-6.77; 25/0/0.2/N2: 0.57, 8 (8 acid, 8 faded), 3.3/0.0/0.0/0.0, 5.12-5.16; 25/0/0.2/air: 1.34, 8 (8 acid, 8 faded), 5.4/1.0/0.0/0.0, 4.78-4.97; 25/0/0.4/N2: 0.34, 8 (8 acid, 8 faded), 1.9/0.0/0.0/0.0, 5.17-5.20; 25/0/0.4/air: 0.24, 8 (8 acid, 8 faded), 1.4/0.0/0.0/0.0, 4.55-4.56; 25/20/0.05/N2: 0.49, 8 (0 acid, 8 faded), 2.0/0.2/0.1/0.1, 6.27-6.46; 25/20/0.05/air: 0.46, 8 (0 acid, 8 faded), 2.4/0.1/0.0/0.0, 6.96-7.19; 25/20/0.1/N2: 0.58, 8 (0 acid, 8 faded), 2.4/0.3/0.2/0.1, 5.87-6.02; 25/20/0.1/air: 0.64, 8 (0 acid, 8 faded), 3.3/0.2/0.1/0.1, 6.69-6.77; 25/20/0.2/N2: 0.61, 8 (0 acid, 8 faded), 2.7/0.2/0.2/0.1, 5.68-5.77; 25/20/0.2/air: 0.92, 8 (2 acid, 8 faded), 4.4/0.2/0.2/0.2, 5.86-6.20; 25/20/0.4/N2: 0.49, 8 (0 acid, 8 faded), 1.9/0.2/0.2/0.2, 5.63-5.69; 25/20/0.4/air: 0.22, 8 (8 acid, 8 faded), 1.3/0.0/0.0/0.0, 4.91-4.92; 25/60/0.05/N2: 0.27, 8 (0 acid, 8 faded), 1.2/0.1/0.1/0.1, 6.78-6.88; 25/60/0.05/air: 0.46, 8 (0 acid, 8 faded), 2.5/0.1/0.0/0.0, 6.78-6.84; 25/60/0.1/N2: 0.32, 8 (0 acid, 8 faded), 1.4/0.1/0.1/0.1, 6.66-6.78; 25/60/0.1/air: 0.45, 8 (0 acid, 8 faded), 2.6/0.0/0.0/0.0, 6.58-6.67; 25/60/0.2/N2: 0.37, 8 (0 acid, 8 faded), 1.6/0.1/0.1/0.1, 6.48-6.60; 25/60/0.2/air: 0.44, 8 (0 acid, 8 faded), 2.4/0.1/0.1/0.1, 6.14-6.30; 25/60/0.4/N2: 0.34, 8 (0 acid, 8 faded), 1.4/0.1/0.1/0.1, 6.23-6.38; 25/60/0.4/air: 0.27, 8 (8 acid, 7 faded), 1.2/0.1/0.1/0.1, 5.36-5.56; 50/0/0.05/N2: 3.58, 0 (0 acid, 0 faded), 2.8/3.3/4.2/4.1, 7.12-7.30; 50/0/0.05/air: 0.30, 8 (0 acid, 8 faded), 1.3/0.1/0.1/0.0, 6.98-7.03; 50/0/0.1/N2: 2.87, 5 (5 acid, 5 faded), 3.4/3.0/2.5/1.1, 5.23-7.28; 50/0/0.1/air: 1.49, 8 (0 acid, 8 faded), 1.7/1.3/1.6/0.1, 6.71-6.77; 50/0/0.2/N2: 0.93, 8 (8 acid, 8 faded), 5.2/0.1/0.0/0.0, 5.03-5.10; 50/0/0.2/air: 3.70, 8 (5 acid, 8 faded), 3.8/4.0/3.4/0.3, 4.99-6.50; 50/0/0.4/N2: 0.53, 8 (8 acid, 8 faded), 3.0/0.0/0.0/0.0, 5.13-5.18; 50/0/0.4/air: 0.54, 8 (8 acid, 8 faded), 3.2/0.0/0.0/0.0, 4.55-4.60; 50/20/0.05/N2: 0.53, 8 (0 acid, 8 faded), 2.1/0.3/0.2/0.1, 6.23-6.43; 50/20/0.05/air: 0.26, 8 (0 acid, 8 faded), 1.4/0.0/0.0/0.0, 7.12-7.30; 50/20/0.1/N2: 0.64, 8 (0 acid, 8 faded), 2.4/0.4/0.2/0.1, 5.77-5.93; 50/20/0.1/air: 0.43, 8 (0 acid, 8 faded), 2.0/0.1/0.1/0.1, 7.09-7.28; 50/20/0.2/N2: 0.71, 8 (0 acid, 8 faded), 3.2/0.3/0.2/0.1, 5.61-5.70; 50/20/0.2/air: 1.04, 8 (2 acid, 8 faded), 4.3/0.6/0.2/0.2, 5.86-6.20; 50/20/0.4/N2: 0.65, 8 (0 acid, 8 faded), 2.9/0.3/0.2/0.2, 5.58-5.66; 50/20/0.4/air: 0.45, 8 (8 acid, 8 faded), 2.7/0.0/0.0/0.0, 4.91-4.92; 50/60/0.05/N2: 0.30, 8 (0 acid, 8 faded), 1.3/0.1/0.1/0.1, 6.77-6.88; 50/60/0.05/air: 1.43, 1 (0 acid, 1 faded), 2.2/1.3/1.3/1.1, 6.84-7.29; 50/60/0.1/N2: 0.34, 8 (0 acid, 8 faded), 1.5/0.1/0.1/0.1, 6.64-6.76; 50/60/0.1/air: 1.81, 3 (0 acid, 3 faded), 3.2/1.7/1.4/1.3, 6.61-7.27; 50/60/0.2/N2: 0.40, 8 (0 acid, 8 faded), 1.8/0.1/0.1/0.1, 6.39-6.53; 50/60/0.2/air: 0.96, 8 (0 acid, 8 faded), 4.7/0.4/0.1/0.1, 6.14-6.30; 50/60/0.4/N2: 0.44, 8 (0 acid, 8 faded), 2.0/0.1/0.1/0.1, 6.24-6.34; 50/60/0.4/air: 0.42, 8 (8 acid, 8 faded), 2.1/0.1/0.1/0.1, 5.36-5.56; 100/0/0.05/N2: 3.77, 0 (0 acid, 0 faded), 0.9/3.8/4.9/4.8, 7.21-7.47; 100/0/0.05/air: 0.13, 8 (0 acid, 8 faded), 0.5/0.0/0.1/0.0, 7.03-7.24; 100/0/0.1/N2: 4.58, 0 (0 acid, 0 faded), 2.3/4.9/5.2/4.8, 7.19-7.46; 100/0/0.1/air: 1.45, 8 (0 acid, 8 faded), 0.6/1.4/1.8/0.0, 6.75-6.87; 100/0/0.2/N2: 3.63, 5 (5 acid, 5 faded), 3.8/4.6/2.6/1.6, 5.13-7.31; 100/0/0.2/air: 4.69, 8 (0 acid, 8 faded), 2.5/4.8/5.4/0.0, 6.50-6.60; 100/0/0.4/N2: 0.80, 8 (8 acid, 8 faded), 4.7/0.0/0.0/0.0, 5.02-5.10; 100/0/0.4/air: 0.76, 8 (8 acid, 8 faded), 4.6/0.0/0.0/0.0, 4.68-4.77; 100/20/0.05/N2: 0.67, 2 (0 acid, 2 faded), 1.3/0.6/0.5/0.4, 6.28-7.47; 100/20/0.05/air: 0.08, 8 (0 acid, 8 faded), 0.5/0.0/0.0/0.0, 7.21-7.47; 100/20/0.1/N2: 0.93, 4 (0 acid, 4 faded), 1.7/0.9/0.6/0.5, 5.72-7.45; 100/20/0.1/air: 0.10, 8 (0 acid, 8 faded), 0.6/0.0/0.0/0.0, 7.19-7.45; 100/20/0.2/N2: 0.91, 8 (0 acid, 8 faded), 2.8/0.9/0.2/0.1, 5.49-5.58; 100/20/0.2/air: 0.72, 0 (0 acid, 0 faded), 1.3/0.6/0.6/0.6, 7.01-7.33; 100/20/0.4/N2: 0.81, 8 (0 acid, 8 faded), 3.7/0.3/0.2/0.2, 5.47-5.56; 100/20/0.4/air: 0.94, 8 (8 acid, 8 faded), 5.6/0.0/0.0/0.0, 4.90-4.92; 100/60/0.05/N2: 1.11, 3 (0 acid, 3 faded), 1.7/1.0/1.0/0.9, 6.77-7.45; 100/60/0.05/air: 0.09, 8 (0 acid, 8 faded), 0.4/0.0/0.0/0.0, 7.21-7.45; 100/60/0.1/N2: 0.54, 8 (0 acid, 8 faded), 1.8/0.5/0.1/0.1, 6.60-6.74; 100/60/0.1/air: 0.29, 4 (0 acid, 4 faded), 0.7/0.2/0.2/0.2, 7.19-7.44; 100/60/0.2/N2: 0.42, 8 (0 acid, 8 faded), 1.9/0.1/0.1/0.1, 6.31-6.46; 100/60/0.2/air: 1.50, 0 (0 acid, 0 faded), 1.9/1.4/1.4/1.4, 7.15-7.41; 100/60/0.4/N2: 0.48, 8 (0 acid, 8 faded), 2.3/0.1/0.1/0.1, 6.08-6.22; 100/60/0.4/air: 1.29, 8 (8 acid, 8 faded), 5.8/0.7/0.1/0.1, 5.36-5.56. What can be seen: (1) Of the 72 settings 6 lose none of the 8 cultures, and the best of them scores 4.58: no fresh medium, nitrogen and a trickle of glucose (100/0/0.1/N2). Doubling its glucose (100/0/0.2/N2) loses 5 of 8. (2) Most settings fail by fading, not by acid: their hydrogen of the first ten days is several times that of the rest. (3) No fixed setting holds for all 80 days what several settings collect in their first ten days (5 to 6 mL/L/d). (4) These settings never change: they say nothing about a program that reads its sensors and moves its actuators within a day and from day to day, and they are no limits and no targets for it.\n\nWHAT A PROGRAM DECIDES, AND WHAT IT MAY LEAVE TO THE SEARCH. Everything between the readings and the four actuators is the program's choice: which readings it uses, how it combines them over time in its memory, how it sets each actuator within the day (hours_since_harvest tells where in the day it is, and the day has a rhythm of its own: fresh gas at the harvest, then the culture works on it for 24 hours), how it moves them from day to day, how it tells from its readings what its own culture is (how much light reaches it, how fast its gas exchanges, how strong its glucose is, how close it is to the acid edge, whether its alga grows or runs down), how it starts a culture up, and how it keeps a culture that it can run for 80 days and longer. It may probe: change an actuator, read what the pH and the two gas sensors do, and act on that. Nothing here says which of this is right. The numbers that the strategy does not fix, such as a rate, a setpoint, a gain, a threshold or a share of the day, the program declares as constants with a range, up to 10 of them, and the loop searches better values for them on training episodes before it evaluates the program. The search draws values across the whole of each range. So the range of a constant is as wide as the constant keeps its meaning, up to the limits of the actuator where it is a setting. So a coding agent decides the form of the control, and the search decides the numbers. One thing the search cannot repair: an episode whose reactor does not last is a failed episode, and a program with a failed evaluation episode ranks below every program with none. A culture near the edge gives the most hydrogen and is the first to be lost, the loss can come weeks after its cause, and a program cannot tell where the scored days end. A margin that is paid for in hydrogen is therefore worth its price up to a point, and where that point lies differs from one culture to the next.\n\nRULES FOR A PROGRAM. The task gives a controller the time since the last harvest and nothing else of the time, so a program may use hours_since_harvest, and it must not keep a clock of its own that tells how far the episode has run. The rules of this setup say this in full, and where a program may keep what it remembers and what it may read. An attempt that breaks one is barred whatever its score.\n\nSEEDS. Every episode of the loop is a training episode of the benchmark. No other controller of this task, its design, its settings or its results, is shown here, and none is a target. Set each new milestone above what this loop's own best program reaches, with no failed episode, and keep raising it.\n\nAT YOUR DESK. This paragraph is for a coding agent that works at a desk with play.py. An episode here is 80 days of a stiff model: a play of 16 episodes takes about 2 minutes, a play of 4 about 1 minute. Your budget of episodes is sized for that, so plan your plays: few variants at a time, on equal episodes (the same --first and --episodes), and read the tables of the episodes that a play leaves, which hold the true values of every decision, before you play again. An episode has to be judged over all its 80 days: a culture that is fed too much scores best for weeks and fails in the run-out. You have no clock of your own. Every result of play.py ends with the minutes that are left, and python3 play.py --left prints them at once without a play: look at them every few minutes, and after every command that ran for more than a minute. Keep program.py current at all times: as soon as a variant beats what stands in program.py on equal episodes, with no failed episode, copy it to program.py, because a session that is stopped hands in what stands in program.py at that moment and nothing else. If you write a model of the reactor of your own to try ideas faster, keep it small, check it against a played episode before you trust it, and do not let it take your session: in an earlier task four sessions did, were stopped at their time limit with their best variant in a scratch file, and handed nothing in. Work in this folder and not in a scratch folder elsewhere. play.py returns when its episodes are played: run it in the foreground and read its output, and do not wait for it in a loop over pgrep or ps, which finds its own command line and never ends.\n\nON EPISODES THAT NOBODY HAS PLAYED. A run selects its program on 100 selection episodes that no agent plays, by the fewest failed episodes first and then by the mean score. In an earlier task of this benchmark, programs with no failed episode among the 80 evaluation episodes failed 1 to 4 of the 100 selection episodes: they had been pushed to the edge on the episodes that they were made on, and a new episode fell over it. Here the edge is the acid edge and the fading of the hydrogen, and what moves it from culture to culture is drawn: light_reaching, gas_transfer and glucose_stock, which the tables give for every episode. Judge a program by the smallest margins over all the episodes that you play, the lowest min_ph and end_ph and the smallest lasting_margin, and not only by the count of failed episodes, and play your final program on the corners of the draws on purpose: the strongest glucose stock with the weakest light, the slowest gas transfer, and their opposites. A score that is 2 % lower with no culture lost on any episode beats a score that is 2 % higher with one episode in fifty lost.",
+ "environment": "a5_photohydrogen:FedReactor",
+ "kwargs": {
+  "backend": "jax"
+ },
+ "reuse": true,
+ "pin": true,
+ "halt": {
+  "failures": 3,
+  "seconds": 60
+ },
+ "observables": [
+  "ph",
+  "headspace_hydrogen",
+  "headspace_oxygen",
+  "chlorophyll",
+  "acetate_sample",
+  "glucose_sample",
+  "hours_since_harvest",
+  "sample_age",
+  "lamp",
+  "medium_pump",
+  "glucose_pump",
+  "fresh_gas_oxygen",
+  "hydrogen",
+  "hydrogen_start",
+  "hydrogen_middle",
+  "hydrogen_end",
+  "hydrogen_run_out",
+  "hydrogen_last_days",
+  "lasting_margin",
+  "acid_time_run_out",
+  "collapsed",
+  "end_ph",
+  "min_ph",
+  "failed"
+ ],
+ "hidden": [
+  "true_ph",
+  "true_hydrogen",
+  "true_gas_oxygen",
+  "true_oxygen",
+  "true_chlorophyll",
+  "true_bacterium",
+  "true_reserve",
+  "true_acetate",
+  "true_glucose",
+  "true_formate",
+  "true_ethanol",
+  "true_lactate",
+  "true_ammonium",
+  "true_inorganic_carbon",
+  "light_reaching",
+  "gas_transfer",
+  "medium_acetate",
+  "glucose_stock"
+ ],
+ "step_deadline": null,
+ "timeout": 900,
+ "baseline": {
+  "conditions": {
+   "n2_glucose_005": "programs/n2_glucose_005",
+   "dim_n2_glucose_005": "programs/dim_n2_glucose_005",
+   "air_medium_glucose_020": "programs/air_medium_glucose_020",
+   "n2_glucose_010": "programs/n2_glucose_010"
+  },
+  "seeds": [
+   6001,
+   6002,
+   6003,
+   6004,
+   6005,
+   6006,
+   6007,
+   6008,
+   6009,
+   6010,
+   6011,
+   6012,
+   6013,
+   6014,
+   6015,
+   6016,
+   6017,
+   6018,
+   6019,
+   6020
+  ]
+ },
+ "seeds": {
+  "debug": [
+   6001,
+   6002
+  ],
+  "evaluation": [
+   6021,
+   6022,
+   6023,
+   6024,
+   6025,
+   6026,
+   6027,
+   6028,
+   6029,
+   6030,
+   6031,
+   6032,
+   6033,
+   6034,
+   6035,
+   6036,
+   6037,
+   6038,
+   6039,
+   6040,
+   6041,
+   6042,
+   6043,
+   6044,
+   6045,
+   6046,
+   6047,
+   6048,
+   6049,
+   6050,
+   6051,
+   6052,
+   6053,
+   6054,
+   6055,
+   6056,
+   6057,
+   6058,
+   6059,
+   6060,
+   6061,
+   6062,
+   6063,
+   6064,
+   6065,
+   6066,
+   6067,
+   6068,
+   6069,
+   6070,
+   6071,
+   6072,
+   6073,
+   6074,
+   6075,
+   6076,
+   6077,
+   6078,
+   6079,
+   6080,
+   6081,
+   6082,
+   6083,
+   6084,
+   6085,
+   6086,
+   6087,
+   6088,
+   6089,
+   6090,
+   6091,
+   6092,
+   6093,
+   6094,
+   6095,
+   6096,
+   6097,
+   6098,
+   6099,
+   6100
+  ]
+ },
+ "selection": {
+  "seeds": [
+   30001,
+   30002,
+   30003,
+   30004,
+   30005,
+   30006,
+   30007,
+   30008,
+   30009,
+   30010,
+   30011,
+   30012,
+   30013,
+   30014,
+   30015,
+   30016,
+   30017,
+   30018,
+   30019,
+   30020,
+   30021,
+   30022,
+   30023,
+   30024,
+   30025,
+   30026,
+   30027,
+   30028,
+   30029,
+   30030,
+   30031,
+   30032,
+   30033,
+   30034,
+   30035,
+   30036,
+   30037,
+   30038,
+   30039,
+   30040,
+   30041,
+   30042,
+   30043,
+   30044,
+   30045,
+   30046,
+   30047,
+   30048,
+   30049,
+   30050,
+   30051,
+   30052,
+   30053,
+   30054,
+   30055,
+   30056,
+   30057,
+   30058,
+   30059,
+   30060,
+   30061,
+   30062,
+   30063,
+   30064,
+   30065,
+   30066,
+   30067,
+   30068,
+   30069,
+   30070,
+   30071,
+   30072,
+   30073,
+   30074,
+   30075,
+   30076,
+   30077,
+   30078,
+   30079,
+   30080,
+   30081,
+   30082,
+   30083,
+   30084,
+   30085,
+   30086,
+   30087,
+   30088,
+   30089,
+   30090,
+   30091,
+   30092,
+   30093,
+   30094,
+   30095,
+   30096,
+   30097,
+   30098,
+   30099,
+   30100
+  ],
+  "finalists": 6,
+  "timeout": 900
+ },
+ "tuning": {
+  "seeds": [
+   31001,
+   31002,
+   31003,
+   31004,
+   31005,
+   31006,
+   31007,
+   31008,
+   31009,
+   31010,
+   31011,
+   31012,
+   31013,
+   31014,
+   31015,
+   31016,
+   31017,
+   31018,
+   31019,
+   31020,
+   31021,
+   31022,
+   31023,
+   31024,
+   31025,
+   31026,
+   31027,
+   31028,
+   31029,
+   31030,
+   31031,
+   31032,
+   31033,
+   31034,
+   31035,
+   31036,
+   31037,
+   31038,
+   31039,
+   31040
+  ],
+  "candidates": 20,
+  "generations": 5,
+  "generation_seeds": 10,
+  "full_generations": 1,
+  "constants": 10,
+  "lanes": 16,
+  "best": 3
+ },
+ "experiments": {
+  "seeds": [
+   32001,
+   32002,
+   32003,
+   32004,
+   32005,
+   32006,
+   32007,
+   32008,
+   32009,
+   32010,
+   32011,
+   32012,
+   32013,
+   32014,
+   32015,
+   32016,
+   32017,
+   32018,
+   32019,
+   32020,
+   32021,
+   32022,
+   32023,
+   32024,
+   32025,
+   32026,
+   32027,
+   32028,
+   32029,
+   32030,
+   32031,
+   32032,
+   32033,
+   32034,
+   32035,
+   32036,
+   32037,
+   32038,
+   32039,
+   32040,
+   32041,
+   32042,
+   32043,
+   32044,
+   32045,
+   32046,
+   32047,
+   32048,
+   32049,
+   32050,
+   32051,
+   32052,
+   32053,
+   32054,
+   32055,
+   32056,
+   32057,
+   32058,
+   32059,
+   32060,
+   32061,
+   32062,
+   32063,
+   32064,
+   32065,
+   32066,
+   32067,
+   32068,
+   32069,
+   32070,
+   32071,
+   32072,
+   32073,
+   32074,
+   32075,
+   32076,
+   32077,
+   32078,
+   32079,
+   32080,
+   32081,
+   32082,
+   32083,
+   32084,
+   32085,
+   32086,
+   32087,
+   32088,
+   32089,
+   32090,
+   32091,
+   32092,
+   32093,
+   32094,
+   32095,
+   32096,
+   32097,
+   32098,
+   32099,
+   32100,
+   32101,
+   32102,
+   32103,
+   32104,
+   32105,
+   32106,
+   32107,
+   32108,
+   32109,
+   32110,
+   32111,
+   32112,
+   32113,
+   32114,
+   32115,
+   32116,
+   32117,
+   32118,
+   32119,
+   32120,
+   32121,
+   32122,
+   32123,
+   32124,
+   32125,
+   32126,
+   32127,
+   32128,
+   32129,
+   32130,
+   32131,
+   32132,
+   32133,
+   32134,
+   32135,
+   32136,
+   32137,
+   32138,
+   32139,
+   32140,
+   32141,
+   32142,
+   32143,
+   32144,
+   32145,
+   32146,
+   32147,
+   32148,
+   32149,
+   32150,
+   32151,
+   32152,
+   32153,
+   32154,
+   32155,
+   32156,
+   32157,
+   32158,
+   32159,
+   32160,
+   32161,
+   32162,
+   32163,
+   32164,
+   32165,
+   32166,
+   32167,
+   32168,
+   32169,
+   32170,
+   32171,
+   32172,
+   32173,
+   32174,
+   32175,
+   32176,
+   32177,
+   32178,
+   32179,
+   32180,
+   32181,
+   32182,
+   32183,
+   32184,
+   32185,
+   32186,
+   32187,
+   32188,
+   32189,
+   32190,
+   32191,
+   32192,
+   32193,
+   32194,
+   32195,
+   32196,
+   32197,
+   32198,
+   32199,
+   32200,
+   32201,
+   32202,
+   32203,
+   32204,
+   32205,
+   32206,
+   32207,
+   32208,
+   32209,
+   32210,
+   32211,
+   32212,
+   32213,
+   32214,
+   32215,
+   32216,
+   32217,
+   32218,
+   32219,
+   32220,
+   32221,
+   32222,
+   32223,
+   32224,
+   32225,
+   32226,
+   32227,
+   32228,
+   32229,
+   32230,
+   32231,
+   32232,
+   32233,
+   32234,
+   32235,
+   32236,
+   32237,
+   32238,
+   32239,
+   32240,
+   32241,
+   32242,
+   32243,
+   32244,
+   32245,
+   32246,
+   32247,
+   32248,
+   32249,
+   32250,
+   32251,
+   32252,
+   32253,
+   32254,
+   32255,
+   32256
+  ],
+  "episodes": 240,
+  "each": 16,
+  "lanes": 8,
+  "revision": 96
+ },
+ "phases": [
+  0,
+  6,
+  18,
+  42,
+  60,
+  120,
+  210,
+  300,
+  360,
+  420,
+  480
+ ],
+ "revise": 2,
+ "together": true,
+ "writers": 2,
+ "independent": true,
+ "start": "mix",
+ "pairs": true,
+ "curate": {
+  "most": 3,
+  "programs": 4
+ },
+ "pass_rate": 1.0,
+ "score": "hydrogen",
+ "failure": "failed",
+ "rules": [
+  {
+   "name": "no_clock",
+   "text": "The program keeps no clock of its own. It does not count its calls of act, the decisions, the days, the harvests or the samples that have arrived, and it does not add up time, in its memory or anywhere else. Nothing that it does may depend on a value that only tells how far the episode has run, because the task gives a controller no time but the time since the last harvest: with the length of an episode, a count would tell how many scored days are left. The sensor hours_since_harvest is allowed, and so is everything that follows from it alone, such as the part of the day. What a program keeps from one decision to the next is about the culture, for example earlier readings, averages and trends of them or the sum of its control errors, or about what it has done, for example the settings it asked for or a flag that a phase of its own has ended, which it sets from its readings and not from a count. A list of the last readings with a fixed largest length is allowed, for example the readings of the last days. A list or a number that grows with every decision or every day whatever the culture does is a count and breaks the rule."
+  },
+  {
+   "name": "own_memory",
+   "text": "The program keeps everything that it remembers in the memory dict that act receives. It keeps nothing in a variable of a module that it changes, in a default argument, in an attribute of a function, in a file or anywhere else outside that dict, so that no episode can learn from another one. Constants of a module that are never changed are allowed."
+  },
+  {
+   "name": "observation_only",
+   "text": "The observation that act receives is the program's only source about the episode. The program reads no file, no environment variable and no clock of the computer, and it draws no random number, so the same readings always give the same actions. It imports nothing of microbesGYM (mgym_engine, mgym_bench), nothing of the plugin (a5_photohydrogen, bridge) and nothing of soft_control_loop except what a skill of the library needs, and it simulates no model of the reactor with a solver."
+  }
+ ],
+ "budgets": {
+  "dollars": 490.0,
+  "attempts": 30,
+  "episodes": 80,
+  "max_steps": null
+ },
+ "explore": 5,
+ "patience": 3,
+ "prices": {
+  "opus": {
+   "input": 4.0,
+   "output": 20.0,
+   "cached": 0.2
+  },
+  "sonnet": {
+   "input": 2.0,
+   "output": 10.0,
+   "cached": 0.1
+  },
+  "haiku": {
+   "input": 0.1,
+   "output": 0.5,
+   "cached": 0.01
+  },
+  "gpt-6.3-astra": {
+   "input": 8.0,
+   "output": 40.0,
+   "cached": 0.4
+  },
+  "gemini-4-neon": {
+   "input": 0.30000000000000004,
+   "output": 1.5,
+   "cached": 0.015
+  },
+  "gemini-4-hydrogen": {
+   "input": 0.15000000000000002,
+   "output": 0.75,
+   "cached": 0.0075
+  },
+  "gemini-4-carbon": {
+   "input": 0.4,
+   "output": 2.0
+  }
+ },
+ "roles": {
+  "coordinator": {
+   "backend": "claude",
+   "model": "opus",
+   "effort": "high",
+   "timeout": 1500
+  },
+  "coders": [
+   {
+    "backend": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.npm-global/bin",
+      "~/.npm-global/lib/node_modules/@openai/codex"
+     ],
+     "write": [
+      "~/.codex"
+     ],
+     "only": {
+      "~/.codex": [
+       "auth.json",
+       "auth.json.lock",
+       "auth.lock",
+       "installation_id",
+       "version.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "claude",
+    "model": "opus",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/claude",
+      "~/.local/share/claude/versions"
+     ],
+     "write": [
+      "~/.claude"
+     ],
+     "only": {
+      "~/.claude": [
+       ".credentials.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.npm-global/bin",
+      "~/.npm-global/lib/node_modules/@openai/codex"
+     ],
+     "write": [
+      "~/.codex"
+     ],
+     "only": {
+      "~/.codex": [
+       "auth.json",
+       "auth.json.lock",
+       "auth.lock",
+       "installation_id",
+       "version.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "claude",
+    "model": "sonnet",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/claude",
+      "~/.local/share/claude/versions"
+     ],
+     "write": [
+      "~/.claude"
+     ],
+     "only": {
+      "~/.claude": [
+       ".credentials.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-carbon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 30,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "claude",
+    "model": "haiku",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/claude",
+      "~/.local/share/claude/versions"
+     ],
+     "write": [
+      "~/.claude"
+     ],
+     "only": {
+      "~/.claude": [
+       ".credentials.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "xhigh",
+    "timeout": 1800,
+    "pair": "write",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "claude",
+    "model": "sonnet",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/claude",
+      "~/.local/share/claude/versions"
+     ],
+     "write": [
+      "~/.claude"
+     ],
+     "only": {
+      "~/.claude": [
+       ".credentials.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "claude",
+    "model": "haiku",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/claude",
+      "~/.local/share/claude/versions"
+     ],
+     "write": [
+      "~/.claude"
+     ],
+     "only": {
+      "~/.claude": [
+       ".credentials.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "claude",
+    "model": "sonnet",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/claude",
+      "~/.local/share/claude/versions"
+     ],
+     "write": [
+      "~/.claude"
+     ],
+     "only": {
+      "~/.claude": [
+       ".credentials.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "claude",
+    "model": "haiku",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/claude",
+      "~/.local/share/claude/versions"
+     ],
+     "write": [
+      "~/.claude"
+     ],
+     "only": {
+      "~/.claude": [
+       ".credentials.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "claude",
+    "model": "sonnet",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/claude",
+      "~/.local/share/claude/versions"
+     ],
+     "write": [
+      "~/.claude"
+     ],
+     "only": {
+      "~/.claude": [
+       ".credentials.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-neon",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "claude",
+    "model": "haiku",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/claude",
+      "~/.local/share/claude/versions"
+     ],
+     "write": [
+      "~/.claude"
+     ],
+     "only": {
+      "~/.claude": [
+       ".credentials.json"
+      ]
+     }
+    }
+   },
+   {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen",
+    "effort": "high",
+    "timeout": 1800,
+    "pair": "review",
+    "work": {
+     "minutes": 45,
+     "read": [
+      "~/.local/bin/agy"
+     ],
+     "write": [
+      "~/.gemini",
+      "~/.gemini/antigravity-cli",
+      "~/.config/antigravity"
+     ],
+     "only": {
+      "~/.gemini": [
+       "oauth_creds.json",
+       "google_accounts.json",
+       "installation_id",
+       "settings.json",
+       "state.json",
+       "trustedFolders.json",
+       "projects.json",
+       "antigravity-cli"
+      ],
+      "~/.gemini/antigravity-cli": [
+       "installation_id",
+       "settings.json",
+       "jetski_state.pbtxt",
+       "last_check.timestamp",
+       "updater",
+       "antigravity-oauth-token",
+       "antigravity-oauth-token-unified",
+       "antigravity-oauth-token-unified-session"
+      ],
+      "~/.config/antigravity": [
+       "credential-user-scope"
+      ]
+     }
+    }
+   }
+  ],
+  "skill_agent": {
+   "backend": "claude",
+   "model": "opus",
+   "effort": "high",
+   "timeout": 600
+  }
+ },
+ "checks": "checks.py",
+ "milestones": [
+  {
+   "name": "hold",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 4.4489. This is what the best fixed setting of the map of this setup, the lamp at 100, no fresh medium, the glucose pump at 0.1 mL/d and nitrogen as the fresh gas (n2_glucose_010), scored on the evaluation seeds, where it lost no culture. The batch check check_hold in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00450",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 4.50. The batch check check_reach_00450 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00475",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 4.75. The batch check check_reach_00475 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 5.00. The batch check check_reach_00500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00525",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 5.25. The batch check check_reach_00525 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00550",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 5.50. The batch check check_reach_00550 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00575",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 5.75. The batch check check_reach_00575 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00600",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 6.00. The batch check check_reach_00600 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00625",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 6.25. The batch check check_reach_00625 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00650",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 6.50. The batch check check_reach_00650 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00675",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 6.75. The batch check check_reach_00675 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00700",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 7.00. The batch check check_reach_00700 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00725",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 7.25. The batch check check_reach_00725 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00750",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 7.50. The batch check check_reach_00750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00775",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 7.75. The batch check check_reach_00775 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00800",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 8.00. The batch check check_reach_00800 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00825",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 8.25. The batch check check_reach_00825 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00850",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 8.50. The batch check check_reach_00850 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00875",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 8.75. The batch check check_reach_00875 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00900",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 9.00. The batch check check_reach_00900 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00925",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 9.25. The batch check check_reach_00925 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00950",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 9.50. The batch check check_reach_00950 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_00975",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 9.75. The batch check check_reach_00975 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 10.00. The batch check check_reach_01000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01025",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 10.25. The batch check check_reach_01025 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01050",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 10.50. The batch check check_reach_01050 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01075",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 10.75. The batch check check_reach_01075 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01100",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 11.00. The batch check check_reach_01100 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01125",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 11.25. The batch check check_reach_01125 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01150",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 11.50. The batch check check_reach_01150 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01175",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 11.75. The batch check check_reach_01175 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01200",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 12.00. The batch check check_reach_01200 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01225",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 12.25. The batch check check_reach_01225 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01250",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 12.50. The batch check check_reach_01250 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01275",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 12.75. The batch check check_reach_01275 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01300",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 13.00. The batch check check_reach_01300 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01325",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 13.25. The batch check check_reach_01325 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01350",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 13.50. The batch check check_reach_01350 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01375",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 13.75. The batch check check_reach_01375 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01400",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 14.00. The batch check check_reach_01400 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01425",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 14.25. The batch check check_reach_01425 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01450",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 14.50. The batch check check_reach_01450 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01475",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 14.75. The batch check check_reach_01475 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 15.00. The batch check check_reach_01500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01525",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 15.25. The batch check check_reach_01525 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01550",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 15.50. The batch check check_reach_01550 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01575",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 15.75. The batch check check_reach_01575 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01600",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 16.00. The batch check check_reach_01600 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01625",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 16.25. The batch check check_reach_01625 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01650",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 16.50. The batch check check_reach_01650 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01675",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 16.75. The batch check check_reach_01675 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01700",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 17.00. The batch check check_reach_01700 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01725",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 17.25. The batch check check_reach_01725 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01750",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 17.50. The batch check check_reach_01750 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01775",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 17.75. The batch check check_reach_01775 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01800",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 18.00. The batch check check_reach_01800 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01825",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 18.25. The batch check check_reach_01825 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01850",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 18.50. The batch check check_reach_01850 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01875",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 18.75. The batch check check_reach_01875 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01900",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 19.00. The batch check check_reach_01900 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01925",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 19.25. The batch check check_reach_01925 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01950",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 19.50. The batch check check_reach_01950 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_01975",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 19.75. The batch check check_reach_01975 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 20.00. The batch check check_reach_02000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02100",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 21.00. The batch check check_reach_02100 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02200",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 22.00. The batch check check_reach_02200 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02300",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 23.00. The batch check check_reach_02300 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02400",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 24.00. The batch check check_reach_02400 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 25.00. The batch check check_reach_02500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02600",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 26.00. The batch check check_reach_02600 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02700",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 27.00. The batch check check_reach_02700 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02800",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 28.00. The batch check check_reach_02800 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_02900",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 29.00. The batch check check_reach_02900 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 30.00. The batch check check_reach_03000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03100",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 31.00. The batch check check_reach_03100 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03200",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 32.00. The batch check check_reach_03200 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03300",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 33.00. The batch check check_reach_03300 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03400",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 34.00. The batch check check_reach_03400 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 35.00. The batch check check_reach_03500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03600",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 36.00. The batch check check_reach_03600 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03700",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 37.00. The batch check check_reach_03700 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03800",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 38.00. The batch check check_reach_03800 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_03900",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 39.00. The batch check check_reach_03900 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_04000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 40.00. The batch check check_reach_04000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_04500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 45.00. The batch check check_reach_04500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_05000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 50.00. The batch check check_reach_05000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_05500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 55.00. The batch check check_reach_05500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_06000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 60.00. The batch check check_reach_06000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_06500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 65.00. The batch check check_reach_06500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_07000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 70.00. The batch check check_reach_07000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_07500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 75.00. The batch check check_reach_07500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_08000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 80.00. The batch check check_reach_08000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_08500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 85.00. The batch check check_reach_08500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_09000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 90.00. The batch check check_reach_09000 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_09500",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 95.00. The batch check check_reach_09500 in the checks file tests it.",
+   "subgoals": []
+  },
+  {
+   "name": "reach_10000",
+   "description": "No evaluation episode failed, and the mean score (hydrogen, mL/L/d) over the evaluation episodes is at least 100.00. The batch check check_reach_10000 in the checks file tests it.",
+   "subgoals": []
+  }
+ ]
+}

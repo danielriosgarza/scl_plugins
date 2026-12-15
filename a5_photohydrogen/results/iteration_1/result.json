@@ -1,0 +1,131 @@
+{
+ "time": "2026-12-15T04:30:18",
+ "reason": "the attempts budget is spent",
+ "attempts": 30,
+ "dollars": 441.1463,
+ "top": {
+  "attempt": 29,
+  "mean": 18.20945700370661,
+  "failed": 0
+ },
+ "selected": {
+  "attempt": 29,
+  "mean": 17.98016005912799,
+  "evaluation_mean": 18.20945700370661,
+  "endings": {
+   "truncated": 100
+  },
+  "failed": 0
+ },
+ "finalists": 18,
+ "barred": {},
+ "played": {
+  "baseline": {
+   "episodes": 80,
+   "seconds": 154.4
+  },
+  "experiment": {
+   "episodes": 13695,
+   "seconds": 119870.6
+  },
+  "debug": {
+   "episodes": 166,
+   "seconds": 1943.1
+  },
+  "evaluation": {
+   "episodes": 7040,
+   "seconds": 28822.7
+  },
+  "tuning": {
+   "episodes": 14880,
+   "seconds": 14197.2
+  },
+  "trial": {
+   "episodes": 1920,
+   "seconds": 2234.4
+  },
+  "selection": {
+   "episodes": 1800,
+   "seconds": 1598.2
+  }
+ },
+ "met": [
+  "hold",
+  "reach_00450",
+  "reach_00475",
+  "reach_00500",
+  "reach_00525",
+  "reach_00550",
+  "reach_00575",
+  "reach_00600",
+  "reach_00625",
+  "reach_00650",
+  "reach_00675",
+  "reach_00700",
+  "reach_00725",
+  "reach_00750",
+  "reach_00775",
+  "reach_00800",
+  "reach_00825",
+  "reach_00850",
+  "reach_00875",
+  "reach_00900",
+  "reach_00925",
+  "reach_00950",
+  "reach_00975",
+  "reach_01000",
+  "reach_01025",
+  "reach_01050",
+  "reach_01075",
+  "reach_01100",
+  "reach_01125",
+  "reach_01150",
+  "reach_01175",
+  "reach_01200",
+  "reach_01225",
+  "reach_01250",
+  "reach_01275",
+  "reach_01300",
+  "reach_01325",
+  "reach_01350",
+  "reach_01375",
+  "reach_01400",
+  "reach_01425",
+  "reach_01450",
+  "reach_01475",
+  "reach_01500",
+  "reach_01525",
+  "reach_01550",
+  "reach_01575",
+  "reach_01600",
+  "reach_01625",
+  "reach_01650",
+  "reach_01675",
+  "reach_01700",
+  "reach_01725",
+  "reach_01750",
+  "reach_01775",
+  "reach_01800"
+ ],
+ "skills": {
+  "acetate_led_setpoint": 191150,
+  "acid_taper": 768000,
+  "aerobic_glucose_cap": 298029,
+  "ammonium_runout": 54744,
+  "batch_renewal": 294714,
+  "bloom_oxygen_feed": 4541,
+  "early_light_index": 0,
+  "fading_fresh_oxygen": 262650,
+  "front_loaded_medium": 0,
+  "harvest_ph_budget": 38400,
+  "late_glucose_pulse": 76800,
+  "oxygen_loss_feed": 184733,
+  "oxygen_rise_dose": 0,
+  "surplus_gated_dilution": 0
+ },
+ "imported_by": {},
+ "package": {
+  "commit": "c1d8193",
+  "dirty": false
+ }
+}

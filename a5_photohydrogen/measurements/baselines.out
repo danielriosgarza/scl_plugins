@@ -1,0 +1,30 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+seconds 517 episodes 400
+n2_glucose_010 6001 6020 n 20 mean 4.480578 failed 0 range 4.24 to 4.90 lowest pH 7.16 to 7.42 largest |reward - score| 1.78e-15
+n2_glucose_010 6021 6100 n 80 mean 4.448854 failed 0 range 4.12 to 4.94 lowest pH 7.09 to 7.45 largest |reward - score| 2.66e-15
+n2_glucose_010 6001 6100 n 100 mean 4.455199 failed 0 range 4.12 to 4.94 lowest pH 7.09 to 7.45 largest |reward - score| 2.66e-15
+n2_glucose_005 6001 6020 n 20 mean 3.669479 failed 0 range 3.41 to 4.13 lowest pH 7.18 to 7.43 largest |reward - score| 1.33e-15
+n2_glucose_005 6021 6100 n 80 mean 3.646683 failed 0 range 3.35 to 4.15 lowest pH 7.11 to 7.46 largest |reward - score| 1.78e-15
+n2_glucose_005 6001 6100 n 100 mean 3.651242 failed 0 range 3.35 to 4.15 lowest pH 7.11 to 7.46 largest |reward - score| 1.78e-15
+dim_n2_glucose_005 6001 6020 n 20 mean 3.492067 failed 0 range 3.14 to 3.96 lowest pH 7.05 to 7.26 largest |reward - score| 1.33e-15
+dim_n2_glucose_005 6021 6100 n 80 mean 3.418076 failed 0 range 2.86 to 4.07 lowest pH 7.02 to 7.29 largest |reward - score| 2.22e-15
+dim_n2_glucose_005 6001 6100 n 100 mean 3.432874 failed 0 range 2.86 to 4.07 lowest pH 7.02 to 7.29 largest |reward - score| 2.22e-15
+air_medium_glucose_020 6001 6020 n 20 mean 1.297372 failed 0 range 0.39 to 3.15 lowest pH 7.10 to 7.37 largest |reward - score| 4.44e-16
+air_medium_glucose_020 6021 6100 n 80 mean 1.488632 failed 0 range 0.22 to 3.53 lowest pH 7.03 to 7.40 largest |reward - score| 1.33e-15
+air_medium_glucose_020 6001 6100 n 100 mean 1.450380 failed 0 range 0.22 to 3.53 lowest pH 7.03 to 7.40 largest |reward - score| 1.33e-15
+true_chlorophyll 8.023 to 12.51
+true_bacterium 0.02958 to 0.05817
+true_reserve 1.567 to 6.507
+light_reaching 0.8188 to 1.252
+gas_transfer 0.723 to 1.366
+medium_acetate 17.1 to 17.7
+glucose_stock 458.5 to 544.5

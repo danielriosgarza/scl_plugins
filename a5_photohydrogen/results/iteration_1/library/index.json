@@ -1,0 +1,170 @@
+{
+ "aerobic_glucose_cap": {
+  "description": "Limits a requested glucose_pump rate (mL/d) to what the culture's oxygen supply can turn into acetate aerobically, so that surplus glucose is not fermented into lactate and formate, which stay in the culture. The limit is higher while acetate is being built up and tighter near the working pH. It falls when glucose_sample shows unused glucose and follows oxygen transfer over the hours since harvest. Use it after the initial algal bloom, on the output of any acetate or glucose loop; it needs a smoothed pH, the latest acetate and glucose samples and hours_since_harvest, and can also scale to the episode from the bloom's oxygen peak and the smoothed hydrogen at harvest.",
+  "attempt": 6,
+  "subgoal": "produce_and_last",
+  "effect": {
+   "episodes": 80,
+   "score": 14.646,
+   "score_without": 13.742,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "acid_taper": {
+  "description": "Gives a factor from 0 to 1 by which to multiply glucose_pump, so that feeding fades out smoothly as pH falls below about 6.71 and the culture settles near its productive pH instead of turning acid. It projects pH from a fast and a slow average, so it reacts to a fall early without acting on sensor noise. Use it with any glucose or acetate loop once acetate has been built up; it needs only the pH reading and the memory dict, and also returns a severity for pausing integral terms.",
+  "attempt": 6,
+  "subgoal": "produce_and_last",
+  "effect": {
+   "episodes": 80,
+   "score": 14.646,
+   "score_without": 3.349,
+   "failed": 0,
+   "failed_without": 75
+  }
+ },
+ "ammonium_runout": {
+  "description": "Tells from the headspace gases, between the daily samples, that the alga has used up the initial ammonium: oxygen falls below 0.68 of its peak after the initial acetate is gone, while hydrogen appears. Use it to end the startup phase and begin glucose feeding without waiting for the next delayed and noisy chlorophyll sample. It needs headspace_oxygen, headspace_hydrogen, hours_since_harvest, the latest acetate and chlorophyll samples and the memory dict; keep a sample-based test beside it as a fallback.",
+  "attempt": 6,
+  "subgoal": "produce_and_last",
+  "effect": {
+   "episodes": 80,
+   "score": 14.646,
+   "score_without": 14.588,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "surplus_gated_dilution": {
+  "description": "Sets medium_pump (mL/d) once per daily sample. It dilutes with fresh medium, which also brings ammonium, only when chlorophyll is high and glucose_sample shows glucose left unused, and it cuts the flow steeply to almost nothing when little glucose remains. Use it for the whole run in place of a constant medium rate or a turbidostat on chlorophyll alone, beside any glucose or acetate loop. It needs the chlorophyll and glucose samples and the memory dict, and can also use the medium volumes delivered between samples to correct the chlorophyll trend for dilution.",
+  "attempt": 5,
+  "subgoal": "produce_and_last",
+  "effect": {
+   "episodes": 80,
+   "score": 14.561,
+   "score_without": 14.392,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "harvest_ph_budget": {
+  "description": "Sets the day's glucose from pH alone, once per harvest, as the sum of six four-hour glucose_pump settings. It waits for two high harvest pH averages, ramps the dose up as pH falls from its peak, then holds pH near 6.71 with a proportional-integral loop whose upward integral steps are capped, so that noise or a slow pH response does not wind it up into acid. Use it as the main glucose loop from the first step in place of a constant feed or an acetate loop; it needs only ph, hours_since_harvest and the memory dict, and the caller spreads the budget over the day. Do not run a second integrating glucose loop beside it.",
+  "attempt": 1,
+  "subgoal": "produce_and_last",
+  "effect": {
+   "episodes": 80,
+   "score": 14.441,
+   "score_without": 5.204,
+   "failed": 0,
+   "failed_without": 36
+  }
+ },
+ "late_glucose_pulse": {
+  "description": "Spreads a day-mean glucose rate over the six four-hour parts of the harvest day and sets the fresh_gas_oxygen that goes with it. The fresh gas is enriched to about 0.35 to 0.42 atm of oxygen, a small dose follows the harvest for growth, and most of the glucose comes as one pulse 16 h after the harvest, which uses up the last oxygen so that hydrogen forms before the next harvest. Use it under any slow pH or acetate loop that decides how much glucose a day gets, in place of an even feed with air. It needs only that rate and hours_since_harvest, and can also adapt to the gas exchange, the learned feed and chlorophyll. Do not put a per-step glucose limit such as aerobic_glucose_cap behind it, because that would cut the pulse.",
+  "attempt": 3,
+  "subgoal": "produce_and_last",
+  "effect": {
+   "episodes": 80,
+   "score": 14.072,
+   "score_without": 6.869,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "front_loaded_medium": {
+  "description": "Sets medium_pump (mL/d) by the time since the harvest: fast, about 130 mL/d, in the first 12 h and then slow, fading to almost nothing in the last 4 h before the next harvest, when the hydrogen is made. It gives nearly no medium until a harvest has shown hydrogen, so that a young culture is not washed out, and trims the flow by chlorophyll. Use it for a daily cycle with oxygen-rich fresh gas and late glucose, in place of a constant medium rate. It replaces surplus_gated_dilution, which belongs to a nearly undiluted culture, so use only one of the two. It needs hours_since_harvest, a smoothed chlorophyll and a flag for the young culture.",
+  "attempt": 3,
+  "subgoal": "produce_and_last",
+  "effect": {
+   "episodes": 80,
+   "score": 14.072,
+   "score_without": 12.248,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "batch_renewal": {
+  "description": "Renews an ageing dense culture in single large batches. When harvest hydrogen or chlorophyll stops holding its recent best, it waits for a suitable pH, sets oxygen-rich fresh gas (about 0.32 atm) for one harvest, then gives about 45 mL of medium at 150 mL/d right after that harvest while glucose is held back for about 12 h. Use it on a nearly undiluted culture with little fresh oxygen that fades over the weeks, in place of steady dilution; small or steady exchanges, or a burst without the oxygen, gained nothing. It needs a smoothed pH, the pH setpoint, headspace_hydrogen, the acetate and smoothed chlorophyll samples and the memory dict. It returns the phase and overrides for medium, glucose and oxygen; do not combine it with front_loaded_medium or late_glucose_pulse, which belong to a daily wash.",
+  "attempt": 12,
+  "subgoal": "rich_plateau",
+  "effect": {
+   "episodes": 80,
+   "score": 17.137,
+   "score_without": 15.736,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "fading_fresh_oxygen": {
+  "description": "Sets fresh_gas_oxygen (atm) from the distance of the averaged pH to its setpoint: rich, up to about 0.25 atm, while the culture is still alkaline and glucose is being turned into the acetate pool, then fading to about 0.01 atm at the working pH near 6.75, where oxygen would stop the hydrogenase. It adds a little oxygen when the recent glucose feed is high. Use it after the initial algal bloom with any pH-led glucose loop on a dense, nearly undiluted culture, in place of a constant gas mixture. It needs the averaged pH, the setpoint and a slow average of glucose_pump. Do not combine it with late_glucose_pulse, which sets its own rich gas.",
+  "attempt": 12,
+  "subgoal": "rich_plateau",
+  "effect": {
+   "episodes": 80,
+   "score": 17.137,
+   "score_without": 13.014,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "acetate_led_setpoint": {
+  "description": "Lowers the pH setpoint by up to 0.2, and the pH at which an acid guard starts to cut the feed by a further 0.25, while the daily sample shows too little acetate, then raises both again as the pool fills to about 5.5 mM. A dense culture bears pH near 6.5 for several days after the initial bloom. A fixed setpoint and guard near 6.7 would throttle glucose just when it has to rebuild the acetate that the alga uses. Use it with any pH-led glucose loop that has a guard such as acid_taper and oxygen-rich fresh gas during the build-up; it needs only the latest acetate sample and keeps no state.",
+  "attempt": 20,
+  "subgoal": "rich_start",
+  "effect": {
+   "episodes": 80,
+   "score": 16.209,
+   "score_without": 15.822,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "oxygen_loss_feed": {
+  "description": "Replaces the glucose_pump rate of a pH loop, while the acetate pool is being rebuilt after the initial bloom, by the rate that the measured oxygen uptake can burn to acetate. It learns the fraction of headspace oxygen lost per four hours from the decay after each refill, converts the loss into glucose, and holds back for a thin culture, unused glucose or low pH. Use it on days with oxygen-rich fresh gas (about 0.05 to 0.42 atm), where a pH loop does not follow the oxygen actually available; unlike aerobic_glucose_cap it can raise the feed as well as lower it. It needs pH and its average, headspace_oxygen, the daily samples, the fresh_gas_oxygen set at the last harvest and the memory dict; keep acid_taper behind it.",
+  "attempt": 20,
+  "subgoal": "rich_start",
+  "effect": {
+   "episodes": 80,
+   "score": 16.209,
+   "score_without": 13.287,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "bloom_oxygen_feed": {
+  "description": "Sets glucose_pump (mL/d) during the initial algal bloom, in proportion to the oxygen that the alga leaves in the headspace, up to about 0.38 mL/d. The bacteria turn this oxygen and glucose into carbon dioxide, which the alga needs once the initial acetate is gone, and they grow enough to feed the culture afterwards. Use it from the first daily sample until the bloom ends (for example until ammonium_runout is True), in place of waiting for the end of the bloom before feeding; then hand over to the main glucose loop. It needs a smoothed pH, headspace_oxygen and the latest acetate sample, and keeps no state. Do not add it to harvest_ph_budget, which has its own startup feed.",
+  "attempt": 11,
+  "subgoal": "rich_plateau",
+  "effect": {
+   "episodes": 80,
+   "score": 15.083,
+   "score_without": 14.437,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "early_light_index": {
+  "description": "Estimates an index of the light reaching the alga, about light_reaching - 1 and limited to -0.2 to 0.25, from four early readings: the inoculum chlorophyll, the headspace oxygen and hydrogen at the first daily sample, and the next delayed acetate sample once it is below 6 mM. In this program the estimate correlated 0.99 with the recorded light. It gives the light after about two days, long before harvest hydrogen or a gas-free oxygen peak can measure it, so startup feeds, setpoints and renewal sizes can be scaled for weak or bright cultures. Call it at every new daily sample (sample_age == 6 with a chlorophyll value). It expects the lamp at 100 and no glucose, medium or fresh-gas changes before the first sample. It returns 0 until the estimate exists, and it keeps its state in the memory dict.",
+  "attempt": 29,
+  "subgoal": "renewed_to_60",
+  "effect": {
+   "episodes": 80,
+   "score": 18.209,
+   "score_without": 17.907,
+   "failed": 0,
+   "failed_without": 0
+  }
+ },
+ "oxygen_rise_dose": {
+  "description": "During the initial algal bloom, once a daily sample has shown that the initial acetate is gone, this gives one small glucose dose (about 0.54 mL over 4-8 h) when headspace oxygen first rises above about 4.5 kPa. That rise is the sign that the alga has run out of carbon dioxide, and the bacteria turn the dose into carbon dioxide and acetate. It then reports the end of the bloom when the oxygen has dipped below about 4.5 kPa and risen again above about 7.5 kPa, which means the ammonium is nearly used. Use it in a lean-gas bloom, with fresh gas near 0.03-0.06 atm, full lamp and no medium, in place of a continuous oxygen-led bloom feed such as bloom_oxygen_feed; do not combine the two. It needs only headspace_oxygen and the memory dict, and the caller keeps a sample-based or ammonium_runout exit beside it.",
+  "attempt": 21,
+  "subgoal": "renewed_to_60",
+  "effect": {
+   "episodes": 80,
+   "score": 17.578,
+   "score_without": 3.331,
+   "failed": 0,
+   "failed_without": 62
+  }
+ }
+}

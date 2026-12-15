@@ -1,0 +1,1036 @@
+{
+ "task": {
+  "id": "a5_photohydrogen/fed_reactor",
+  "sha256": "6261da025b4065154b9b60d32f90f2de0f8f610442804df49cbee257b4186b91"
+ },
+ "microbesgym": {
+  "commit": "c71e5df2b2b90dcb8fe8e5a0b63e49b373f33b8d",
+  "differs_from_commit": false
+ },
+ "split": "development",
+ "seeds": [
+  7001,
+  7002,
+  7003,
+  7004,
+  7005,
+  7006,
+  7007,
+  7008,
+  7009,
+  7010,
+  7011,
+  7012,
+  7013,
+  7014,
+  7015,
+  7016,
+  7017,
+  7018,
+  7019,
+  7020,
+  7021,
+  7022,
+  7023,
+  7024,
+  7025,
+  7026,
+  7027,
+  7028,
+  7029,
+  7030,
+  7031,
+  7032,
+  7033,
+  7034,
+  7035,
+  7036,
+  7037,
+  7038,
+  7039,
+  7040,
+  7041,
+  7042,
+  7043,
+  7044,
+  7045,
+  7046,
+  7047,
+  7048,
+  7049,
+  7050
+ ],
+ "backend": "jax",
+ "played": {
+  "kind": "program",
+  "path": "runs/run_1/attempts/029",
+  "sha256": "bce4666068cd040c41182e577278c9590b6fb21136a042c5b9101fa1f6496111"
+ },
+ "episodes": [
+  {
+   "seed": 7001,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.429115711663606,
+    "hydrogen_start": 8.951306950225383,
+    "hydrogen_middle": 18.75171149955789,
+    "hydrogen_end": 19.497643428344617,
+    "hydrogen_run_out": 19.6990091482863,
+    "hydrogen_last_days": 20.210672592165427,
+    "lasting_margin": 11.496114736333624,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.503460017441838,
+    "min_ph": 6.4144989124383756
+   }
+  },
+  {
+   "seed": 7002,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.234907495481718,
+    "hydrogen_start": 10.299164373953742,
+    "hydrogen_middle": 21.299871010292645,
+    "hydrogen_end": 20.74424122928199,
+    "hydrogen_run_out": 21.556536390037284,
+    "hydrogen_last_days": 22.115914080564078,
+    "lasting_margin": 12.49846033282322,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.70722591668558,
+    "min_ph": 6.463145396166014
+   }
+  },
+  {
+   "seed": 7003,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.932439517804493,
+    "hydrogen_start": 10.844390870410113,
+    "hydrogen_middle": 21.459303615515527,
+    "hydrogen_end": 22.04079487905121,
+    "hydrogen_run_out": 21.487978937050727,
+    "hydrogen_last_days": 19.374319858673797,
+    "lasting_margin": 9.40810009977155,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.693124759365778,
+    "min_ph": 6.424157295932294
+   }
+  },
+  {
+   "seed": 7004,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.451307875749695,
+    "hydrogen_start": 9.757617103612239,
+    "hydrogen_middle": 18.640878975434557,
+    "hydrogen_end": 19.33921308491981,
+    "hydrogen_run_out": 18.979855689098237,
+    "hydrogen_last_days": 19.55352184106659,
+    "lasting_margin": 10.827867903191743,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.630284378380435,
+    "min_ph": 6.454206667973692
+   }
+  },
+  {
+   "seed": 7005,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 16.50793938827946,
+    "hydrogen_start": 8.237331915285013,
+    "hydrogen_middle": 16.652108440381184,
+    "hydrogen_end": 19.672013325375517,
+    "hydrogen_run_out": 19.024139573394514,
+    "hydrogen_last_days": 18.038952284742667,
+    "lasting_margin": 9.784982590602937,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.678418138280721,
+    "min_ph": 6.402702979046748
+   }
+  },
+  {
+   "seed": 7006,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 16.060554192208063,
+    "hydrogen_start": 8.093095727692793,
+    "hydrogen_middle": 17.259896012325324,
+    "hydrogen_end": 18.048195757896902,
+    "hydrogen_run_out": 17.508770842321535,
+    "hydrogen_last_days": 16.00073903666023,
+    "lasting_margin": 7.9704619405562,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.644768613888526,
+    "min_ph": 6.43917536417627
+   }
+  },
+  {
+   "seed": 7007,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 20.60566765301643,
+    "hydrogen_start": 11.673237122861142,
+    "hydrogen_middle": 22.19907970642329,
+    "hydrogen_end": 22.58522781167169,
+    "hydrogen_run_out": 22.71267675137559,
+    "hydrogen_last_days": 22.377978578267523,
+    "lasting_margin": 12.075144751759309,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.543675017401653,
+    "min_ph": 6.4325039679032265
+   }
+  },
+  {
+   "seed": 7008,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 15.78608617861236,
+    "hydrogen_start": 7.978785743480519,
+    "hydrogen_middle": 17.15260780603735,
+    "hydrogen_end": 17.542484725240115,
+    "hydrogen_run_out": 17.51800928127017,
+    "hydrogen_last_days": 15.784932023421025,
+    "lasting_margin": 7.891888934114845,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.709916258384003,
+    "min_ph": 6.473613737920472
+   }
+  },
+  {
+   "seed": 7009,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.40259746853781,
+    "hydrogen_start": 8.977509739247788,
+    "hydrogen_middle": 18.49088108287503,
+    "hydrogen_end": 19.684348945916597,
+    "hydrogen_run_out": 19.080419709876242,
+    "hydrogen_last_days": 17.212744182790885,
+    "lasting_margin": 8.51144544852198,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.6727907510849915,
+    "min_ph": 6.449841794825151
+   }
+  },
+  {
+   "seed": 7010,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.689237128298792,
+    "hydrogen_start": 8.82678424314979,
+    "hydrogen_middle": 19.542923250573505,
+    "hydrogen_end": 19.38053216008369,
+    "hydrogen_run_out": 19.44077204630504,
+    "hydrogen_last_days": 19.79889507663957,
+    "lasting_margin": 10.954276512490175,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.655716264047049,
+    "min_ph": 6.4998890973435275
+   }
+  },
+  {
+   "seed": 7011,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 18.701782721678594,
+    "hydrogen_start": 9.727743735644365,
+    "hydrogen_middle": 20.293815085849666,
+    "hydrogen_end": 20.69936595192122,
+    "hydrogen_run_out": 21.308975556656343,
+    "hydrogen_last_days": 22.435458539315796,
+    "lasting_margin": 13.0845671784765,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.641316657193857,
+    "min_ph": 6.431749175402804
+   }
+  },
+  {
+   "seed": 7012,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.804772587800247,
+    "hydrogen_start": 8.64260139556771,
+    "hydrogen_middle": 19.42325151383442,
+    "hydrogen_end": 19.851162138659085,
+    "hydrogen_run_out": 19.854904632430525,
+    "hydrogen_last_days": 20.795925930086867,
+    "lasting_margin": 11.893539636186743,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.691369670597133,
+    "min_ph": 6.496950029177254
+   }
+  },
+  {
+   "seed": 7013,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 18.156221012505906,
+    "hydrogen_start": 8.746147140687949,
+    "hydrogen_middle": 18.949531797986037,
+    "hydrogen_end": 21.126939775752952,
+    "hydrogen_run_out": 19.76358956111456,
+    "hydrogen_last_days": 17.521544055632443,
+    "lasting_margin": 8.44343354937949,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.644884557755251,
+    "min_ph": 6.455575841289438
+   }
+  },
+  {
+   "seed": 7014,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.484055265076908,
+    "hydrogen_start": 8.733426784089744,
+    "hydrogen_middle": 18.849892504828233,
+    "hydrogen_end": 19.618469417720448,
+    "hydrogen_run_out": 18.96879801139729,
+    "hydrogen_last_days": 17.611882779689566,
+    "lasting_margin": 8.869855147151112,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.6740349472215765,
+    "min_ph": 6.4908680850777705
+   }
+  },
+  {
+   "seed": 7015,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 18.552285941819438,
+    "hydrogen_start": 8.557071437439156,
+    "hydrogen_middle": 20.18678584474388,
+    "hydrogen_end": 20.91587184064711,
+    "hydrogen_run_out": 21.05897416768186,
+    "hydrogen_last_days": 22.040509748011452,
+    "lasting_margin": 12.764366777101733,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.707869938318933,
+    "min_ph": 6.459656571763562
+   }
+  },
+  {
+   "seed": 7016,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.084788760028363,
+    "hydrogen_start": 8.350908135490108,
+    "hydrogen_middle": 18.39059401383063,
+    "hydrogen_end": 19.272535756041407,
+    "hydrogen_run_out": 18.789014459788373,
+    "hydrogen_last_days": 16.908327166388528,
+    "lasting_margin": 8.365932786374346,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.686830664499765,
+    "min_ph": 6.4607445781142205
+   }
+  },
+  {
+   "seed": 7017,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.89630827593338,
+    "hydrogen_start": 10.4044472134586,
+    "hydrogen_middle": 21.78545872855907,
+    "hydrogen_end": 21.803902248297597,
+    "hydrogen_run_out": 21.963565395196586,
+    "hydrogen_last_days": 22.031703972960592,
+    "lasting_margin": 12.083549834993903,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.4804916494834135,
+    "min_ph": 6.464527468872643
+   }
+  },
+  {
+   "seed": 7018,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 18.012475677628977,
+    "hydrogen_start": 8.723860338720934,
+    "hydrogen_middle": 19.649726851497846,
+    "hydrogen_end": 20.090670639323324,
+    "hydrogen_run_out": 20.139423007710874,
+    "hydrogen_last_days": 20.130397572021092,
+    "lasting_margin": 11.124159733206604,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.6361873421699,
+    "min_ph": 6.481957047044934
+   }
+  },
+  {
+   "seed": 7019,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.64462300421977,
+    "hydrogen_start": 9.774477810048463,
+    "hydrogen_middle": 18.69494148027958,
+    "hydrogen_end": 19.74236260582848,
+    "hydrogen_run_out": 19.525872711418938,
+    "hydrogen_last_days": 20.144164930183287,
+    "lasting_margin": 11.321853428073402,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.512964052446593,
+    "min_ph": 6.439137035186618
+   }
+  },
+  {
+   "seed": 7020,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.48714746019287,
+    "hydrogen_start": 9.391561094970106,
+    "hydrogen_middle": 21.271642450598844,
+    "hydrogen_end": 21.740887015876,
+    "hydrogen_run_out": 21.11970958151236,
+    "hydrogen_last_days": 20.051739139055194,
+    "lasting_margin": 10.308165408958759,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.709276301811715,
+    "min_ph": 6.460463790426677
+   }
+  },
+  {
+   "seed": 7021,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.29431143125877,
+    "hydrogen_start": 8.390584766976488,
+    "hydrogen_middle": 18.183360532100455,
+    "hydrogen_end": 19.966752996129998,
+    "hydrogen_run_out": 18.675350330157368,
+    "hydrogen_last_days": 17.259484250995698,
+    "lasting_margin": 8.612328535366313,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.716930393892846,
+    "min_ph": 6.472062856045105
+   }
+  },
+  {
+   "seed": 7022,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 18.637961851536023,
+    "hydrogen_start": 9.548595607959358,
+    "hydrogen_middle": 19.205994351893814,
+    "hydrogen_end": 21.705675848608895,
+    "hydrogen_run_out": 20.13052904889854,
+    "hydrogen_last_days": 18.519348119733525,
+    "lasting_margin": 9.200367193965514,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.6966774532888715,
+    "min_ph": 6.397895416628685
+   }
+  },
+  {
+   "seed": 7023,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 18.972422431333836,
+    "hydrogen_start": 9.846162979728717,
+    "hydrogen_middle": 20.685275401539407,
+    "hydrogen_end": 20.91007324177031,
+    "hydrogen_run_out": 20.183183992989942,
+    "hydrogen_last_days": 19.261399397026313,
+    "lasting_margin": 9.775188181359395,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.679280760130898,
+    "min_ph": 6.445585487198858
+   }
+  },
+  {
+   "seed": 7024,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.396509472590598,
+    "hydrogen_start": 8.962306986863203,
+    "hydrogen_middle": 18.34509851721145,
+    "hydrogen_end": 19.8216014222607,
+    "hydrogen_run_out": 19.16184842545064,
+    "hydrogen_last_days": 20.353571849780582,
+    "lasting_margin": 11.655317113485284,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.629196981905528,
+    "min_ph": 6.399853749333392
+   }
+  },
+  {
+   "seed": 7025,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 15.76286853121048,
+    "hydrogen_start": 8.343355376546812,
+    "hydrogen_middle": 16.619639230168367,
+    "hydrogen_end": 17.873903094118056,
+    "hydrogen_run_out": 17.117801911795524,
+    "hydrogen_last_days": 16.390716375283926,
+    "lasting_margin": 8.509282109678686,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.670799609830264,
+    "min_ph": 6.3926980219097915
+   }
+  },
+  {
+   "seed": 7026,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 16.600202351659366,
+    "hydrogen_start": 8.529440799100072,
+    "hydrogen_middle": 17.595228139310805,
+    "hydrogen_end": 18.83348118503164,
+    "hydrogen_run_out": 18.11416126736315,
+    "hydrogen_last_days": 17.555518441807983,
+    "lasting_margin": 9.2554172659783,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.717648277465684,
+    "min_ph": 6.441189794697772
+   }
+  },
+  {
+   "seed": 7027,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.09068139409592,
+    "hydrogen_start": 8.491372330504957,
+    "hydrogen_middle": 18.425400391255142,
+    "hydrogen_end": 19.195686022373092,
+    "hydrogen_run_out": 18.531186289359816,
+    "hydrogen_last_days": 16.857596323754723,
+    "lasting_margin": 8.312255626706763,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.720793749137762,
+    "min_ph": 6.458799565817044
+   }
+  },
+  {
+   "seed": 7028,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 16.84126773419631,
+    "hydrogen_start": 8.133338415580985,
+    "hydrogen_middle": 17.779480110722833,
+    "hydrogen_end": 19.386227085115923,
+    "hydrogen_run_out": 18.345147252774733,
+    "hydrogen_last_days": 17.265693872621384,
+    "lasting_margin": 8.845060005523228,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.642735281367828,
+    "min_ph": 6.467219250492495
+   }
+  },
+  {
+   "seed": 7029,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 16.498071061860173,
+    "hydrogen_start": 7.751465129228234,
+    "hydrogen_middle": 17.40786797015116,
+    "hydrogen_end": 19.086916526621962,
+    "hydrogen_run_out": 18.52570909284349,
+    "hydrogen_last_days": 19.799229823361564,
+    "lasting_margin": 11.550194292431478,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.711000666686186,
+    "min_ph": 6.426941494285773
+   }
+  },
+  {
+   "seed": 7030,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 20.64210275083709,
+    "hydrogen_start": 10.885427462729027,
+    "hydrogen_middle": 22.869024545165956,
+    "hydrogen_end": 22.31785107175145,
+    "hydrogen_run_out": 22.594438514621938,
+    "hydrogen_last_days": 23.35193575391417,
+    "lasting_margin": 13.030884378495625,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.588006880492315,
+    "min_ph": 6.439137668633706
+   }
+  },
+  {
+   "seed": 7031,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 15.657277638990708,
+    "hydrogen_start": 7.514311068311331,
+    "hydrogen_middle": 16.140498545649777,
+    "hydrogen_end": 18.431243360603393,
+    "hydrogen_run_out": 17.607942309573566,
+    "hydrogen_last_days": 16.619918911407655,
+    "lasting_margin": 8.791280091912302,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.655840772295826,
+    "min_ph": 6.40810085996631
+   }
+  },
+  {
+   "seed": 7032,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 20.827010218445707,
+    "hydrogen_start": 10.439164189154756,
+    "hydrogen_middle": 22.7619291322942,
+    "hydrogen_end": 23.047229716313595,
+    "hydrogen_run_out": 22.501924539574453,
+    "hydrogen_last_days": 24.459155513725925,
+    "lasting_margin": 14.045650404503071,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.713401600892414,
+    "min_ph": 6.434893050648434
+   }
+  },
+  {
+   "seed": 7033,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.875567627414537,
+    "hydrogen_start": 9.009203454940055,
+    "hydrogen_middle": 18.74653114395013,
+    "hydrogen_end": 20.55114977986874,
+    "hydrogen_run_out": 20.14512683234679,
+    "hydrogen_last_days": 19.246347447624263,
+    "lasting_margin": 10.308563633916995,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.680518744861906,
+    "min_ph": 6.440173904060155
+   }
+  },
+  {
+   "seed": 7034,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.418356752833088,
+    "hydrogen_start": 8.068230909754494,
+    "hydrogen_middle": 18.17840493000848,
+    "hydrogen_end": 20.398358912889137,
+    "hydrogen_run_out": 19.829253795442526,
+    "hydrogen_last_days": 19.636540819760896,
+    "lasting_margin": 10.927362443344352,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.560061068272613,
+    "min_ph": 6.466238127636311
+   }
+  },
+  {
+   "seed": 7035,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 16.791392629044747,
+    "hydrogen_start": 8.35227497124239,
+    "hydrogen_middle": 17.67455551563924,
+    "hydrogen_end": 19.2838768055712,
+    "hydrogen_run_out": 18.79166992896508,
+    "hydrogen_last_days": 19.31105406612556,
+    "lasting_margin": 10.915357751603187,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.610921898069326,
+    "min_ph": 6.418034227093911
+   }
+  },
+  {
+   "seed": 7036,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.089585798584018,
+    "hydrogen_start": 10.425092163836672,
+    "hydrogen_middle": 20.865711397693374,
+    "hydrogen_end": 20.779257653373598,
+    "hydrogen_run_out": 20.123470745006966,
+    "hydrogen_last_days": 19.228758138774506,
+    "lasting_margin": 9.683965239482497,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.681577120341151,
+    "min_ph": 6.487183327759635
+   }
+  },
+  {
+   "seed": 7037,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.657561034653302,
+    "hydrogen_start": 8.593908258917711,
+    "hydrogen_middle": 18.99015843176727,
+    "hydrogen_end": 19.950424747833566,
+    "hydrogen_run_out": 19.194626542571157,
+    "hydrogen_last_days": 18.18753846763655,
+    "lasting_margin": 9.358757950309899,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.70407764055374,
+    "min_ph": 6.439104907028161
+   }
+  },
+  {
+   "seed": 7038,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.81819604407765,
+    "hydrogen_start": 10.328117412541244,
+    "hydrogen_middle": 21.660550698229176,
+    "hydrogen_end": 21.771872842540684,
+    "hydrogen_run_out": 21.251170580362885,
+    "hydrogen_last_days": 21.502052447103623,
+    "lasting_margin": 11.592954425064798,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.514125057754793,
+    "min_ph": 6.423052597497501
+   }
+  },
+  {
+   "seed": 7039,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.975344674575346,
+    "hydrogen_start": 9.896149709162204,
+    "hydrogen_middle": 21.88847540962602,
+    "hydrogen_end": 22.093891925689928,
+    "hydrogen_run_out": 21.76946830646764,
+    "hydrogen_last_days": 20.749094297966664,
+    "lasting_margin": 10.761421960678991,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.6894414853276665,
+    "min_ph": 6.403573544838484
+   }
+  },
+  {
+   "seed": 7040,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.901370261033104,
+    "hydrogen_start": 8.871919393495281,
+    "hydrogen_middle": 18.55891223927417,
+    "hydrogen_end": 20.855608629807172,
+    "hydrogen_run_out": 19.730603466028676,
+    "hydrogen_last_days": 17.680453370233515,
+    "lasting_margin": 8.729768239716963,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.709184703613589,
+    "min_ph": 6.42503263060698
+   }
+  },
+  {
+   "seed": 7041,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 17.590005899764137,
+    "hydrogen_start": 9.081455220844337,
+    "hydrogen_middle": 19.42377226062818,
+    "hydrogen_end": 19.159659810468007,
+    "hydrogen_run_out": 19.835472012945694,
+    "hydrogen_last_days": 20.65386580885471,
+    "lasting_margin": 11.858862858972643,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.714092623526412,
+    "min_ph": 6.467359201487798
+   }
+  },
+  {
+   "seed": 7042,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 18.421675501164426,
+    "hydrogen_start": 8.987611092723423,
+    "hydrogen_middle": 19.997334603246344,
+    "hydrogen_end": 20.61964216245891,
+    "hydrogen_run_out": 20.82340737009363,
+    "hydrogen_last_days": 21.55886818435555,
+    "lasting_margin": 12.348030433773337,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.698327277149887,
+    "min_ph": 6.4369308184866245
+   }
+  },
+  {
+   "seed": 7043,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 15.854960758037219,
+    "hydrogen_start": 7.2959576136980555,
+    "hydrogen_middle": 16.709591306350173,
+    "hydrogen_end": 18.42393146745993,
+    "hydrogen_run_out": 17.93379463956682,
+    "hydrogen_last_days": 17.112895583849618,
+    "lasting_margin": 9.185415204831008,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.695273735495819,
+    "min_ph": 6.4580327341590955
+   }
+  },
+  {
+   "seed": 7044,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 20.59647621045965,
+    "hydrogen_start": 11.197219736142898,
+    "hydrogen_middle": 22.536386855591033,
+    "hydrogen_end": 22.416268155054972,
+    "hydrogen_run_out": 23.037793878973538,
+    "hydrogen_last_days": 24.002581567655575,
+    "lasting_margin": 13.70434346242575,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.655843651912456,
+    "min_ph": 6.443109938135751
+   }
+  },
+  {
+   "seed": 7045,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 20.278075499127024,
+    "hydrogen_start": 10.953197689782616,
+    "hydrogen_middle": 21.785402398188282,
+    "hydrogen_end": 22.500699723803532,
+    "hydrogen_run_out": 21.68279033982365,
+    "hydrogen_last_days": 19.49186741113173,
+    "lasting_margin": 9.352829661568217,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.622202993375653,
+    "min_ph": 6.364421763211668
+   }
+  },
+  {
+   "seed": 7046,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.74735291371788,
+    "hydrogen_start": 9.738471009101046,
+    "hydrogen_middle": 21.086149950193963,
+    "hydrogen_end": 22.412108639088537,
+    "hydrogen_run_out": 22.162570764830896,
+    "hydrogen_last_days": 23.44330339361362,
+    "lasting_margin": 13.569626936754679,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.712898402170289,
+    "min_ph": 6.389174918126111
+   }
+  },
+  {
+   "seed": 7047,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 21.57646216248388,
+    "hydrogen_start": 11.938293050885493,
+    "hydrogen_middle": 23.902526839960036,
+    "hydrogen_end": 23.105665129647086,
+    "hydrogen_run_out": 23.389607398102928,
+    "hydrogen_last_days": 24.174603366345185,
+    "lasting_margin": 13.386372285103244,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.658518405955969,
+    "min_ph": 6.401845978186533
+   }
+  },
+  {
+   "seed": 7048,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.120130319043927,
+    "hydrogen_start": 10.084376681288145,
+    "hydrogen_middle": 20.779725523532953,
+    "hydrogen_end": 21.07483656965722,
+    "hydrogen_run_out": 20.826266533994836,
+    "hydrogen_last_days": 19.34492240424832,
+    "lasting_margin": 9.784857244726355,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.731484390688487,
+    "min_ph": 6.427801706205266
+   }
+  },
+  {
+   "seed": 7049,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 20.800988398737434,
+    "hydrogen_start": 11.05266324033759,
+    "hydrogen_middle": 22.667354242832563,
+    "hydrogen_end": 22.833952618002243,
+    "hydrogen_run_out": 22.491608089149018,
+    "hydrogen_last_days": 20.53048357456905,
+    "lasting_margin": 10.129989375200333,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.69911521887965,
+    "min_ph": 6.412872808567963
+   }
+  },
+  {
+   "seed": 7050,
+   "outcome": "horizon",
+   "success": true,
+   "decisions": 480,
+   "metrics": {
+    "hydrogen": 19.242948869327165,
+    "hydrogen_start": 10.237839792972874,
+    "hydrogen_middle": 21.059880114415773,
+    "hydrogen_end": 21.028061254780273,
+    "hydrogen_run_out": 21.01443282910557,
+    "hydrogen_last_days": 20.668543616087433,
+    "lasting_margin": 11.04706918142385,
+    "acid_time_run_out": 0.0,
+    "collapsed": 0.0,
+    "end_ph": 6.553678785758944,
+    "min_ph": 6.423836512953331
+   }
+  }
+ ],
+ "mean": {
+  "hydrogen": 18.258029030772608,
+  "hydrogen_start": 9.312779507807722,
+  "hydrogen_middle": 19.629502448000302,
+  "hydrogen_end": 20.46465542273087,
+  "hydrogen_run_out": 20.100467049662097,
+  "hydrogen_last_days": 19.68715331975373,
+  "lasting_margin": 10.558138804367424,
+  "acid_time_run_out": 0.0,
+  "collapsed": 0.0,
+  "end_ph": 6.65716523055107,
+  "min_ph": 6.4401504339556075
+ },
+ "failed": 0,
+ "seconds": 72.1
+}
